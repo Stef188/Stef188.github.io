@@ -5,7 +5,7 @@
   /* Statement: split into words and light them up as the paragraph scrolls through the viewport */
   const st = document.getElementById("statement");
   if (st) {
-    const keys = ["building.", "sort,", "pour", "fold", "boat", "useful", "physical", "work."];
+    const keys = ["building.", "sort,", "pour", "fold", "USV", "useful", "physical", "work."];
     st.innerHTML = st.textContent.trim().split(/\s+/).map(w =>
       `<span class="w${keys.includes(w) ? " key" : ""}">${w.replace(/&/g, "&amp;")}</span>`).join(" ");
     const words = [...st.querySelectorAll(".w")];
@@ -50,4 +50,12 @@
   addEventListener("scroll", spy, { passive: true });
   document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => setTimeout(spy, 480)));
   spy();
+})();
+
+// Play project videos only while they are on screen.
+(function () {
+  const vids = document.querySelectorAll(".clip video");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { vids.forEach(v => v.controls = true); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: 0.35 });
+  vids.forEach(v => io.observe(v));
 })();

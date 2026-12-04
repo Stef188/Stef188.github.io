@@ -446,3 +446,27 @@ h1.big span:last-child { -webkit-text-stroke: 1.5px var(--text); color: transpar
 html, body { overflow-x: clip; }
 h1.big { font-size: clamp(2.6rem, 6.6vw, 6.2rem); }
 h1.big span { white-space: nowrap; }
+
+/* v3.1: portrait, video, coursework */
+.about-grid { display: grid; grid-template-columns: 240px 1fr; gap: 44px; align-items: center; }
+.portrait { margin: 0; position: relative; }
+.portrait img { border-radius: var(--radius); border: 1px solid var(--line); filter: grayscale(.25) contrast(1.05); transition: filter .4s; }
+.portrait:hover img { filter: none; }
+.portrait figcaption { margin-top: 8px; color: var(--dim); font-size: 11px; }
+.gallery.media { grid-template-columns: 1.15fr 1fr 1fr; align-items: stretch; }
+.shot.tall { height: 300px; }
+.clip { margin: 0; position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #000; height: 300px; }
+.clip video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.clip figcaption { position: absolute; left: 8px; bottom: 8px; padding: 3px 8px; border-radius: 6px; background: rgba(0,0,0,.6); color: #fff; font-size: 11px; }
+.modules { border-top: 1px solid var(--line); padding: 10px 0; }
+.modules summary { cursor: pointer; color: var(--text); font-size: 13px; list-style: none; }
+.modules summary::before { content: "+ "; color: var(--a); }
+.modules[open] summary::before { content: "− "; }
+.modules p { margin: 8px 0 2px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+@media (max-width: 720px) {
+  .about-grid { grid-template-columns: 1fr; gap: 24px; }
+  .portrait { max-width: 200px; }
+  .gallery.media { grid-template-columns: 1fr 1fr; }
+  .gallery.media .clip { grid-column: span 2; height: 360px; }
+  .shot.tall { height: 220px; }
+}
