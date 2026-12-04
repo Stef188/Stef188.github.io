@@ -186,28 +186,6 @@
       </article>
     </li>
 
-    <!-- 5. Autofocus -->
-    <li data-cat="control" class="reveal project">
-      <div class="when"><span class="mono">May 2026</span><span class="tag-sm">Year 2</span></div>
-      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
-        <header>
-          <h3>Lens autofocus control system</h3>
-          <p class="role">Team of five · modelling and controller design</p>
-        </header>
-        <p>Moving a camera lens to exactly the right spot so the image lands sharp on the sensor. We chose a rack-and-pinion drive, derived its second-order model and turned it into state-space form. Then we compared a tuned PD controller with state feedback, placing the poles with Ackermann's formula.</p>
-        <ul class="facts">
-          <li>The high-gain PD controller oscillated; the tuned one (K<sub>p</sub> = 5, K<sub>d</sub> = 10) settled cleanly</li>
-          <li>State feedback reached the set point smoothly with little control effort</li>
-        </ul>
-        <div class="gallery">
-          <button class="shot wide" data-full="assets/img/af-simulink.webp"><img src="assets/img/af-simulink.webp" alt="Simulink model of the closed-loop lens position controller" loading="lazy"></button>
-          <button class="shot" data-full="assets/img/af-pd.webp"><img src="assets/img/af-pd.webp" alt="Tuned PD controller response: position, velocity, torque and error" loading="lazy"></button>
-          <button class="shot" data-full="assets/img/af-statefb.webp"><img src="assets/img/af-statefb.webp" alt="State-feedback response: position, velocity and control effort" loading="lazy"></button>
-        </div>
-        <ul class="tags"><li>State-space</li><li>Pole placement</li><li>PD control</li><li>MATLAB / Simulink</li></ul>
-      </article>
-    </li>
-
     <!-- 4. Gesture -->
     <li data-cat="ai" class="reveal project">
       <div class="when"><span class="mono">Dec 2025</span><span class="tag-sm">Year 2</span></div>
@@ -228,6 +206,28 @@
           <button class="shot wide" data-full="assets/img/gesture-click.webp"><img src="assets/img/gesture-click.webp" alt="Hand in the left-click gesture" loading="lazy"></button>
         </div>
         <ul class="tags"><li>Python</li><li>MediaPipe</li><li>OpenCV</li><li>Neural networks</li><li>Raspberry Pi 5</li></ul>
+      </article>
+    </li>
+
+    <!-- 5. Autofocus -->
+    <li data-cat="control" class="reveal project">
+      <div class="when"><span class="mono">May 2026</span><span class="tag-sm">Year 2</span></div>
+      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
+        <header>
+          <h3>Lens autofocus control system</h3>
+          <p class="role">Team of five · modelling and controller design</p>
+        </header>
+        <p>Moving a camera lens to exactly the right spot so the image lands sharp on the sensor. We chose a rack-and-pinion drive, derived its second-order model and turned it into state-space form. Then we compared a tuned PD controller with state feedback, placing the poles with Ackermann's formula.</p>
+        <ul class="facts">
+          <li>The high-gain PD controller oscillated; the tuned one (K<sub>p</sub> = 5, K<sub>d</sub> = 10) settled cleanly</li>
+          <li>State feedback reached the set point smoothly with little control effort</li>
+        </ul>
+        <div class="gallery">
+          <button class="shot wide" data-full="assets/img/af-simulink.webp"><img src="assets/img/af-simulink.webp" alt="Simulink model of the closed-loop lens position controller" loading="lazy"></button>
+          <button class="shot" data-full="assets/img/af-pd.webp"><img src="assets/img/af-pd.webp" alt="Tuned PD controller response: position, velocity, torque and error" loading="lazy"></button>
+          <button class="shot" data-full="assets/img/af-statefb.webp"><img src="assets/img/af-statefb.webp" alt="State-feedback response: position, velocity and control effort" loading="lazy"></button>
+        </div>
+        <ul class="tags"><li>State-space</li><li>Pole placement</li><li>PD control</li><li>MATLAB / Simulink</li></ul>
       </article>
     </li>
 
