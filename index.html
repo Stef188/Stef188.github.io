@@ -33,6 +33,7 @@
 <header class="nav">
   <a class="brand" href="#top"><span class="brand-mark">RS</span><span class="brand-name">raresstefan<span class="dim">.com</span></span></a>
   <nav aria-label="Main">
+    <a href="#about">About</a>
     <a href="#work">Work</a>
     <a href="#experience">Experience</a>
     <a href="#skills">Skills</a>
@@ -61,7 +62,7 @@
   <canvas id="armCanvas" class="arm-canvas" aria-hidden="true"></canvas>
   <div class="hero-text">
     <p class="kicker reveal"><span class="dot"></span> Robotics &amp; Intelligent Devices · Maynooth University</p>
-    <h1 class="glitch reveal" data-text="Rares-Stefan Mihai">Rares-Stefan Mihai</h1>
+    <h1 class="glitch reveal big" data-text="RARES-STEFAN MIHAI"><span>Rares-Stefan</span> <span>Mihai</span></h1>
     <p class="lede reveal">I build robots that <span class="rotator" id="rotator" aria-live="polite">see</span><span class="caret" aria-hidden="true"></span><br>from robot arms trained with imitation learning to an autonomous boat that collects floating waste.</p>
     <ul class="stats reveal">
       <li><b><span class="count" data-to="3">3</span>rd</b><span>IEEE Global Robot Championships, Malta 2026, AI Arm Challenge</span></li>
@@ -85,9 +86,21 @@
   </div>
 </div>
 
-<section class="section" id="work">
+<div class="hatch" aria-hidden="true"></div>
+
+<section class="section about" id="about">
   <header class="section-head">
     <span class="num">01</span>
+    <h2># about</h2>
+  </header>
+  <p class="statement" id="statement">I'm a Robotics &amp; Intelligent Devices student at Maynooth University who learns by building. In two years I've gone from a 3D-printed mouse case to robot arms that sort, pour and fold on their own, and I now lead the autonomy work on a boat that cleans waterways. I care about robots that leave the lab and do useful physical work.</p>
+</section>
+
+<div class="hatch" aria-hidden="true"></div>
+
+<section class="section" id="work">
+  <header class="section-head">
+    <span class="num">02</span>
     <h2>Selected work</h2>
     <p>From my first CAD part to physical AI, in the order I built them.</p>
   </header>
@@ -98,12 +111,14 @@
     <button type="button" class="chip" aria-pressed="false" data-filter="hardware">Hardware &amp; CAD</button>
   </div>
 
+  <div class="work-layout">
+  <aside class="index" aria-label="Project index"><ol id="projIndex"></ol><p class="index-count mono" id="indexCount">01 / 07</p></aside>
   <ol class="timeline" id="timeline">
 
     <!-- 1. CAD -->
     <li data-cat="hardware" class="reveal project">
       <div class="when"><span class="mono">Oct 2024</span><span class="tag-sm">Year 1</span></div>
-      <article class="card tilt">
+      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
         <header>
           <h3>3D-printed case for a wireless mouse</h3>
           <p class="role">Team leader · my design was chosen as the final one</p>
@@ -125,7 +140,7 @@
     <!-- 2. PCB -->
     <li data-cat="hardware" class="reveal project">
       <div class="when"><span class="mono">Nov 2024</span><span class="tag-sm">Year 1</span></div>
-      <article class="card tilt">
+      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
         <header>
           <h3>0–5 V digital voltmeter PCB</h3>
           <p class="role">Secondary designer · schematic and technical write-up</p>
@@ -145,7 +160,7 @@
     <!-- 3. Object tracker -->
     <li data-cat="control" class="reveal project">
       <div class="when"><span class="mono">May 2025</span><span class="tag-sm">Year 1</span></div>
-      <article class="card tilt">
+      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
         <header>
           <h3>PID object-following robot</h3>
           <p class="role">Team of eight · control model and implementation</p>
@@ -168,7 +183,7 @@
     <!-- 4. Gesture -->
     <li data-cat="ai" class="reveal project">
       <div class="when"><span class="mono">Dec 2025</span><span class="tag-sm">Year 2</span></div>
-      <article class="card tilt">
+      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
         <header>
           <h3>Hand-gesture control for a computer</h3>
           <p class="role">Team of three · I wrote the gesture recognition</p>
@@ -177,11 +192,11 @@
         <ul class="facts">
           <li>Thumb + index = left click · thumb + middle = right click · fist = scroll</li>
           <li>About 180 training images per gesture, with cursor smoothing to stop jitter</li>
-          <li>The model only runs when needed, so the Pi keeps a usable frame rate</li>
+          <li>Runs live at about 30 FPS on the Pi: the model only runs when it is needed</li>
         </ul>
         <div class="gallery">
           <button class="shot wide" data-full="assets/img/gesture-move.webp"><img src="assets/img/gesture-move.webp" alt="Hand detected with landmarks and a bounding box, in move mode" loading="lazy"></button>
-          <button class="shot" data-full="assets/img/gesture-click.webp"><img src="assets/img/gesture-click.webp" alt="Hand in the left-click gesture" loading="lazy"></button>
+          <button class="shot wide" data-full="assets/img/gesture-click.webp"><img src="assets/img/gesture-click.webp" alt="Hand in the left-click gesture" loading="lazy"></button>
         </div>
         <ul class="tags"><li>Python</li><li>MediaPipe</li><li>OpenCV</li><li>Neural networks</li><li>Raspberry Pi 5</li></ul>
       </article>
@@ -190,7 +205,7 @@
     <!-- 5. Autofocus -->
     <li data-cat="control" class="reveal project">
       <div class="when"><span class="mono">May 2026</span><span class="tag-sm">Year 2</span></div>
-      <article class="card tilt">
+      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
         <header>
           <h3>Lens autofocus control system</h3>
           <p class="role">Team of five · modelling and controller design</p>
@@ -212,7 +227,7 @@
     <!-- 6. Physical AI -->
     <li data-cat="ai" class="reveal project featured">
       <div class="when"><span class="mono">Jun–Nov 2026</span><span class="tag-sm">Year 3</span></div>
-      <article class="card tilt">
+      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
         <header>
           <span class="badge">3rd place · IEEE Global Robot Championships, Malta</span>
           <h3>Physical AI with SO-101 robot arms</h3>
@@ -237,7 +252,7 @@
     <!-- 7. USV -->
     <li data-cat="ai hardware" class="reveal project featured">
       <div class="when"><span class="mono">Oct 2026 –</span><span class="tag-sm live">in progress</span></div>
-      <article class="card tilt">
+      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
         <header>
           <h3>Autonomous water-surface waste collection robot</h3>
           <p class="role">Lead for embedded systems and autonomy</p>
@@ -255,11 +270,12 @@
     </li>
 
   </ol>
+  </div>
 </section>
 
-<section class="section" id="experience">
+<section class="section invert" id="experience">
   <header class="section-head">
-    <span class="num">02</span>
+    <span class="num">03</span>
     <h2>Leadership &amp; awards</h2>
   </header>
 
@@ -319,7 +335,7 @@
 
 <section class="section" id="skills">
   <header class="section-head">
-    <span class="num">03</span>
+    <span class="num">04</span>
     <h2>Toolkit</h2>
   </header>
   <div class="skills">
@@ -332,9 +348,11 @@
   </div>
 </section>
 
+<div class="hatch" aria-hidden="true"></div>
+
 <section class="section contact" id="contact">
   <header class="section-head">
-    <span class="num">04</span>
+    <span class="num">05</span>
     <h2>Get in touch</h2>
     <p>Open to internships, research placements and robotics competitions.</p>
   </header>
@@ -360,5 +378,6 @@
 
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/motion.js" defer></script>
+<script src="assets/js/editorial.js" defer></script>
 </body>
 </html>

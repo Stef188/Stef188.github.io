@@ -115,6 +115,8 @@
   const tgt = { x: 0, y: 0 }, eff = { x: 0, y: 0 };
   let lastMove = -1e9, running = true, colour = accent(), grip = 0, holding = null;
   const blocks = [];
+  const ripples = [];
+  let simT = 0;
   const palette = ["#22d3ee", "#4ade80", "#fbbf24", "#e879f9", "#f87171"];
 
   function size() {
@@ -197,6 +199,42 @@
     const light = root.dataset.theme === "light";
     const ink = light ? "rgba(15,23,32," : "rgba(230,237,243,";
 
+    // Wireframe terrain (rippling mesh), with ripples where blocks land
+    simT = t;
+    const horizon = H * 0.16, rows = 16, step = W < 760 ? 34 : 28;
+    for (let k = ripples.length - 1; k >= 0; k--) if (t - ripples[k].t0 > 2600) ripples.splice(k, 1);
+    const pts = [];
+    for (let i = 0; i <= rows; i++) {
+      const z = i / rows, y0 = horizon + (floorY - horizon) * Math.pow(z, 1.7), row = [];
+      for (let x = -step; x <= W + step; x += step) {
+        let h = (6 + 10 * z) * Math.sin(x * 0.011 + t * 0.0007 + i * 0.55) * Math.cos(x * 0.004 - t * 0.0004);
+        ripples.forEach(r => {
+          const d = Math.abs(x - r.x) / 40 + (1 - z) * 6, age = (t - r.t0) / 1000;
+          h += 22 * z * Math.exp(-age * 1.6) * Math.exp(-Math.abs(d - age * 8) * 0.6) * Math.sin(d * 2 - age * 10);
+        });
+        row.push([x, y0 - h * z]);
+      }
+      pts.push(row);
+    }
+    ctx.lineWidth = 1;
+    pts.forEach((row, i) => {
+      ctx.strokeStyle = ink + (0.025 + 0.07 * (i / rows)) + ")";
+      ctx.beginPath(); row.forEach(([x, y], j) => j ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+    });
+    ctx.strokeStyle = ink + "0.045)";
+    for (let j = 0; j < pts[0].length; j += 1) {
+      ctx.beginPath(); pts.forEach((row, i) => i ? ctx.lineTo(row[j][0], row[j][1]) : ctx.moveTo(row[j][0], row[j][1])); ctx.stroke();
+    }
+
+    // Training telemetry, top right
+    if (W > 760) {
+      ctx.font = "11px ui-monospace, Consolas, monospace"; ctx.fillStyle = ink + "0.32)"; ctx.textAlign = "right";
+      const ep = 72 + Math.floor(t / 4000) % 60, loss = (0.042 + 0.006 * Math.sin(t / 1300)).toFixed(4);
+      ctx.fillText(`policy ACT · ep ${String(ep).padStart(3, "0")} · loss ${loss}`, W - 24, 34);
+      ctx.fillText(`chunk 100 · hz 30 · ${holding ? "grasp ●" : "grasp ○"}`, W - 24, 50);
+      ctx.textAlign = "left";
+    }
+
     // Reach envelope + floor
     ctx.save();
     ctx.setLineDash([3, 7]);
@@ -216,7 +254,7 @@
           if (o === b || o.held) return;
           if (Math.abs(o.x - b.x) < b.s * 0.8 && o.y >= b.y - 1) rest = Math.min(rest, o.y - b.s);
         });
-        if (b.y >= rest) { b.y = rest; b.vy = 0; }
+        if (b.y >= rest) { if (b.vy > 3) ripples.push({ x: b.x + b.s / 2, t0: simT }); b.y = rest; b.vy = 0; }
       }
       ctx.fillStyle = b.c; ctx.globalAlpha = 0.9;
       ctx.fillRect(b.x, b.y, b.s, b.s);

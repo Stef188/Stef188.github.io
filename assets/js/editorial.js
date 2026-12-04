@@ -1,0 +1,53 @@
+// v3: scroll-lit statement, sticky project index with scroll-spy.
+(function () {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Statement: split into words and light them up as the paragraph scrolls through the viewport */
+  const st = document.getElementById("statement");
+  if (st) {
+    const keys = ["building.", "sort,", "pour", "fold", "boat", "useful", "physical", "work."];
+    st.innerHTML = st.textContent.trim().split(/\s+/).map(w =>
+      `<span class="w${keys.includes(w) ? " key" : ""}">${w.replace(/&/g, "&amp;")}</span>`).join(" ");
+    const words = [...st.querySelectorAll(".w")];
+    const lit = () => {
+      if (reduce) { words.forEach(w => w.classList.add("on")); return; }
+      const r = st.getBoundingClientRect();
+      const p = Math.min(Math.max((innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35), 0), 1);
+      const n = Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle("on", i < n));
+    };
+    addEventListener("scroll", lit, { passive: true });
+    lit();
+  }
+
+  /* Project index */
+  const list = document.getElementById("projIndex");
+  const count = document.getElementById("indexCount");
+  if (!list) return;
+  const projects = [...document.querySelectorAll("#timeline .project")];
+  projects.forEach((p, i) => {
+    p.id = p.id || "p" + (i + 1);
+    const li = document.createElement("li");
+    li.innerHTML = `<a href="#${p.id}">${p.querySelector("h3").textContent}</a>`;
+    list.appendChild(li);
+  });
+  const items = [...list.children];
+  const total = String(projects.length).padStart(2, "0");
+
+  function spy() {
+    const mid = innerHeight * 0.4;
+    let active = 0;
+    projects.forEach((p, i) => {
+      if (p.classList.contains("hidden")) return;
+      if (p.getBoundingClientRect().top < mid) active = i;
+    });
+    items.forEach((li, i) => {
+      li.classList.toggle("active", i === active);
+      li.classList.toggle("gone", projects[i].classList.contains("hidden"));
+    });
+    count.textContent = String(active + 1).padStart(2, "0") + " / " + total;
+  }
+  addEventListener("scroll", spy, { passive: true });
+  document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => setTimeout(spy, 480)));
+  spy();
+})();
