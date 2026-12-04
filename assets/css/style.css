@@ -514,3 +514,12 @@ h1.big span:last-child {
 h1.big:hover span:last-child { opacity: 1; filter: blur(0); transform: none; }
 @media (hover: none) { h1.big span:last-child { opacity: .9; filter: none; transform: none; } }
 @media (prefers-reduced-motion: reduce) { h1.big span:last-child { transition: opacity .2s; } }
+.gallery:has(.presentation) .clip.portrait-clip { height: auto; min-height: 400px; }
+@media (max-width: 720px) {
+  .gallery:has(.presentation) .shot.wide:last-child { grid-column: span 1; height: auto; }
+  .gallery:has(.presentation) .clip.portrait-clip { min-height: 0; height: 380px; grid-row: span 1; }
+}
+@media (max-width: 720px) {
+  .gallery:has(.presentation) { grid-template-columns: 1fr; }
+  .gallery:has(.presentation) > * { grid-column: auto !important; }
+}
