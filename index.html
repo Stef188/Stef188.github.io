@@ -62,7 +62,7 @@
   <canvas id="armCanvas" class="arm-canvas" aria-hidden="true"></canvas>
   <div class="hero-text">
     <p class="kicker reveal"><span class="dot"></span> Robotics &amp; Intelligent Devices · Maynooth University</p>
-    <h1 class="glitch reveal big" data-text="RARES-STEFAN MIHAI"><span>Rares-Stefan</span> <span>Mihai</span></h1>
+    <h1 class="glitch reveal big" data-text="RARES-STEFAN"><span>Rares-Stefan</span> <span>Mihai</span></h1>
     <p class="lede reveal">I build robots that <span class="rotator" id="rotator" aria-live="polite">see</span><span class="caret" aria-hidden="true"></span><br>from robot arms trained with imitation learning to an autonomous unmanned surface vessel (USV) that collects floating waste.</p>
     <ul class="stats reveal">
       <li><b><span class="count" data-to="3">3</span>rd</b><span>IEEE Global Robot Championships, Malta 2026, AI Arm Challenge</span></li>
@@ -105,7 +105,7 @@
   <header class="section-head">
     <span class="num">02</span>
     <h2>Selected work</h2>
-    <p>From my first CAD part to physical AI, in the order I built them.</p>
+    <p>Newest first: from physical AI and the USV back to my first CAD part.</p>
   </header>
   <div class="filters" role="group" aria-label="Filter projects">
     <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
@@ -118,112 +118,48 @@
   <aside class="index" aria-label="Project index"><ol id="projIndex"></ol><p class="index-count mono" id="indexCount">01 / 07</p></aside>
   <ol class="timeline" id="timeline">
 
-    <!-- 1. CAD -->
-    <li data-cat="hardware" class="reveal project">
-      <div class="when"><span class="mono">Oct 2024</span><span class="tag-sm">Year 1</span></div>
+    <!-- 8. USV -->
+    <li data-cat="ai hardware" class="reveal project featured">
+      <div class="when"><span class="mono">Oct 2026 –</span><span class="tag-sm live">in progress</span></div>
       <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
         <header>
-          <h3>3D-printed case for a wireless mouse</h3>
-          <p class="role">Team leader · my design was chosen as the final one</p>
+          <h3>Autonomous waste-collection USV</h3>
+          <p class="role">Lead for embedded systems and autonomy</p>
         </header>
-        <p>Our first engineering project: design and 3D-print a case for a wireless PC mouse in six weeks. Each of us proposed a design, and the team voted for mine. I modelled the main body. The final 136 × 77 mm case has a pocket shaped to the mouse, a compartment for spare AAA batteries and a hinged lid with a latch.</p>
+        <p>A custom unmanned surface vessel (USV) that finds and collects floating rubbish by itself. It has twin hulls carrying the batteries and electronics, a collection frame between them and a stereo depth camera on a mast. I'm building the real-time detection and the autonomous navigation and obstacle avoidance.</p>
         <ul class="facts">
-          <li>Printed and tested: both hinges and the latch worked first time</li>
-          <li>Led the weekly meetings and taught the first SolidWorks session</li>
+          <li>YOLOv8n detector for bottles and cans, with depth from an Intel RealSense camera</li>
+          <li>Next: path planning to targets and obstacle avoidance on the water</li>
         </ul>
         <div class="gallery">
-          <button class="shot wide" data-full="assets/img/cad-3d.webp"><img src="assets/img/cad-3d.webp" alt="SolidWorks model of the mouse case with mouse and battery compartments labelled" loading="lazy"></button>
-          <button class="shot" data-full="assets/img/cad-printed.webp"><img src="assets/img/cad-printed.webp" alt="The printed case open with the mouse inside" loading="lazy"></button>
-          <button class="shot" data-full="assets/img/cad-drawing.webp"><img src="assets/img/cad-drawing.webp" alt="SolidWorks 2D drawing with dimensions" loading="lazy"></button>
+          <button class="shot wide" data-full="assets/img/usv-cad.webp"><img src="assets/img/usv-cad.webp" alt="CAD model of the waste collection USV" loading="lazy"></button>
         </div>
-        <ul class="tags"><li>SolidWorks</li><li>3D printing</li><li>Team leadership</li></ul>
+        <ul class="tags"><li>Embedded systems</li><li>YOLOv8</li><li>Depth cameras</li><li>Path planning</li></ul>
       </article>
     </li>
 
-    <!-- 2. PCB -->
-    <li data-cat="hardware" class="reveal project">
-      <div class="when"><span class="mono">Nov 2024</span><span class="tag-sm">Year 1</span></div>
+    <!-- 7. Physical AI -->
+    <li data-cat="ai" class="reveal project featured">
+      <div class="when"><span class="mono">Nov 2026</span><span class="tag-sm">Year 3</span></div>
       <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
         <header>
-          <h3>0–5 V digital voltmeter PCB</h3>
-          <p class="role">Secondary designer · schematic and technical write-up</p>
+          <span class="badge">3rd place · IEEE Global Robot Championships, Malta</span>
+          <h3>Physical AI with SO-101 robot arms</h3>
+          <p class="role">TORC team leader · representing Maynooth University and IEEE UK &amp; Ireland</p>
         </header>
-        <p>A voltmeter built around an 8051 microcontroller. An ADC0804 converts the input voltage to 8 bits, and the AT89S51 drives two multiplexed seven-segment displays through switching transistors. I drew the schematic in EasyEDA with Maksym, ran the transient simulation and laid the board out for manufacturing.</p>
+        <p>Two low-cost SO-101 arms that work on their own, trained mostly from human demonstrations. I recorded the datasets, trained the policies and ran them live in the AI Arm Challenge, where we placed 3rd. Where learning wasn't reliable enough, I used classical methods: a coordinate-based sorter with inverse kinematics did better than the learned policy on some tasks.</p>
         <ul class="facts">
-          <li>AT89S51 + ADC0804, two multiplexed 7-segment displays</li>
-          <li>Simulated in EasyEDA, with a bill of materials, sent for manufacture</li>
+          <li>Tasks: colour sorting, shape sorting, sorting moving objects, pouring, folding clothes, building and knocking down block towers</li>
+          <li>Methods: ACT imitation learning, vision-language-action models, classical inverse kinematics</li>
         </ul>
-        <div class="gallery">
-          <button class="shot wide" data-full="assets/img/pcb-schematic.webp"><img src="assets/img/pcb-schematic.webp" alt="EasyEDA schematic of the 8051 voltmeter with a transient simulation" loading="lazy"></button>
+        <div class="gallery so101">
+          <figure class="clip wide2"><video src="assets/video/so101-sort.mp4" poster="assets/img/so101-sort-poster.webp" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Training session in the lab with our two SO-101 arms and coloured blocks"></video><figcaption class="mono">▶ training session in the lab</figcaption></figure>
+          <button class="shot wide" data-full="assets/img/so101-table.webp"><img src="assets/img/so101-table.webp" alt="Our two SO-101 arms on the competition table in Malta with coloured bins and blocks" loading="lazy"></button>
+          <button class="shot" data-full="assets/img/so101-award.webp"><img src="assets/img/so101-award.webp" alt="Receiving the 3rd-place certificates on stage in Malta" loading="lazy"></button>
+          <button class="shot" data-full="assets/img/so101-stage.webp"><img src="assets/img/so101-stage.webp" alt="Being interviewed on stage at the IEEE Global Robot Championships" loading="lazy"></button>
+          <button class="shot wide fit" data-full="assets/img/so101-torc.webp"><img src="assets/img/so101-torc.webp" alt="IEEE Global Robot Championships 2026 team card: TORC, Rares Stefan Mihai, Maynooth University IEEE Student Branch" loading="lazy"></button>
         </div>
-        <ul class="tags"><li>EasyEDA</li><li>8051</li><li>ADC</li><li>SPICE</li></ul>
-      </article>
-    </li>
-
-    <!-- 3. Object tracker -->
-    <li data-cat="control" class="reveal project">
-      <div class="when"><span class="mono">May 2025</span><span class="tag-sm">Year 1</span></div>
-      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
-        <header>
-          <h3>PID leader–follower robots</h3>
-          <p class="role">Team of eight · control model and implementation</p>
-        </header>
-        <p>Two Makeblock robots: a leader, and a follower that tracks it, matches its speed, avoids obstacles and holds a 30 cm gap (±2 cm). An ultrasonic sensor measures the distance and a PID controller speeds the motors up or down. We modelled the DC motors and the closed loop in MATLAB/Simulink, tuned the gains, then put the controller on a Makeblock MegaPi.</p>
-        <ul class="facts">
-          <li>In simulation the robot settles at the set distance within 4–5 s</li>
-          <li>The ultrasonic sensor measured within 20 mm in bench tests</li>
-        </ul>
-        <div class="gallery">
-          <button class="shot" data-full="assets/img/tracker-robot.webp"><img src="assets/img/tracker-robot.webp" alt="The tracked follower robot with its MegaPi board and battery pack" loading="lazy"></button>
-          <button class="shot" data-full="assets/img/tracker-robot-2.webp"><img src="assets/img/tracker-robot-2.webp" alt="The robot with its ultrasonic sensor at the front" loading="lazy"></button>
-          <button class="shot wide" data-full="assets/img/tracker-simulink.webp"><img src="assets/img/tracker-simulink.webp" alt="Simulink model of the PID distance controller" loading="lazy"></button>
-          <button class="shot wide" data-full="assets/img/tracker-response.webp"><img src="assets/img/tracker-response.webp" alt="Simulated step response settling at the target distance" loading="lazy"></button>
-        </div>
-        <ul class="tags"><li>PID control</li><li>MATLAB / Simulink</li><li>Ultrasonic sensing</li><li>Makeblock</li></ul>
-      </article>
-    </li>
-
-    <!-- 4. Gesture -->
-    <li data-cat="ai" class="reveal project">
-      <div class="when"><span class="mono">Dec 2025</span><span class="tag-sm">Year 2</span></div>
-      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
-        <header>
-          <h3>Hand-gesture control for a computer</h3>
-          <p class="role">Team of three · I wrote the gesture recognition</p>
-        </header>
-        <p>Controlling a desktop without touching it. A camera on a Raspberry Pi 5 tracks 21 hand landmarks with MediaPipe. A small neural network (42 inputs, 128-neuron hidden layer) maps the hand position to the cursor, and gestures between fingertips trigger clicks.</p>
-        <ul class="facts">
-          <li>Thumb + index = left click · thumb + middle = right click · fist = scroll</li>
-          <li>About 180 training images per gesture, with cursor smoothing to stop jitter</li>
-          <li>Runs live at about 30 FPS on the Pi: the model only runs when it is needed</li>
-        </ul>
-        <div class="gallery">
-          <button class="shot wide" data-full="assets/img/gesture-move.webp"><img src="assets/img/gesture-move.webp" alt="Hand detected with landmarks and a bounding box, in move mode" loading="lazy"></button>
-          <button class="shot wide" data-full="assets/img/gesture-click.webp"><img src="assets/img/gesture-click.webp" alt="Hand in the left-click gesture" loading="lazy"></button>
-        </div>
-        <ul class="tags"><li>Python</li><li>MediaPipe</li><li>OpenCV</li><li>Neural networks</li><li>Raspberry Pi 5</li></ul>
-      </article>
-    </li>
-
-    <!-- 5. Autofocus -->
-    <li data-cat="control" class="reveal project">
-      <div class="when"><span class="mono">May 2026</span><span class="tag-sm">Year 2</span></div>
-      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
-        <header>
-          <h3>Lens autofocus control system</h3>
-          <p class="role">Team of five · modelling and controller design</p>
-        </header>
-        <p>Moving a camera lens to exactly the right spot so the image lands sharp on the sensor. We chose a rack-and-pinion drive, derived its second-order model and turned it into state-space form. Then we compared a tuned PD controller with state feedback, placing the poles with Ackermann's formula.</p>
-        <ul class="facts">
-          <li>The high-gain PD controller oscillated; the tuned one (K<sub>p</sub> = 5, K<sub>d</sub> = 10) settled cleanly</li>
-          <li>State feedback reached the set point smoothly with little control effort</li>
-        </ul>
-        <div class="gallery">
-          <button class="shot wide" data-full="assets/img/af-simulink.webp"><img src="assets/img/af-simulink.webp" alt="Simulink model of the closed-loop lens position controller" loading="lazy"></button>
-          <button class="shot" data-full="assets/img/af-pd.webp"><img src="assets/img/af-pd.webp" alt="Tuned PD controller response: position, velocity, torque and error" loading="lazy"></button>
-          <button class="shot" data-full="assets/img/af-statefb.webp"><img src="assets/img/af-statefb.webp" alt="State-feedback response: position, velocity and control effort" loading="lazy"></button>
-        </div>
-        <ul class="tags"><li>State-space</li><li>Pole placement</li><li>PD control</li><li>MATLAB / Simulink</li></ul>
+        <ul class="tags"><li>LeRobot</li><li>ACT</li><li>VLA</li><li>PyTorch</li><li>Inverse kinematics</li></ul>
       </article>
     </li>
 
@@ -250,48 +186,114 @@
       </article>
     </li>
 
-    <!-- 7. Physical AI -->
-    <li data-cat="ai" class="reveal project featured">
-      <div class="when"><span class="mono">Nov 2026</span><span class="tag-sm">Year 3</span></div>
+    <!-- 5. Autofocus -->
+    <li data-cat="control" class="reveal project">
+      <div class="when"><span class="mono">May 2026</span><span class="tag-sm">Year 2</span></div>
       <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
         <header>
-          <span class="badge">3rd place · IEEE Global Robot Championships, Malta</span>
-          <h3>Physical AI with SO-101 robot arms</h3>
-          <p class="role">TORC team leader · representing Maynooth University and IEEE UK &amp; Ireland</p>
+          <h3>Lens autofocus control system</h3>
+          <p class="role">Team of five · modelling and controller design</p>
         </header>
-        <p>Two low-cost SO-101 arms that work on their own, trained mostly from human demonstrations. I recorded the datasets, trained the policies and ran them live in the AI Arm Challenge, where we placed 3rd. Where learning wasn't reliable enough, I used classical methods: a coordinate-based sorter with inverse kinematics did better than the learned policy on some tasks.</p>
+        <p>Moving a camera lens to exactly the right spot so the image lands sharp on the sensor. We chose a rack-and-pinion drive, derived its second-order model and turned it into state-space form. Then we compared a tuned PD controller with state feedback, placing the poles with Ackermann's formula.</p>
         <ul class="facts">
-          <li>Tasks: colour sorting, shape sorting, sorting moving objects, pouring, folding clothes, building and knocking down block towers</li>
-          <li>Methods: ACT imitation learning, vision-language-action models, classical inverse kinematics</li>
+          <li>The high-gain PD controller oscillated; the tuned one (K<sub>p</sub> = 5, K<sub>d</sub> = 10) settled cleanly</li>
+          <li>State feedback reached the set point smoothly with little control effort</li>
         </ul>
-        <div class="gallery so101">
-          <figure class="clip wide2"><video src="assets/video/so101-sort.mp4" poster="assets/img/so101-sort-poster.webp" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Our two SO-101 arms sorting coloured blocks into bins"></video><figcaption class="mono">▶ autonomous sorting, testing in the lab</figcaption></figure>
-          <button class="shot wide" data-full="assets/img/so101-table.webp"><img src="assets/img/so101-table.webp" alt="Our two SO-101 arms on the competition table in Malta with coloured bins and blocks" loading="lazy"></button>
-          <button class="shot" data-full="assets/img/so101-award.webp"><img src="assets/img/so101-award.webp" alt="Receiving the 3rd-place certificates on stage in Malta" loading="lazy"></button>
-          <button class="shot" data-full="assets/img/so101-stage.webp"><img src="assets/img/so101-stage.webp" alt="Being interviewed on stage at the IEEE Global Robot Championships" loading="lazy"></button>
-          <button class="shot wide fit" data-full="assets/img/so101-torc.webp"><img src="assets/img/so101-torc.webp" alt="IEEE Global Robot Championships 2026 team card: TORC, Rares Stefan Mihai, Maynooth University IEEE Student Branch" loading="lazy"></button>
+        <div class="gallery">
+          <button class="shot wide" data-full="assets/img/af-simulink.webp"><img src="assets/img/af-simulink.webp" alt="Simulink model of the closed-loop lens position controller" loading="lazy"></button>
+          <button class="shot" data-full="assets/img/af-pd.webp"><img src="assets/img/af-pd.webp" alt="Tuned PD controller response: position, velocity, torque and error" loading="lazy"></button>
+          <button class="shot" data-full="assets/img/af-statefb.webp"><img src="assets/img/af-statefb.webp" alt="State-feedback response: position, velocity and control effort" loading="lazy"></button>
         </div>
-        <ul class="tags"><li>LeRobot</li><li>ACT</li><li>VLA</li><li>PyTorch</li><li>Inverse kinematics</li></ul>
+        <ul class="tags"><li>State-space</li><li>Pole placement</li><li>PD control</li><li>MATLAB / Simulink</li></ul>
       </article>
     </li>
 
-    <!-- 8. USV -->
-    <li data-cat="ai hardware" class="reveal project featured">
-      <div class="when"><span class="mono">Oct 2026 –</span><span class="tag-sm live">in progress</span></div>
+    <!-- 4. Gesture -->
+    <li data-cat="ai" class="reveal project">
+      <div class="when"><span class="mono">Dec 2025</span><span class="tag-sm">Year 2</span></div>
       <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
         <header>
-          <h3>Autonomous waste-collection USV</h3>
-          <p class="role">Lead for embedded systems and autonomy</p>
+          <h3>Hand-gesture control for a computer</h3>
+          <p class="role">Team of three · I wrote the gesture recognition</p>
         </header>
-        <p>A custom unmanned surface vessel (USV) that finds and collects floating rubbish by itself. It has twin hulls carrying the batteries and electronics, a collection frame between them and a stereo depth camera on a mast. I'm building the real-time detection and the autonomous navigation and obstacle avoidance.</p>
+        <p>Controlling a desktop without touching it. A camera on a Raspberry Pi 5 tracks 21 hand landmarks with MediaPipe. A small neural network (42 inputs, 128-neuron hidden layer) maps the hand position to the cursor, and gestures between fingertips trigger clicks.</p>
         <ul class="facts">
-          <li>YOLOv8n detector for bottles and cans, with depth from an Intel RealSense camera</li>
-          <li>Next: path planning to targets and obstacle avoidance on the water</li>
+          <li>Thumb + index = left click · thumb + middle = right click · fist = scroll</li>
+          <li>About 180 training images per gesture, with cursor smoothing to stop jitter</li>
+          <li>Runs live at about 30 FPS on the Pi: the model only runs when it is needed</li>
         </ul>
         <div class="gallery">
-          <button class="shot wide" data-full="assets/img/usv-cad.webp"><img src="assets/img/usv-cad.webp" alt="CAD model of the waste collection USV" loading="lazy"></button>
+          <figure class="clip wide2 presentation"><video src="assets/video/gesture-presentation.mp4" poster="assets/img/gesture-presentation-poster.jpg" muted playsinline preload="none" controls controlslist="nodownload noplaybackrate" disablepictureinpicture data-manual aria-label="Video presentation of the gesture control system (silent)"></video><figcaption class="mono">▶ video presentation · 2:52</figcaption></figure>
+          <button class="shot wide" data-full="assets/img/gesture-move.webp"><img src="assets/img/gesture-move.webp" alt="Hand detected with landmarks and a bounding box, in move mode" loading="lazy"></button>
+          <button class="shot wide" data-full="assets/img/gesture-click.webp"><img src="assets/img/gesture-click.webp" alt="Hand in the left-click gesture" loading="lazy"></button>
         </div>
-        <ul class="tags"><li>Embedded systems</li><li>YOLOv8</li><li>Depth cameras</li><li>Path planning</li></ul>
+        <ul class="tags"><li>Python</li><li>MediaPipe</li><li>OpenCV</li><li>Neural networks</li><li>Raspberry Pi 5</li></ul>
+      </article>
+    </li>
+
+    <!-- 3. Object tracker -->
+    <li data-cat="control" class="reveal project">
+      <div class="when"><span class="mono">May 2025</span><span class="tag-sm">Year 1</span></div>
+      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
+        <header>
+          <h3>PID leader–follower robots</h3>
+          <p class="role">Team of eight · control model and implementation</p>
+        </header>
+        <p>Two Makeblock robots: a leader, and a follower that tracks it, matches its speed, avoids obstacles and holds a 30 cm gap (±2 cm). An ultrasonic sensor measures the distance and a PID controller speeds the motors up or down. We modelled the DC motors and the closed loop in MATLAB/Simulink, tuned the gains, then put the controller on a Makeblock MegaPi.</p>
+        <ul class="facts">
+          <li>In simulation the robot settles at the set distance within 4–5 s</li>
+          <li>The ultrasonic sensor measured within 20 mm in bench tests</li>
+        </ul>
+        <div class="gallery">
+          <figure class="clip portrait-clip"><video src="assets/video/tracker-follow.mp4" poster="assets/img/tracker-follow-poster.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Testing the set following distance: the follower robot tracks the leader down the corridor"></video><figcaption class="mono">▶ testing the set following distance</figcaption></figure>
+          <button class="shot" data-full="assets/img/tracker-robot.webp"><img src="assets/img/tracker-robot.webp" alt="The tracked follower robot with its MegaPi board and battery pack" loading="lazy"></button>
+          <button class="shot" data-full="assets/img/tracker-robot-2.webp"><img src="assets/img/tracker-robot-2.webp" alt="The robot with its ultrasonic sensor at the front" loading="lazy"></button>
+          <button class="shot wide" data-full="assets/img/tracker-simulink.webp"><img src="assets/img/tracker-simulink.webp" alt="Simulink model of the PID distance controller" loading="lazy"></button>
+          <button class="shot wide" data-full="assets/img/tracker-response.webp"><img src="assets/img/tracker-response.webp" alt="Simulated step response settling at the target distance" loading="lazy"></button>
+        </div>
+        <ul class="tags"><li>PID control</li><li>MATLAB / Simulink</li><li>Ultrasonic sensing</li><li>Makeblock</li></ul>
+      </article>
+    </li>
+
+    <!-- 2. PCB -->
+    <li data-cat="hardware" class="reveal project">
+      <div class="when"><span class="mono">Nov 2024</span><span class="tag-sm">Year 1</span></div>
+      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
+        <header>
+          <h3>0–5 V digital voltmeter PCB</h3>
+          <p class="role">Secondary designer · schematic and technical write-up</p>
+        </header>
+        <p>A voltmeter built around an 8051 microcontroller. An ADC0804 converts the input voltage to 8 bits, and the AT89S51 drives two multiplexed seven-segment displays through switching transistors. I drew the schematic in EasyEDA with Maksym, ran the transient simulation and laid the board out for manufacturing.</p>
+        <ul class="facts">
+          <li>AT89S51 + ADC0804, two multiplexed 7-segment displays</li>
+          <li>Simulated in EasyEDA, with a bill of materials, sent for manufacture</li>
+        </ul>
+        <div class="gallery">
+          <button class="shot wide" data-full="assets/img/pcb-schematic.webp"><img src="assets/img/pcb-schematic.webp" alt="EasyEDA schematic of the 8051 voltmeter with a transient simulation" loading="lazy"></button>
+        </div>
+        <ul class="tags"><li>EasyEDA</li><li>8051</li><li>ADC</li><li>SPICE</li></ul>
+      </article>
+    </li>
+
+    <!-- 1. CAD -->
+    <li data-cat="hardware" class="reveal project">
+      <div class="when"><span class="mono">Oct 2024</span><span class="tag-sm">Year 1</span></div>
+      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
+        <header>
+          <h3>3D-printed case for a wireless mouse</h3>
+          <p class="role">Team leader · my design was chosen as the final one</p>
+        </header>
+        <p>Our first engineering project: design and 3D-print a case for a wireless PC mouse in six weeks. Each of us proposed a design, and the team voted for mine. I modelled the main body. The final 136 × 77 mm case has a pocket shaped to the mouse, a compartment for spare AAA batteries and a hinged lid with a latch.</p>
+        <ul class="facts">
+          <li>Printed and tested: both hinges and the latch worked first time</li>
+          <li>Led the weekly meetings and taught the first SolidWorks session</li>
+        </ul>
+        <div class="gallery">
+          <button class="shot wide" data-full="assets/img/cad-3d.webp"><img src="assets/img/cad-3d.webp" alt="SolidWorks model of the mouse case with mouse and battery compartments labelled" loading="lazy"></button>
+          <button class="shot" data-full="assets/img/cad-printed.webp"><img src="assets/img/cad-printed.webp" alt="The printed case open with the mouse inside" loading="lazy"></button>
+          <button class="shot" data-full="assets/img/cad-drawing.webp"><img src="assets/img/cad-drawing.webp" alt="SolidWorks 2D drawing with dimensions" loading="lazy"></button>
+        </div>
+        <ul class="tags"><li>SolidWorks</li><li>3D printing</li><li>Team leadership</li></ul>
       </article>
     </li>
 

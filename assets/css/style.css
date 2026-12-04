@@ -483,3 +483,19 @@ h1.big span { white-space: nowrap; }
 }
 .gallery.so101 .shot.fit { background: #0b1533; }
 .gallery.so101 .shot.fit img { object-fit: contain; }
+
+/* v3.3: tracker + gesture videos */
+.clip.wide2 { grid-column: span 2; }
+.clip.portrait-clip { grid-row: span 2; height: 410px; }
+.gallery:has(.portrait-clip) { grid-template-columns: repeat(3, 1fr); grid-auto-flow: dense; }
+.gallery:has(.portrait-clip) .shot.wide:last-child { grid-column: span 3; }
+.gallery:has(.presentation) .shot, .clip.presentation { height: 260px; }
+.clip.presentation video { object-fit: contain; background: #000; }
+@media (max-width: 720px) {
+  .gallery:has(.portrait-clip) { grid-template-columns: 1fr 1fr; }
+  .gallery:has(.portrait-clip) .shot.wide:last-child { grid-column: span 2; }
+  .clip.portrait-clip { height: 420px; }
+  .clip.presentation { grid-column: span 2; height: 200px; }
+}
+.glitch::before, .glitch::after { white-space: nowrap; height: 1em; overflow: hidden; }
+.clip.presentation figcaption { top: 8px; bottom: auto; }

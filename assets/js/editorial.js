@@ -63,5 +63,5 @@
   });
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: 0.35 });
-  vids.forEach(v => io.observe(v));
+  vids.forEach(v => { if (!v.hasAttribute("data-manual")) io.observe(v); });
 })();
