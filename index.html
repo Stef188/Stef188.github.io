@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-accent="cyan">
+<html lang="en" data-theme="light" data-accent="orange">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,21 +9,25 @@
 <meta property="og:description" content="Robot arms, physical AI, computer vision and embedded systems.">
 <meta property="og:image" content="https://raresstefan.com/assets/img/usv-cad.webp">
 <meta property="og:url" content="https://raresstefan.com/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b0f14'/><text x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RS</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23121212'/><text x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23ff5a1f' text-anchor='middle'>RS</text></svg>">
 <script>
   // Apply saved theme before first paint so the page never flashes the wrong colours.
   (function () {
     document.documentElement.classList.add("js");
     try {
-      var t = localStorage.getItem("theme") || "dark";
-      var a = localStorage.getItem("accent") || "cyan";
+      var t = localStorage.getItem("theme") || "light";
+      var a = localStorage.getItem("accent") || "orange";
       if (t === "auto") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
       document.documentElement.dataset.theme = t;
       document.documentElement.dataset.accent = a;
     } catch (e) {}
   })();
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/v4.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,9 +48,10 @@
       <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
       <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
       <svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18Z" class="fill"/></svg>
-      <span class="mode-label">dark</span>
+      <span class="mode-label">light</span>
     </button>
     <div class="swatches" id="swatches">
+      <button type="button" data-accent="orange" aria-label="Orange accent"></button>
       <button type="button" data-accent="cyan" aria-label="Cyan accent"></button>
       <button type="button" data-accent="green" aria-label="Green accent"></button>
       <button type="button" data-accent="amber" aria-label="Amber accent"></button>
@@ -54,6 +59,7 @@
       <button type="button" data-accent="red" aria-label="Red accent"></button>
     </div>
   </div>
+  <a class="btn primary nav-cta" href="#contact">Contact</a>
 </header>
 
 <main id="main">
@@ -61,7 +67,7 @@
 <section class="hero" id="top">
   <canvas id="armCanvas" class="arm-canvas" aria-hidden="true"></canvas>
   <div class="hero-text">
-    <p class="kicker reveal"><span class="dot"></span> Robotics &amp; Intelligent Devices · Maynooth University</p>
+    <p class="kicker reveal">Robotics &amp; Intelligent Devices · Maynooth University</p>
     <h1 class="glitch reveal big" data-text="RARES-STEFAN"><span>Rares-Stefan</span> <span>Mihai</span></h1>
     <p class="lede reveal">I build robots that <span class="rotator" id="rotator" aria-live="polite">see</span><span class="caret" aria-hidden="true"></span><br>from robot arms trained with imitation learning to an autonomous unmanned surface vessel (USV) that collects floating waste.</p>
     <ul class="stats reveal">
@@ -90,8 +96,8 @@
 
 <section class="section about" id="about">
   <header class="section-head">
-    <span class="num">01</span>
-    <h2># about</h2>
+    <p class="eyebrow"><span class="num">01</span>About</p>
+    <h2>Robots that leave <em>the lab.</em></h2>
   </header>
   <div class="about-grid">
   <figure class="portrait reveal"><img src="assets/img/rares-portrait.webp" alt="Rares-Stefan Mihai at the Europe Embodied hackathon" width="720" height="1052" loading="lazy"><figcaption class="mono">// Europe Embodied 2026</figcaption></figure>
@@ -103,8 +109,8 @@
 
 <section class="section" id="work">
   <header class="section-head">
-    <span class="num">02</span>
-    <h2>Selected work</h2>
+    <p class="eyebrow"><span class="num">02</span>Work</p>
+    <h2>Selected <em>work.</em></h2>
     <p>Newest first: from physical AI and the USV back to my first CAD part.</p>
   </header>
   <div class="filters" role="group" aria-label="Filter projects">
@@ -121,7 +127,7 @@
     <!-- 8. USV -->
     <li data-cat="ai hardware" class="reveal project featured">
       <div class="when"><span class="mono">Oct 2026 –</span><span class="tag-sm live">in progress</span></div>
-      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
+      <article class="card"><span class="bk tl"></span><span class="bk br"></span>
         <header>
           <h3>Autonomous waste-collection USV</h3>
           <p class="role">Lead for embedded systems and autonomy</p>
@@ -141,7 +147,7 @@
     <!-- 7. Physical AI -->
     <li data-cat="ai" class="reveal project featured">
       <div class="when"><span class="mono">Nov 2026</span><span class="tag-sm">Year 3</span></div>
-      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
+      <article class="card"><span class="bk tl"></span><span class="bk br"></span>
         <header>
           <span class="badge">3rd place · IEEE Global Robot Championships, Malta</span>
           <h3>Physical AI with SO-101 robot arms</h3>
@@ -166,7 +172,7 @@
     <!-- 6. Europe Embodied hackathon -->
     <li data-cat="ai" class="reveal project featured">
       <div class="when"><span class="mono">Jun 2026</span><span class="tag-sm">Year 2</span></div>
-      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
+      <article class="card"><span class="bk tl"></span><span class="bk br"></span>
         <header>
           <span class="badge">3rd of 10 teams · Intel Challenge</span>
           <h3>48 h pick-and-place with a Franka Emika Panda</h3>
@@ -189,7 +195,7 @@
     <!-- 4. Gesture -->
     <li data-cat="ai" class="reveal project">
       <div class="when"><span class="mono">Dec 2025</span><span class="tag-sm">Year 2</span></div>
-      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
+      <article class="card"><span class="bk tl"></span><span class="bk br"></span>
         <header>
           <h3>Hand-gesture control for a computer</h3>
           <p class="role">Team of three · I wrote the gesture recognition</p>
@@ -212,7 +218,7 @@
     <!-- 5. Autofocus -->
     <li data-cat="control" class="reveal project">
       <div class="when"><span class="mono">May 2026</span><span class="tag-sm">Year 2</span></div>
-      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
+      <article class="card"><span class="bk tl"></span><span class="bk br"></span>
         <header>
           <h3>Lens autofocus control system</h3>
           <p class="role">Team of five · modelling and controller design</p>
@@ -234,7 +240,7 @@
     <!-- 3. Object tracker -->
     <li data-cat="control" class="reveal project">
       <div class="when"><span class="mono">May 2025</span><span class="tag-sm">Year 1</span></div>
-      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
+      <article class="card"><span class="bk tl"></span><span class="bk br"></span>
         <header>
           <h3>PID leader–follower robots</h3>
           <p class="role">Team of eight · control model and implementation</p>
@@ -258,7 +264,7 @@
     <!-- 2. PCB -->
     <li data-cat="hardware" class="reveal project">
       <div class="when"><span class="mono">Nov 2024</span><span class="tag-sm">Year 1</span></div>
-      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
+      <article class="card"><span class="bk tl"></span><span class="bk br"></span>
         <header>
           <h3>0–5 V digital voltmeter PCB</h3>
           <p class="role">Secondary designer · schematic and technical write-up</p>
@@ -278,7 +284,7 @@
     <!-- 1. CAD -->
     <li data-cat="hardware" class="reveal project">
       <div class="when"><span class="mono">Oct 2024</span><span class="tag-sm">Year 1</span></div>
-      <article class="card tilt"><span class="bk tl"></span><span class="bk br"></span>
+      <article class="card"><span class="bk tl"></span><span class="bk br"></span>
         <header>
           <h3>3D-printed case for a wireless mouse</h3>
           <p class="role">Team leader · my design was chosen as the final one</p>
@@ -303,12 +309,12 @@
 
 <section class="section invert" id="experience">
   <header class="section-head">
-    <span class="num">03</span>
-    <h2>Leadership &amp; awards</h2>
+    <p class="eyebrow"><span class="num">03</span>Experience</p>
+    <h2>Leadership <em>&amp; awards.</em></h2>
   </header>
 
   <div class="grid-2">
-    <div class="panel reveal tilt">
+    <div class="panel reveal">
       <h3 class="panel-title">Leadership</h3>
       <ul class="xp">
         <li>
@@ -333,7 +339,7 @@
       </ul>
     </div>
 
-    <div class="panel reveal tilt">
+    <div class="panel reveal">
       <h3 class="panel-title">Awards</h3>
       <ul class="xp">
         <li>
@@ -377,16 +383,16 @@
 
 <section class="section" id="skills">
   <header class="section-head">
-    <span class="num">04</span>
-    <h2>Toolkit</h2>
+    <p class="eyebrow"><span class="num">04</span>Skills</p>
+    <h2>The <em>toolkit.</em></h2>
   </header>
   <div class="skills">
-    <div class="reveal tilt"><h3>Robotics &amp; AI</h3><p>LeRobot · imitation learning (ACT) · VLA models · PyTorch · YOLOv8 · OpenCV · MediaPipe · Roboflow · Intel OpenVINO</p></div>
-    <div class="reveal tilt"><h3>Hardware</h3><p>SO-101 arms · Franka Emika Panda · Raspberry Pi · microcontrollers · PCB design (EasyEDA, Eagle) · SPICE</p></div>
-    <div class="reveal tilt"><h3>Control &amp; modelling</h3><p>PID · state-space · pole placement · MATLAB · Simulink</p></div>
-    <div class="reveal tilt"><h3>Programming</h3><p>Python · C / C++ · Java · learning ROS 2 and Verilog</p></div>
-    <div class="reveal tilt"><h3>CAD</h3><p>SolidWorks · Onshape · FreeCAD · 3D printing</p></div>
-    <div class="reveal tilt"><h3>Tools</h3><p>Git · Linux · WSL · Docker</p></div>
+    <div class="reveal"><span class="cell-num mono">01</span><h3>Robotics &amp; AI</h3><p>LeRobot · imitation learning (ACT) · VLA models · PyTorch · YOLOv8 · OpenCV · MediaPipe · Roboflow · Intel OpenVINO</p></div>
+    <div class="reveal"><span class="cell-num mono">02</span><h3>Hardware</h3><p>SO-101 arms · Franka Emika Panda · Raspberry Pi · microcontrollers · PCB design (EasyEDA, Eagle) · SPICE</p></div>
+    <div class="reveal"><span class="cell-num mono">03</span><h3>Control &amp; modelling</h3><p>PID · state-space · pole placement · MATLAB · Simulink</p></div>
+    <div class="reveal"><span class="cell-num mono">04</span><h3>Programming</h3><p>Python · C / C++ · Java · learning ROS 2 and Verilog</p></div>
+    <div class="reveal"><span class="cell-num mono">05</span><h3>CAD</h3><p>SolidWorks · Onshape · FreeCAD · 3D printing</p></div>
+    <div class="reveal"><span class="cell-num mono">06</span><h3>Tools</h3><p>Git · Linux · WSL · Docker</p></div>
   </div>
 </section>
 
@@ -394,8 +400,8 @@
 
 <section class="section contact" id="contact">
   <header class="section-head">
-    <span class="num">05</span>
-    <h2>Get in touch</h2>
+    <p class="eyebrow"><span class="num">05</span>Contact</p>
+    <h2>Get in <em>touch.</em></h2>
     <p>Open to internships, research placements and robotics competitions.</p>
   </header>
   <div class="cta">
@@ -408,8 +414,16 @@
 </main>
 
 <footer class="foot">
-  <span class="mono">© <span id="year">2026</span> Rares-Stefan Mihai</span>
-  <span class="mono dim">Maynooth, Ireland</span>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="#top"><span class="brand-mark">RS</span><span class="brand-name">raresstefan<span class="dim">.com</span></span></a>
+      <p>Building robots that do useful physical work.</p>
+    </div>
+    <div><p class="foot-h">Explore</p><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a></div>
+    <div><p class="foot-h">Elsewhere</p><a href="https://www.linkedin.com/in/rares-stefan-mihai-1107551b0/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/Stef188" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <div><p class="foot-h">Based in</p><span>Maynooth, Ireland</span></div>
+  </div>
+  <p class="foot-legal mono">© <span id="year">2026</span> Rares-Stefan Mihai</p>
 </footer>
 
 <dialog class="lightbox" id="lightbox" aria-label="Image viewer">

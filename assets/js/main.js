@@ -10,7 +10,7 @@
   const read = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
-  let mode = read("theme", "dark");
+  let mode = read("theme", "light");
 
   function applyMode() {
     const effective = mode === "auto" ? (lightQuery.matches ? "light" : "dark") : mode;
@@ -37,7 +37,7 @@
   }));
 
   applyMode();
-  applyAccent(read("accent", "cyan"));
+  applyAccent(read("accent", "orange"));
 })();
 
 // Click any project image to see it full size.
