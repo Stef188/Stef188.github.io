@@ -499,3 +499,8 @@ h1.big span { white-space: nowrap; }
 }
 .glitch::before, .glitch::after { white-space: nowrap; height: 1em; overflow: hidden; }
 .clip.presentation figcaption { top: 8px; bottom: auto; }
+
+/* v3.4: MIHAI fades in after RARES-STEFAN */
+h1.big span:last-child { opacity: 0; filter: blur(8px); transform: translateY(10px); animation: mihaiIn 1.4s cubic-bezier(.2,.7,.2,1) 0.9s forwards; }
+@keyframes mihaiIn { to { opacity: 1; filter: blur(0); transform: none; } }
+@media (prefers-reduced-motion: reduce) { h1.big span:last-child { animation: none; opacity: 1; filter: none; transform: none; } }
