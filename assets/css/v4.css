@@ -318,3 +318,34 @@ h1.big span:last-child {
   .swatches { gap: 5px; }
   .theme { gap: 8px; }
 }
+
+/* ---------- Imitation learning demo panel (hero, over the arm) ---------- */
+.il {
+  position: absolute; right: var(--pad); top: 120px; z-index: 3; width: 290px;
+  padding: 16px 18px 18px; border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(6px);
+}
+.il::before, .il::after { content: ""; position: absolute; width: 7px; height: 7px; background: var(--text); }
+.il::before { top: -4px; left: -4px; }
+.il::after { bottom: -4px; right: -4px; }
+.il-title { margin: 0 0 8px; font-size: 10px; text-transform: uppercase; letter-spacing: .18em; color: var(--muted); }
+.il-title span { color: var(--a); }
+.il-status { margin: 0 0 12px; font-size: 13px; line-height: 1.45; color: var(--text); min-height: 2.9em; }
+.il-bar { height: 3px; background: var(--line); margin-bottom: 14px; overflow: hidden; }
+.il-bar span { display: block; height: 100%; background: var(--a); transform: scaleX(0); transform-origin: 0 50%; }
+.il-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.il-btns .btn { padding: 10px 14px; font-size: 11px; }
+.il[data-mode="record"] .il-bar span { background: #ef4444; }
+.il[data-mode="record"] #ilBtn { background: #ef4444; border-color: #ef4444; color: #fff; }
+.il[data-mode="record"] .il-title span::before { content: "● "; color: #ef4444; animation: blink 1s steps(1) infinite; }
+.il button:disabled { opacity: .55; cursor: progress; }
+.arm-hint { bottom: 30px; }
+@media (max-width: 720px) {
+  .il { position: relative; right: auto; bottom: auto; width: auto; margin-top: 22px; }
+}
+.il [hidden], .il[hidden] { display: none !important; }
+@media (max-width: 720px) {
+  .hero { padding-bottom: 310px; }          /* room under the panel for the arm and blocks */
+  .il { margin-top: 26px; }
+}
+@media (max-width: 720px) { .arm-canvas { opacity: .9; } }

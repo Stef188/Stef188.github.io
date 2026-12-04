@@ -119,6 +119,16 @@
   let simT = 0;
   const palette = ["#22d3ee", "#4ade80", "#fbbf24", "#e879f9", "#f87171"];
 
+  /* Imitation learning demo: record a demonstration, "train", then the policy replays it exactly.
+     mode: free (visitor drives) | record | train | policy (replaying the demonstration) */
+  let mode = "free", demo = null, recT0 = 0, trainT0 = 0, rollT0 = 0, rollout = 0, rollStep = 0, lossHist = [];
+  const REC_MAX = 30000, TRAIN_MS = 3200, LOOP_PAUSE = 1400;
+  const snapBlocks = () => blocks.map(b => ({ x: b.x, y: b.y, s: b.s, c: b.c, held: b.held }));
+  function setBlocks(list) {
+    blocks.length = 0;
+    list.forEach(b => blocks.push({ x: b.x, y: b.y, s: b.s, c: b.c, held: b.held, vy: 0 }));
+  }
+
   function size() {
     const r = cv.getBoundingClientRect();
     dpr = Math.min(devicePixelRatio || 1, 2);
@@ -173,9 +183,11 @@
 
   function local(e) { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
   cv.addEventListener("pointermove", e => {
+    if (mode === "train" || mode === "policy") return;
     const p = local(e); tgt.x = p.x; tgt.y = Math.min(p.y, floorY); lastMove = performance.now();
   });
   cv.addEventListener("pointerdown", e => {
+    if (mode === "train" || mode === "policy") return;
     const p = local(e); tgt.x = p.x; tgt.y = Math.min(p.y, floorY); lastMove = performance.now();
     const tip = solve(eff.x, eff.y);
     const tipX = tip.wx, tipY = tip.wy + G;
@@ -189,7 +201,7 @@
   });
 
   new MutationObserver(() => { colour = accent(); }).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-accent"] });
-  new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running) requestAnimationFrame(frame); }).observe(cv);
+  new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running) kick(); }).observe(cv);
   addEventListener("resize", size);
 
   function deg(r) { return Math.round(((r * 180 / Math.PI) % 360 + 360) % 360); }
@@ -229,9 +241,38 @@
     // Training telemetry, top right
     if (W > 760) {
       ctx.font = "11px ui-monospace, Consolas, monospace"; ctx.fillStyle = ink + "0.32)"; ctx.textAlign = "right";
-      const ep = 72 + Math.floor(t / 4000) % 60, loss = (0.042 + 0.006 * Math.sin(t / 1300)).toFixed(4);
-      ctx.fillText(`policy ACT · ep ${String(ep).padStart(3, "0")} · loss ${loss}`, W - 24, 34);
-      ctx.fillText(`chunk 100 · hz 30 · ${holding ? "grasp ●" : "grasp ○"}`, W - 24, 50);
+      const g = holding ? "grasp ●" : "grasp ○";
+      let l1, l2;
+      if (mode === "record") {
+        ctx.fillStyle = "#ef4444";
+        l1 = `● REC · demo ${String(demoNo).padStart(2, "0")} · ${((t - recT0) / 1000).toFixed(1)} s / ${REC_MAX / 1000} s`;
+        l2 = `${demo.frames.length} frames · teleop · ${g}`;
+      } else if (mode === "train") {
+        const p = Math.min((t - trainT0) / TRAIN_MS, 1);
+        l1 = `training ACT · epoch ${Math.round(p * 200)}/200 · loss ${curLoss(p).toFixed(4)}`;
+        l2 = `${demo.frames.length} frames · chunk 100 · lr 1e-5`;
+      } else if (mode === "policy") {
+        l1 = `policy ACT · rollout ${rollout} · step ${rollStep}/${demo.frames.length}`;
+        l2 = `chunk 100 · hz 30 · ${g}`;
+      } else {
+        l1 = "free mode · teleop · you are the leader arm";
+        l2 = `hz 30 · ${g}`;
+      }
+      ctx.fillText(l1, W - 24, 34);
+      ctx.fillStyle = ink + "0.32)";
+      ctx.fillText(l2, W - 24, 50);
+      // Loss curve while training and after
+      if ((mode === "train" || mode === "policy") && lossHist.length > 1) {
+        const cw = 170, ch = 46, cx = W - 24 - cw, cy = 62;
+        ctx.strokeStyle = ink + "0.15)"; ctx.lineWidth = 1; ctx.strokeRect(cx + 0.5, cy + 0.5, cw, ch);
+        ctx.strokeStyle = colour; ctx.lineWidth = 1.5; ctx.beginPath();
+        lossHist.forEach((v, i) => {
+          const x = cx + (i / 199) * cw, y = cy + ch - 3 - (v / 0.95) * (ch - 6);
+          i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        });
+        ctx.stroke();
+        ctx.fillStyle = ink + "0.32)"; ctx.fillText("loss", cx - 6, cy + 10);
+      }
       ctx.textAlign = "left";
     }
 
@@ -244,17 +285,25 @@
     ctx.strokeStyle = ink + "0.18)"; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(0, floorY + 0.5); ctx.lineTo(W, floorY + 0.5); ctx.stroke();
 
+    // Demonstrated path (where the gripper went during the demo)
+    if (mode === "policy" && demo) {
+      ctx.save(); ctx.setLineDash([2, 6]); ctx.strokeStyle = colour; ctx.globalAlpha = 0.35; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      demo.frames.forEach((f, i) => { if (i % 2) return; i ? ctx.lineTo(f.tipX, f.tipY) : ctx.moveTo(f.tipX, f.tipY); });
+      ctx.stroke(); ctx.restore();
+    }
+
     // Blocks
     blocks.forEach(b => {
-      if (!b.held) {
-        b.vy += 0.6; b.y += b.vy;
+      if (!b.held && mode !== "policy") {
+        b.vy += 1.1 * k; b.y += b.vy * k;
         // stack on top of other blocks
         let rest = floorY - b.s;
         blocks.forEach(o => {
           if (o === b || o.held) return;
           if (Math.abs(o.x - b.x) < b.s * 0.8 && o.y >= b.y - 1) rest = Math.min(rest, o.y - b.s);
         });
-        if (b.y >= rest) { if (b.vy > 3) ripples.push({ x: b.x + b.s / 2, t0: simT }); b.y = rest; b.vy = 0; }
+        if (b.y >= rest) { if (b.vy > 5) ripples.push({ x: b.x + b.s / 2, t0: simT }); b.y = rest; b.vy = 0; }
       }
       ctx.fillStyle = b.c; ctx.globalAlpha = 0.9;
       ctx.fillRect(b.x, b.y, b.s, b.s);
@@ -316,20 +365,138 @@
     }
   }
 
+  // One animation loop only (starting a second one made the arm run double speed).
+  let looping = false, lastT = 0, k = 1;
+  function kick() { if (!looping) { looping = true; lastT = 0; requestAnimationFrame(frame); } }
+  function next() { if (!reduce && running) requestAnimationFrame(frame); else looping = false; }
   function frame(t) {
-    if (!running) return;
-    // Idle: trace a slow figure-eight inside the workspace until the visitor moves the mouse.
-    if (t - lastMove > 3500) {
+    if (!running) { looping = false; return; }
+    k = lastT ? Math.min((t - lastT) / 16.7, 3) : 1; // movement per 60 Hz frame, same speed on any screen
+    lastT = t;
+    if (mode === "policy") { replay(t); draw(t); next(); return; }
+    if (mode === "train") {
+      const p = Math.min((t - trainT0) / TRAIN_MS, 1);
+      const n = Math.round(p * 199);
+      while (lossHist.length <= n) lossHist.push(curLoss(lossHist.length / 199));
+      ilUI(`training · epoch ${Math.round(p * 200)}/200 · loss ${curLoss(p).toFixed(4)}`, p);
+      if (p >= 1) startPolicy(t);
+    }
+    // Idle: trace a slow figure-eight inside the workspace until the visitor moves the mouse (free mode only).
+    if (mode === "free" && t - lastMove > 3500) {
       const k = t / 2600;
       tgt.x = base.x - (L1 + L2) * (0.55 + 0.25 * Math.sin(k));
       tgt.y = floorY - (L1 + L2) * (0.45 + 0.18 * Math.sin(2 * k));
     }
-    eff.x += (tgt.x - eff.x) * 0.12;
-    eff.y += (tgt.y - eff.y) * 0.12;
+    const ease = 1 - Math.pow(1 - 0.2, k);
+    eff.x += (tgt.x - eff.x) * ease;
+    eff.y += (tgt.y - eff.y) * ease;
+    const nRip = ripples.length;
     draw(t);
-    if (!reduce) requestAnimationFrame(frame);
+    if (mode === "record") recordFrame(t, nRip);
+    next();
   }
 
+  /* ---------- Imitation learning: record → train → policy ---------- */
+  let demoNo = 0;
+  const il = document.getElementById("il");
+  const ilBtn = document.getElementById("ilBtn");
+  const ilFree = document.getElementById("ilFree");
+  const ilStatus = document.getElementById("ilStatus");
+  const ilBar = document.getElementById("ilBar");
+
+  function curLoss(p) { // a believable training curve: fast drop, then a slow tail with a little noise
+    return 0.03 + 0.9 * Math.exp(-p * 6.5) + 0.012 * Math.sin(p * 47) * (1 - p * 0.7);
+  }
+  function ilUI(text, bar) {
+    if (!il) return;
+    ilStatus.textContent = text;
+    ilBar.style.transform = `scaleX(${bar})`;
+  }
+  function setMode(m) {
+    mode = m;
+    if (!il) return;
+    il.dataset.mode = m;
+    ilFree.hidden = m !== "policy";
+    ilBtn.disabled = m === "train";
+    ilBtn.textContent = { free: "● Record a demo", record: "■ Stop & train", train: "Training…", policy: "● Record a new demo" }[m];
+    const touch = matchMedia("(hover: none)").matches;
+    if (m === "free") ilUI(touch ? "free mode · tap to move the arm, tap again to pick up and drop blocks"
+                                 : "free mode · move the cursor to drive the arm, click to pick up and drop blocks", 0);
+    if (m === "record") ilUI("recording · show the arm what to do, then press stop", 0);
+  }
+  function startRecord(t) {
+    demoNo++;
+    holding = holding || null;
+    demo = { start: { blocks: snapBlocks(), eff: { x: eff.x, y: eff.y }, hold: blocks.indexOf(holding), grip }, frames: [], W };
+    recT0 = t; lastMove = t;
+    setMode("record");
+  }
+  function recordFrame(t, nRip) {
+    const s = solve(eff.x, eff.y);
+    const rips = ripples.slice(nRip).map(r => r.x);
+    demo.frames.push({
+      t: t - recT0, ex: eff.x, ey: eff.y, tx: tgt.x, ty: tgt.y, grip, hold: blocks.indexOf(holding),
+      tipX: s.wx, tipY: s.wy + G, blocks: snapBlocks(), rips
+    });
+    ilUI(`recording · ${((t - recT0) / 1000).toFixed(1)} s · ${demo.frames.length} frames`, (t - recT0) / REC_MAX);
+    if (t - recT0 >= REC_MAX) stopRecord(t);
+  }
+  function stopRecord(t) {
+    if (!demo || demo.frames.length < 20) { setMode("free"); ilUI("that demo was too short · record at least a second of movement", 0); return; }
+    lossHist = []; trainT0 = t;
+    setMode("train");
+  }
+  function restoreStart() {
+    setBlocks(demo.start.blocks);
+    eff.x = tgt.x = demo.start.eff.x; eff.y = tgt.y = demo.start.eff.y;
+    holding = demo.start.hold >= 0 ? blocks[demo.start.hold] : null; grip = demo.start.grip;
+  }
+  function startPolicy(t) {
+    rollout = 0; rollT0 = t; restoreStart();
+    setMode("policy");
+    ilUI("policy running · the arm repeats your demonstration on its own", 1);
+    rollout = 1;
+  }
+  function replay(t) {
+    const fr = demo.frames, dur = fr[fr.length - 1].t;
+    let el = t - rollT0;
+    if (el > dur + LOOP_PAUSE) { rollT0 = t; el = 0; rollout++; restoreStart(); }
+    // find the recorded frame for this moment (frames are in time order)
+    let i = Math.min(rollStep, fr.length - 1);
+    if (i > 0 && fr[i].t > el) i = 0;
+    while (i < fr.length - 1 && fr[i + 1].t <= el) {
+      i++;
+      fr[i].rips.forEach(x => ripples.push({ x, t0: t }));
+    }
+    rollStep = i;
+    const f = fr[i];
+    eff.x = f.ex; eff.y = f.ey; tgt.x = f.tx; tgt.y = f.ty; grip = f.grip;
+    setBlocks(f.blocks);
+    holding = f.hold >= 0 ? blocks[f.hold] : null;
+    lastMove = t - 3000; // hide the visitor's reticle
+  }
+
+  if (il) {
+    if (reduce) il.hidden = true;
+    ilBtn.addEventListener("click", () => {
+      const t = performance.now();
+      if (mode === "free" || mode === "policy") { if (mode === "policy") { holding = null; grip = 0; blocks.forEach(b => b.held = false); } startRecord(t); }
+      else if (mode === "record") stopRecord(t);
+    });
+    ilFree.addEventListener("click", () => {
+      holding = null; grip = 0; blocks.forEach(b => { b.held = false; b.vy = 0; });
+      setMode("free"); lastMove = performance.now();
+    });
+    setMode("free");
+  }
+  // A demo is recorded in pixels: if the canvas width changes, it no longer fits, so go back to free mode.
+  addEventListener("resize", () => {
+    if (demo && Math.abs(cv.getBoundingClientRect().width - demo.W) > 2 && mode !== "free") {
+      holding = null; grip = 0; blocks.forEach(b => b.held = false); demo = null; setMode("free");
+      ilUI("window resized · the demo no longer fits, record a new one", 0);
+    }
+  });
+
   size();
-  requestAnimationFrame(frame);
+  kick();
 })();
