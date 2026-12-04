@@ -523,3 +523,5 @@ h1.big:hover span:last-child { opacity: 1; filter: blur(0); transform: none; }
   .gallery:has(.presentation) { grid-template-columns: 1fr; }
   .gallery:has(.presentation) > * { grid-column: auto !important; }
 }
+.gallery:has(.presentation) .shot.wide:last-child { grid-column: span 2; }
+@media (max-width: 720px) { .gallery:has(.presentation) .shot.wide:last-child { grid-column: auto; height: 220px; } }
