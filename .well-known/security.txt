@@ -1,0 +1,5 @@
+# Found a security problem with raresstefan.com? Please report it privately:
+Contact: https://github.com/Stef188/Stef188.github.io/security/advisories/new
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://raresstefan.com/.well-known/security.txt

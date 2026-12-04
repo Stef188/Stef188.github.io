@@ -6,8 +6,16 @@
   const st = document.getElementById("statement");
   if (st) {
     const keys = ["building.", "sort,", "pour", "fold", "USV", "useful", "physical", "work."];
-    st.innerHTML = st.textContent.trim().split(/\s+/).map(w =>
-      `<span class="w${keys.includes(w) ? " key" : ""}">${w.replace(/&/g, "&amp;")}</span>`).join(" ");
+    // Build the word spans with textContent (never innerHTML), so no text can ever become markup.
+    const wordsText = st.textContent.trim().split(/\s+/);
+    st.textContent = "";
+    wordsText.forEach((w, i) => {
+      const span = document.createElement("span");
+      span.className = "w" + (keys.includes(w) ? " key" : "");
+      span.textContent = w;
+      st.appendChild(span);
+      if (i < wordsText.length - 1) st.appendChild(document.createTextNode(" "));
+    });
     const words = [...st.querySelectorAll(".w")];
     const lit = () => {
       if (reduce) { words.forEach(w => w.classList.add("on")); return; }
@@ -28,7 +36,10 @@
   projects.forEach((p, i) => {
     p.id = p.id || "p" + (i + 1);
     const li = document.createElement("li");
-    li.innerHTML = `<a href="#${p.id}">${p.querySelector("h3").textContent}</a>`;
+    const a = document.createElement("a");
+    a.href = "#" + p.id;
+    a.textContent = p.querySelector("h3").textContent;
+    li.appendChild(a);
     list.appendChild(li);
   });
   const items = [...list.children];
@@ -64,4 +75,13 @@
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: 0.35 });
   vids.forEach(v => { if (!v.hasAttribute("data-manual")) io.observe(v); });
+})();
+
+// Email: assembled here so spam bots that scrape mailto: links from the HTML don't find it.
+(function () {
+  document.querySelectorAll("[data-mail-user]").forEach(el => {
+    const addr = el.dataset.mailUser + "@" + el.dataset.mailDomain;
+    el.href = "mailto:" + addr;
+    el.textContent = addr;
+  });
 })();

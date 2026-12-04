@@ -2,30 +2,26 @@
 <html lang="en" data-theme="light" data-accent="orange">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rares-Stefan Mihai | Robotics &amp; Physical AI</title>
 <meta name="description" content="Rares-Stefan Mihai, Robotics &amp; Intelligent Devices student at Maynooth University. Robot arms, physical AI, computer vision and embedded systems.">
 <meta property="og:title" content="Rares-Stefan Mihai | Robotics &amp; Physical AI">
 <meta property="og:description" content="Robot arms, physical AI, computer vision and embedded systems.">
-<meta property="og:image" content="https://raresstefan.com/assets/img/usv-cad.webp">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://raresstefan.com/assets/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://raresstefan.com/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23121212'/><text x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23ff5a1f' text-anchor='middle'>RS</text></svg>">
-<script>
-  // Apply saved theme before first paint so the page never flashes the wrong colours.
-  (function () {
-    document.documentElement.classList.add("js");
-    try {
-      var t = localStorage.getItem("theme") || "light";
-      var a = localStorage.getItem("accent") || "orange";
-      if (t === "auto") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      document.documentElement.dataset.theme = t;
-      document.documentElement.dataset.accent = a;
-    } catch (e) {}
-  })();
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://raresstefan.com/">
+<script src="assets/js/theme-init.js"></script>
+<link rel="preload" href="assets/fonts/space-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/v4.css">
 </head>
@@ -414,7 +410,7 @@
     <p>Open to internships, research placements and robotics competitions.</p>
   </header>
   <div class="cta">
-    <a class="btn primary" href="mailto:rares-stefan.mihai.2025@mumail.ie">rares-stefan.mihai.2025@mumail.ie</a>
+    <a class="btn primary" href="#contact" data-mail-user="rares-stefan.mihai.2025" data-mail-domain="mumail.ie">rares-stefan.mihai.2025 [at] mumail.ie</a>
     <a class="btn" href="https://www.linkedin.com/in/rares-stefan-mihai-1107551b0/" target="_blank" rel="noopener">LinkedIn</a>
     <a class="btn" href="https://github.com/Stef188" target="_blank" rel="noopener">GitHub</a>
   </div>
