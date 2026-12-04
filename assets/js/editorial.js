@@ -54,8 +54,14 @@
 
 // Play project videos only while they are on screen.
 (function () {
-  const vids = document.querySelectorAll(".clip video");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { vids.forEach(v => v.controls = true); return; }
+  const vids = document.querySelectorAll("video");
+  // Every video on the site stays muted: no sound, no volume controls.
+  vids.forEach(v => {
+    v.muted = true; v.defaultMuted = true; v.volume = 0;
+    v.setAttribute("muted", "");
+    v.addEventListener("volumechange", () => { if (!v.muted || v.volume) { v.muted = true; v.volume = 0; } });
+  });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: 0.35 });
   vids.forEach(v => io.observe(v));
 })();

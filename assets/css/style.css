@@ -470,3 +470,16 @@ h1.big span { white-space: nowrap; }
   .gallery.media .clip { grid-column: span 2; height: 360px; }
   .shot.tall { height: 220px; }
 }
+
+/* v3.2: SO-101 gallery */
+.gallery.so101 { grid-template-columns: repeat(4, 1fr); }
+.gallery.so101 .clip.wide2 { grid-column: span 2; height: 260px; }
+.gallery.so101 .shot.wide { height: 260px; }
+.gallery.so101 .shot.wide img { object-fit: cover; }
+.gallery.so101 .shot:not(.wide) img { object-position: center 30%; }
+@media (max-width: 720px) {
+  .gallery.so101 { grid-template-columns: 1fr 1fr; }
+  .gallery.so101 .clip.wide2, .gallery.so101 .shot.wide { grid-column: span 2; height: 220px; }
+}
+.gallery.so101 .shot.fit { background: #0b1533; }
+.gallery.so101 .shot.fit img { object-fit: contain; }
