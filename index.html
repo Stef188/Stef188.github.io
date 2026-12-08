@@ -14,17 +14,14 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://raresstefan.com/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23121212'/><text x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23ff5a1f' text-anchor='middle'>RS</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2307070c'/><text x='16' y='21.5' font-family='sans-serif' font-size='14' font-weight='700' fill='%239b8cff' text-anchor='middle'>RS</text></svg>">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
 <link rel="canonical" href="https://raresstefan.com/">
-<script src="assets/js/theme-init.js?v=20261208a"></script>
-<link rel="preload" href="assets/fonts/space-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme-init.js?v=20261208b"></script>
 <link rel="preload" href="assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fonts.css?v=20261208a">
-<link rel="stylesheet" href="assets/css/style.css?v=20261208a">
-<link rel="stylesheet" href="assets/css/v4.css?v=20261208a">
-<link rel="stylesheet" href="assets/css/v5.css?v=20261208a">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261208b">
+<link rel="stylesheet" href="assets/css/v6.css?v=20261208b">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,110 +29,93 @@
 <div class="cursor-glow" id="glow" aria-hidden="true"></div>
 
 <header class="nav">
-  <a class="brand" href="#top"><span class="brand-mark">RS</span><span class="brand-name">raresstefan<span class="dim">.com</span></span></a>
+  <a class="brand" href="#top" aria-label="Rares-Stefan Mihai, back to top"><span class="brand-mark">RS</span><span class="brand-name">Rares-Stefan Mihai</span></a>
   <nav aria-label="Main">
     <a href="#about">About</a>
     <a href="#work">Work</a>
+    <a href="#lab">Lab</a>
     <a href="#experience">Experience</a>
     <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
   </nav>
-  <div class="theme" role="group" aria-label="Appearance">
+  <div class="nav-end">
     <button class="theme-btn" id="modeBtn" type="button" aria-label="Switch light or dark mode" title="Light / dark / auto">
       <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
       <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
       <svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18Z" class="fill"/></svg>
       <span class="mode-label">dark</span>
     </button>
-    <div class="swatches" id="swatches">
-      <button type="button" data-accent="violet" aria-label="Violet accent"></button>
-      <button type="button" data-accent="orange" aria-label="Orange accent"></button>
-      <button type="button" data-accent="cyan" aria-label="Cyan accent"></button>
-      <button type="button" data-accent="green" aria-label="Green accent"></button>
-      <button type="button" data-accent="amber" aria-label="Amber accent"></button>
-      <button type="button" data-accent="magenta" aria-label="Magenta accent"></button>
-      <button type="button" data-accent="red" aria-label="Red accent"></button>
-    </div>
+    <a class="btn ghost" href="#contact">Get in touch</a>
   </div>
-  <a class="btn primary nav-cta" href="#contact">Contact</a>
 </header>
 
 <main id="main">
 
+<!-- ========== HERO: centred statement over a 3D wireframe ========== -->
 <section class="hero" id="top">
-  <canvas id="armCanvas" class="arm-canvas" aria-hidden="true"></canvas>
-  <div class="hero-text">
-    <p class="kicker reveal">Robotics &amp; Intelligent Devices · Maynooth University</p>
-    <h1 class="glitch reveal big" data-text="RARES-STEFAN"><span>Rares-Stefan</span> <span>Mihai</span></h1>
-    <p class="lede reveal">I build robots that <span class="rotator" id="rotator" aria-live="polite">see</span><span class="caret" aria-hidden="true"></span><br>from robot arms trained with imitation learning to an autonomous unmanned surface vessel (USV) that collects floating waste.</p>
-    <ul class="stats reveal">
-      <li><b><span class="count" data-to="3">3</span>rd</b><span>IEEE Global Robot Championships, Malta 2026, AI Arm Challenge</span></li>
-      <li><b><span class="count" data-to="3">3</span>rd</b><span>Intel Challenge, Europe Embodied 2026 48 Hr Hardware Hackathon</span></li>
-      <li><b><span class="count" data-to="8">8</span></b><span>robotics projects, from a 3D-printed case to physical AI</span></li>
-    </ul>
-    <div class="cta">
-      <a class="btn primary" href="#work">See my work</a>
-      <a class="btn" href="https://www.linkedin.com/in/rares-stefan-mihai-1107551b0/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/Stef188" target="_blank" rel="noopener">GitHub</a>
+  <canvas class="mesh" id="mesh" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="label reveal">Rares-Stefan Mihai · Robotics &amp; Physical AI</p>
+    <h1 class="reveal">Robots that<br>leave the lab.</h1>
+    <p class="hero-sub reveal">I build robots that <span class="rotator" id="rotator" aria-live="polite">see</span><span class="caret" aria-hidden="true"></span></p>
+    <div class="hero-cta reveal">
+      <a class="btn solid" href="#work">See my work</a>
+      <a class="btn ghost" href="#lab">Teach the robot arm</a>
     </div>
   </div>
-  <p class="arm-hint mono" aria-hidden="true">move your cursor to steer the arm · click to pick up and drop blocks</p>
-  <div class="il" id="il" data-mode="free" aria-label="Imitation learning demo">
-    <p class="il-title mono"><span>imitation learning</span> demo</p>
-    <p class="il-status" id="ilStatus" aria-live="polite">free mode · drive the arm, then record a demo for it to learn</p>
-    <div class="il-bar" aria-hidden="true"><span id="ilBar"></span></div>
-    <div class="il-btns">
-      <button type="button" class="btn primary" id="ilBtn">● Record a demo</button>
-      <button type="button" class="btn" id="ilFree" hidden>Free mode</button>
-    </div>
-  </div>
-  <a class="scroll-cue" href="#work" aria-label="Scroll to work"><span></span></a>
+  <a class="scroll-cue" href="#about" aria-label="Scroll down"><span></span></a>
 </section>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>LeRobot</span><span>ACT</span><span>VLA</span><span>PyTorch</span><span>YOLOv8</span><span>OpenCV</span><span>MediaPipe</span><span>ROS</span><span>MATLAB</span><span>Simulink</span><span>SolidWorks</span><span>EasyEDA</span><span>Raspberry Pi</span><span>Docker</span><span>OpenVINO</span>
-    <span>LeRobot</span><span>ACT</span><span>VLA</span><span>PyTorch</span><span>YOLOv8</span><span>OpenCV</span><span>MediaPipe</span><span>ROS</span><span>MATLAB</span><span>Simulink</span><span>SolidWorks</span><span>EasyEDA</span><span>Raspberry Pi</span><span>Docker</span><span>OpenVINO</span>
-  </div>
-</div>
-
-<div class="hatch" aria-hidden="true"></div>
-
+<!-- ========== ABOUT ========== -->
 <section class="section about" id="about">
-  <header class="section-head">
-    <p class="eyebrow"><span class="num">01</span>About</p>
-    <h2>Robots that leave <em>the lab.</em></h2>
-  </header>
-  <div class="about-grid">
-  <figure class="portrait reveal"><img src="assets/img/rares-portrait.webp" alt="Rares-Stefan Mihai at the Europe Embodied 48 Hr Hardware Hackathon" width="720" height="1052" loading="lazy"><figcaption class="mono">// Europe Embodied 2026 · 48 Hr Hardware Hackathon</figcaption></figure>
-  <p class="statement" id="statement">I'm a Robotics &amp; Intelligent Devices student at Maynooth University who learns by building. In two years I've gone from a 3D-printed mouse case to robot arms that sort, pour and fold on their own, and I now lead the autonomy work on a USV that cleans waterways. I care about robots that leave the lab and do useful physical work.</p>
+  <p class="label">Who I am</p>
+  <h2 class="big-statement reveal">Robotics &amp; Intelligent Devices student at Maynooth University, building <span class="hl">physical AI</span> and robots that do useful work.</h2>
+
+  <div class="about-body">
+    <figure class="portrait reveal"><img src="assets/img/rares-portrait.webp" alt="Rares-Stefan Mihai at the Europe Embodied 48 Hr Hardware Hackathon" width="720" height="1052" loading="lazy"><figcaption>Europe Embodied 2026 · 48 Hr Hardware Hackathon</figcaption></figure>
+    <div class="rows">
+      <div class="row reveal"><p class="row-k">The short version</p><p class="statement" id="statement">I learn by building. In two years I've gone from a 3D-printed mouse case to robot arms that sort, pour and fold on their own, and I now lead the autonomy work on a USV that cleans waterways. I care about robots that leave the lab and do useful physical work.</p></div>
+      <div class="row reveal"><p class="row-k">Right now</p><p>Leading embedded systems and autonomy on an unmanned surface vessel (USV) that finds and collects floating waste: a YOLOv8n detector with depth from an Intel RealSense camera, and next, path planning and obstacle avoidance on the water.</p></div>
+      <div class="row reveal"><p class="row-k">Looking for</p><p>Internships, research placements and robotics competitions, anywhere in physical AI, robot learning, computer vision or embedded autonomy.</p></div>
+    </div>
   </div>
+
+  <ul class="numbers reveal">
+    <li><b><span class="count" data-to="3">3</span>rd</b><span>IEEE Global Robot Championships, Malta 2026, AI Arm Challenge</span></li>
+    <li><b><span class="count" data-to="3">3</span>rd</b><span>Intel Challenge, Europe Embodied 2026 48 Hr Hardware Hackathon</span></li>
+    <li><b><span class="count" data-to="8">8</span></b><span>robotics projects, from a 3D-printed case to physical AI</span></li>
+  </ul>
 </section>
 
-<div class="hatch" aria-hidden="true"></div>
+<!-- ========== WHERE I'VE COMPETED / BEEN BACKED ========== -->
+<section class="section backed" aria-labelledby="backedTitle">
+  <div class="beam" aria-hidden="true"></div>
+  <p class="label center">Competed, backed &amp; recognised</p>
+  <h2 class="center-title" id="backedTitle">Where I've built.</h2>
+  <ul class="marks">
+    <li>IEEE</li><li>Intel</li><li>Qualcomm</li><li>igus</li>
+    <li>Endress+Hauser</li><li>Maynooth University</li><li>Europe Embodied</li><li>ESRA</li>
+  </ul>
+</section>
 
-<section class="section" id="work">
-  <header class="section-head">
-    <p class="eyebrow"><span class="num">02</span>Work</p>
-    <h2>Selected <em>work.</em></h2>
-    <p>Newest first: from physical AI and the USV back to my first CAD part.</p>
-  </header>
-  <div class="filters" role="group" aria-label="Filter projects">
-    <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
-    <button type="button" class="chip" aria-pressed="false" data-filter="ai">AI &amp; vision</button>
-    <button type="button" class="chip" aria-pressed="false" data-filter="control">Control</button>
-    <button type="button" class="chip" aria-pressed="false" data-filter="hardware">Hardware &amp; CAD</button>
+<!-- ========== WORK: tiles that open into a detail view ========== -->
+<section class="section work" id="work">
+  <div class="head-split">
+    <p class="label">Selected work · 2024 – now</p>
+    <h2>Eight projects, from my first CAD part to <span class="hl">physical AI.</span></h2>
   </div>
 
-  <div class="work-layout">
-  <aside class="index" aria-label="Project index"><ol id="projIndex"></ol><p class="index-count mono" id="indexCount">01 / 07</p></aside>
-  <ol class="timeline" id="timeline">
+  <div class="tiles">
 
-    <!-- 8. USV -->
-    <li data-cat="ai hardware" class="reveal project featured">
-      <div class="when"><span class="mono">Oct 2026 –</span><span class="tag-sm live">in progress</span></div>
-      <article class="card"><span class="bk tl"></span><span class="bk br"></span>
+    <article class="tile t7">
+      <button class="tile-open" type="button" aria-haspopup="dialog">
+        <img src="assets/img/usv-cad.webp" alt="" loading="lazy">
+        <span class="tile-meta"><span class="tile-n">01</span><span class="tile-date">Oct 2026 – · in progress</span></span>
+        <span class="tile-title">Autonomous waste-collection USV</span>
+        <span class="tile-tags">Embedded systems · YOLOv8 · Depth cameras</span>
+      </button>
+      <div class="tile-body" hidden>
         <header>
+          <p class="d-date">Oct 2026 – · in progress</p>
           <h3>Autonomous waste-collection USV</h3>
           <p class="role">Lead for embedded systems and autonomy</p>
         </header>
@@ -145,18 +125,23 @@
           <li>Next: path planning to targets and obstacle avoidance on the water</li>
         </ul>
         <div class="gallery">
-          <button class="shot wide" data-full="assets/img/usv-cad.webp"><img src="assets/img/usv-cad.webp" alt="CAD model of the waste collection USV" loading="lazy"></button>
+          <button class="shot wide" type="button" data-full="assets/img/usv-cad.webp"><img src="assets/img/usv-cad.webp" alt="CAD model of the waste collection USV" loading="lazy"></button>
         </div>
         <ul class="tags"><li>Embedded systems</li><li>YOLOv8</li><li>Depth cameras</li><li>Path planning</li></ul>
-      </article>
-    </li>
+      </div>
+    </article>
 
-    <!-- 7. Physical AI -->
-    <li data-cat="ai" class="reveal project featured">
-      <div class="when"><span class="mono">Nov 2026</span><span class="tag-sm">Year 3</span></div>
-      <article class="card"><span class="bk tl"></span><span class="bk br"></span>
+    <article class="tile t5">
+      <button class="tile-open" type="button" aria-haspopup="dialog">
+        <img src="assets/img/so101-sort-poster.webp" alt="" loading="lazy">
+        <span class="tile-meta"><span class="tile-n">02</span><span class="tile-date">Nov 2026 · 3rd place</span></span>
+        <span class="tile-title">Physical AI with SO-101 robot arms</span>
+        <span class="tile-tags">LeRobot · ACT · VLA · PyTorch</span>
+      </button>
+      <div class="tile-body" hidden>
         <header>
           <span class="badge">3rd place · IEEE Global Robot Championships, Malta</span>
+          <p class="d-date">Nov 2026 · Year 3</p>
           <h3>Physical AI with SO-101 robot arms</h3>
           <p class="role">TORC team leader · representing Maynooth University and IEEE UK &amp; Ireland</p>
         </header>
@@ -165,23 +150,28 @@
           <li>Tasks: colour sorting, shape sorting, sorting moving objects, pouring, folding clothes, building and knocking down block towers</li>
           <li>Methods: ACT imitation learning, vision-language-action models, classical inverse kinematics</li>
         </ul>
-        <div class="gallery so101">
-          <figure class="clip wide2"><video src="assets/video/so101-sort.mp4" poster="assets/img/so101-sort-poster.webp" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Training session in the lab with our two SO-101 arms and coloured blocks"></video><figcaption class="mono">▶ training session in the lab</figcaption></figure>
-          <button class="shot wide" data-full="assets/img/so101-table.webp"><img src="assets/img/so101-table.webp" alt="Our two SO-101 arms on the competition table in Malta with coloured bins and blocks" loading="lazy"></button>
-          <button class="shot" data-full="assets/img/so101-award.webp"><img src="assets/img/so101-award.webp" alt="Receiving the 3rd-place certificates on stage in Malta" loading="lazy"></button>
-          <button class="shot" data-full="assets/img/so101-stage.webp"><img src="assets/img/so101-stage.webp" alt="Being interviewed on stage at the IEEE Global Robot Championships" loading="lazy"></button>
-          <button class="shot wide fit" data-full="assets/img/so101-torc.webp"><img src="assets/img/so101-torc.webp" alt="IEEE Global Robot Championships 2026 team card: TORC, Rares Stefan Mihai, Maynooth University IEEE Student Branch" loading="lazy"></button>
+        <div class="gallery">
+          <figure class="clip wide"><video src="assets/video/so101-sort.mp4" poster="assets/img/so101-sort-poster.webp" muted loop playsinline preload="none" disablepictureinpicture aria-label="Training session in the lab with our two SO-101 arms and coloured blocks"></video><figcaption>▶ training session in the lab</figcaption></figure>
+          <button class="shot wide" type="button" data-full="assets/img/so101-table.webp"><img src="assets/img/so101-table.webp" alt="Our two SO-101 arms on the competition table in Malta with coloured bins and blocks" loading="lazy"></button>
+          <button class="shot" type="button" data-full="assets/img/so101-award.webp"><img src="assets/img/so101-award.webp" alt="Receiving the 3rd-place certificates on stage in Malta" loading="lazy"></button>
+          <button class="shot" type="button" data-full="assets/img/so101-stage.webp"><img src="assets/img/so101-stage.webp" alt="Being interviewed on stage at the IEEE Global Robot Championships" loading="lazy"></button>
+          <button class="shot wide fit" type="button" data-full="assets/img/so101-torc.webp"><img src="assets/img/so101-torc.webp" alt="IEEE Global Robot Championships 2026 team card: TORC, Rares Stefan Mihai, Maynooth University IEEE Student Branch" loading="lazy"></button>
         </div>
         <ul class="tags"><li>LeRobot</li><li>ACT</li><li>VLA</li><li>PyTorch</li><li>Inverse kinematics</li></ul>
-      </article>
-    </li>
+      </div>
+    </article>
 
-    <!-- 6. Europe Embodied hackathon -->
-    <li data-cat="ai" class="reveal project featured">
-      <div class="when"><span class="mono">Jun 2026</span><span class="tag-sm">Year 2</span></div>
-      <article class="card"><span class="bk tl"></span><span class="bk br"></span>
+    <article class="tile t5">
+      <button class="tile-open" type="button" aria-haspopup="dialog">
+        <img src="assets/img/franka-pick-poster.webp" alt="" loading="lazy">
+        <span class="tile-meta"><span class="tile-n">03</span><span class="tile-date">Jun 2026 · 3rd of 10</span></span>
+        <span class="tile-title">48 Hr Hardware Hackathon: pick-and-place with a Franka Emika Panda</span>
+        <span class="tile-tags">YOLOv8 · OpenCV · ROS</span>
+      </button>
+      <div class="tile-body" hidden>
         <header>
           <span class="badge">3rd of 10 teams · Intel Challenge</span>
+          <p class="d-date">Jun 2026 · Year 2</p>
           <h3>48 Hr Hardware Hackathon: pick-and-place with a Franka Emika Panda</h3>
           <p class="role">Vision stack lead · Europe Embodied 2026 48 Hr Hardware Hackathon · the only Irish team</p>
         </header>
@@ -190,20 +180,25 @@
           <li>90% peg-head recognition accuracy with YOLOv8n</li>
           <li>More than 50% task success within 48 hours</li>
         </ul>
-        <div class="gallery media">
-          <figure class="clip"><video src="assets/video/franka-pick.mp4" poster="assets/img/franka-pick-poster.webp" muted loop playsinline preload="metadata" aria-label="Our Franka arm picking up a peg"></video><figcaption class="mono">▶ our arm picking a peg</figcaption></figure>
-          <button class="shot tall" data-full="assets/img/franka-setup.webp"><img src="assets/img/franka-setup.webp" alt="Our Franka Emika Panda workstation with the target marker and pegs" loading="lazy"></button>
-          <button class="shot tall" data-full="assets/img/franka-row.webp"><img src="assets/img/franka-row.webp" alt="A row of Franka arms at the hackathon, with red peg parts in the foreground" loading="lazy"></button>
+        <div class="gallery">
+          <figure class="clip wide"><video src="assets/video/franka-pick.mp4" poster="assets/img/franka-pick-poster.webp" muted loop playsinline preload="none" disablepictureinpicture aria-label="Our Franka arm picking up a peg"></video><figcaption>▶ our arm picking a peg</figcaption></figure>
+          <button class="shot" type="button" data-full="assets/img/franka-setup.webp"><img src="assets/img/franka-setup.webp" alt="Our Franka Emika Panda workstation with the target marker and pegs" loading="lazy"></button>
+          <button class="shot" type="button" data-full="assets/img/franka-row.webp"><img src="assets/img/franka-row.webp" alt="A row of Franka arms at the hackathon, with red peg parts in the foreground" loading="lazy"></button>
         </div>
         <ul class="tags"><li>YOLOv8</li><li>OpenCV</li><li>ROS</li><li>Trajectory planning</li><li>Franka Emika</li></ul>
-      </article>
-    </li>
+      </div>
+    </article>
 
-    <!-- 4. Gesture -->
-    <li data-cat="ai" class="reveal project">
-      <div class="when"><span class="mono">Dec 2025</span><span class="tag-sm">Year 2</span></div>
-      <article class="card"><span class="bk tl"></span><span class="bk br"></span>
+    <article class="tile t7">
+      <button class="tile-open" type="button" aria-haspopup="dialog">
+        <img src="assets/img/gesture-move.webp" alt="" loading="lazy">
+        <span class="tile-meta"><span class="tile-n">04</span><span class="tile-date">Dec 2025</span></span>
+        <span class="tile-title">Hand-gesture control for a computer</span>
+        <span class="tile-tags">MediaPipe · Neural networks · Raspberry Pi 5</span>
+      </button>
+      <div class="tile-body" hidden>
         <header>
+          <p class="d-date">Dec 2025 · Year 2</p>
           <h3>Hand-gesture control for a computer</h3>
           <p class="role">Team of three · I wrote the gesture recognition</p>
         </header>
@@ -214,19 +209,24 @@
           <li>Runs live at about 30 FPS on the Pi: the model only runs when it is needed</li>
         </ul>
         <div class="gallery">
-          <figure class="clip portrait-clip"><video src="assets/video/gesture-early.mp4" poster="assets/img/gesture-early-poster.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Early version of the gesture control moving the cursor on a laptop"></video><figcaption class="mono">▶ early prototype</figcaption></figure>
-          <figure class="clip wide2 presentation"><video src="assets/video/gesture-presentation.mp4" poster="assets/img/gesture-presentation-poster.jpg" muted playsinline preload="none" controls controlslist="nodownload noplaybackrate" disablepictureinpicture data-manual aria-label="Video presentation of the gesture control system (silent)"></video><figcaption class="mono">▶ video presentation · 2:52</figcaption></figure>
-          <button class="shot wide" data-full="assets/img/gesture-move.webp"><img src="assets/img/gesture-move.webp" alt="Hand detected with landmarks and a bounding box, in move mode" loading="lazy"></button>
+          <figure class="clip tall"><video src="assets/video/gesture-early.mp4" poster="assets/img/gesture-early-poster.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-label="Early version of the gesture control moving the cursor on a laptop"></video><figcaption>▶ early prototype</figcaption></figure>
+          <button class="shot tall" type="button" data-full="assets/img/gesture-move.webp"><img src="assets/img/gesture-move.webp" alt="Hand detected with landmarks and a bounding box, in move mode" loading="lazy"></button>
+          <figure class="clip wide presentation"><video src="assets/video/gesture-presentation.mp4" poster="assets/img/gesture-presentation-poster.jpg" muted playsinline preload="none" controls controlslist="nodownload noplaybackrate" disablepictureinpicture data-manual aria-label="Video presentation of the gesture control system (silent)"></video><figcaption>▶ video presentation · 2:52</figcaption></figure>
         </div>
         <ul class="tags"><li>Python</li><li>MediaPipe</li><li>OpenCV</li><li>Neural networks</li><li>Raspberry Pi 5</li></ul>
-      </article>
-    </li>
+      </div>
+    </article>
 
-    <!-- 5. Autofocus -->
-    <li data-cat="control" class="reveal project">
-      <div class="when"><span class="mono">May 2026</span><span class="tag-sm">Year 2</span></div>
-      <article class="card"><span class="bk tl"></span><span class="bk br"></span>
+    <article class="tile t6">
+      <button class="tile-open" type="button" aria-haspopup="dialog">
+        <img src="assets/img/af-simulink.webp" alt="" loading="lazy">
+        <span class="tile-meta"><span class="tile-n">05</span><span class="tile-date">May 2026</span></span>
+        <span class="tile-title">Lens autofocus control system</span>
+        <span class="tile-tags">State-space · Pole placement · Simulink</span>
+      </button>
+      <div class="tile-body" hidden>
         <header>
+          <p class="d-date">May 2026 · Year 2</p>
           <h3>Lens autofocus control system</h3>
           <p class="role">Team of five · modelling and controller design</p>
         </header>
@@ -236,19 +236,24 @@
           <li>State feedback reached the set point smoothly with little control effort</li>
         </ul>
         <div class="gallery">
-          <button class="shot wide" data-full="assets/img/af-simulink.webp"><img src="assets/img/af-simulink.webp" alt="Simulink model of the closed-loop lens position controller" loading="lazy"></button>
-          <button class="shot" data-full="assets/img/af-pd.webp"><img src="assets/img/af-pd.webp" alt="Tuned PD controller response: position, velocity, torque and error" loading="lazy"></button>
-          <button class="shot" data-full="assets/img/af-statefb.webp"><img src="assets/img/af-statefb.webp" alt="State-feedback response: position, velocity and control effort" loading="lazy"></button>
+          <button class="shot wide" type="button" data-full="assets/img/af-simulink.webp"><img src="assets/img/af-simulink.webp" alt="Simulink model of the closed-loop lens position controller" loading="lazy"></button>
+          <button class="shot" type="button" data-full="assets/img/af-pd.webp"><img src="assets/img/af-pd.webp" alt="Tuned PD controller response: position, velocity, torque and error" loading="lazy"></button>
+          <button class="shot" type="button" data-full="assets/img/af-statefb.webp"><img src="assets/img/af-statefb.webp" alt="State-feedback response: position, velocity and control effort" loading="lazy"></button>
         </div>
         <ul class="tags"><li>State-space</li><li>Pole placement</li><li>PD control</li><li>MATLAB / Simulink</li></ul>
-      </article>
-    </li>
+      </div>
+    </article>
 
-    <!-- 3. Object tracker -->
-    <li data-cat="control" class="reveal project">
-      <div class="when"><span class="mono">May 2025</span><span class="tag-sm">Year 1</span></div>
-      <article class="card"><span class="bk tl"></span><span class="bk br"></span>
+    <article class="tile t6">
+      <button class="tile-open" type="button" aria-haspopup="dialog">
+        <img src="assets/img/tracker-robot.webp" alt="" loading="lazy">
+        <span class="tile-meta"><span class="tile-n">06</span><span class="tile-date">May 2025</span></span>
+        <span class="tile-title">PID leader–follower robots</span>
+        <span class="tile-tags">PID control · Simulink · Makeblock</span>
+      </button>
+      <div class="tile-body" hidden>
         <header>
+          <p class="d-date">May 2025 · Year 1</p>
           <h3>PID leader–follower robots</h3>
           <p class="role">Team of eight · control model and implementation</p>
         </header>
@@ -258,21 +263,25 @@
           <li>The ultrasonic sensor measured within 20 mm in bench tests</li>
         </ul>
         <div class="gallery">
-          <figure class="clip portrait-clip"><video src="assets/video/tracker-follow.mp4" poster="assets/img/tracker-follow-poster.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Testing the set following distance: the follower robot tracks the leader down the corridor"></video><figcaption class="mono">▶ testing the set following distance</figcaption></figure>
-          <button class="shot" data-full="assets/img/tracker-robot.webp"><img src="assets/img/tracker-robot.webp" alt="The tracked follower robot with its MegaPi board and battery pack" loading="lazy"></button>
-          <button class="shot" data-full="assets/img/tracker-robot-2.webp"><img src="assets/img/tracker-robot-2.webp" alt="The robot with its ultrasonic sensor at the front" loading="lazy"></button>
-          <button class="shot wide" data-full="assets/img/tracker-simulink.webp"><img src="assets/img/tracker-simulink.webp" alt="Simulink model of the PID distance controller" loading="lazy"></button>
-          <button class="shot wide" data-full="assets/img/tracker-response.webp"><img src="assets/img/tracker-response.webp" alt="Simulated step response settling at the target distance" loading="lazy"></button>
+          <figure class="clip tall"><video src="assets/video/tracker-follow.mp4" poster="assets/img/tracker-follow-poster.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-label="Testing the set following distance: the follower robot tracks the leader down the corridor"></video><figcaption>▶ testing the set following distance</figcaption></figure>
+          <button class="shot tall" type="button" data-full="assets/img/tracker-robot-2.webp"><img src="assets/img/tracker-robot-2.webp" alt="The robot with its ultrasonic sensor at the front" loading="lazy"></button>
+          <button class="shot" type="button" data-full="assets/img/tracker-simulink.webp"><img src="assets/img/tracker-simulink.webp" alt="Simulink model of the PID distance controller" loading="lazy"></button>
+          <button class="shot" type="button" data-full="assets/img/tracker-response.webp"><img src="assets/img/tracker-response.webp" alt="Simulated step response settling at the target distance" loading="lazy"></button>
         </div>
         <ul class="tags"><li>PID control</li><li>MATLAB / Simulink</li><li>Ultrasonic sensing</li><li>Makeblock</li></ul>
-      </article>
-    </li>
+      </div>
+    </article>
 
-    <!-- 2. PCB -->
-    <li data-cat="hardware" class="reveal project">
-      <div class="when"><span class="mono">Nov 2024</span><span class="tag-sm">Year 1</span></div>
-      <article class="card"><span class="bk tl"></span><span class="bk br"></span>
+    <article class="tile t6">
+      <button class="tile-open" type="button" aria-haspopup="dialog">
+        <img src="assets/img/pcb-schematic.webp" alt="" loading="lazy">
+        <span class="tile-meta"><span class="tile-n">07</span><span class="tile-date">Nov 2024</span></span>
+        <span class="tile-title">0–5 V digital voltmeter PCB</span>
+        <span class="tile-tags">EasyEDA · 8051 · SPICE</span>
+      </button>
+      <div class="tile-body" hidden>
         <header>
+          <p class="d-date">Nov 2024 · Year 1</p>
           <h3>0–5 V digital voltmeter PCB</h3>
           <p class="role">Secondary designer · schematic and technical write-up</p>
         </header>
@@ -282,17 +291,22 @@
           <li>Simulated in EasyEDA, with a bill of materials, sent for manufacture</li>
         </ul>
         <div class="gallery">
-          <button class="shot wide" data-full="assets/img/pcb-schematic.webp"><img src="assets/img/pcb-schematic.webp" alt="EasyEDA schematic of the 8051 voltmeter with a transient simulation" loading="lazy"></button>
+          <button class="shot wide" type="button" data-full="assets/img/pcb-schematic.webp"><img src="assets/img/pcb-schematic.webp" alt="EasyEDA schematic of the 8051 voltmeter with a transient simulation" loading="lazy"></button>
         </div>
         <ul class="tags"><li>EasyEDA</li><li>8051</li><li>ADC</li><li>SPICE</li></ul>
-      </article>
-    </li>
+      </div>
+    </article>
 
-    <!-- 1. CAD -->
-    <li data-cat="hardware" class="reveal project">
-      <div class="when"><span class="mono">Oct 2024</span><span class="tag-sm">Year 1</span></div>
-      <article class="card"><span class="bk tl"></span><span class="bk br"></span>
+    <article class="tile t6">
+      <button class="tile-open" type="button" aria-haspopup="dialog">
+        <img src="assets/img/cad-printed.webp" alt="" loading="lazy">
+        <span class="tile-meta"><span class="tile-n">08</span><span class="tile-date">Oct 2024</span></span>
+        <span class="tile-title">3D-printed case for a wireless mouse</span>
+        <span class="tile-tags">SolidWorks · 3D printing · Team leadership</span>
+      </button>
+      <div class="tile-body" hidden>
         <header>
+          <p class="d-date">Oct 2024 · Year 1</p>
           <h3>3D-printed case for a wireless mouse</h3>
           <p class="role">Team leader · my design was chosen as the final one</p>
         </header>
@@ -302,119 +316,115 @@
           <li>Led the weekly meetings and taught the first SolidWorks session</li>
         </ul>
         <div class="gallery">
-          <button class="shot wide" data-full="assets/img/cad-3d.webp"><img src="assets/img/cad-3d.webp" alt="SolidWorks model of the mouse case with mouse and battery compartments labelled" loading="lazy"></button>
-          <button class="shot" data-full="assets/img/cad-printed.webp"><img src="assets/img/cad-printed.webp" alt="The printed case open with the mouse inside" loading="lazy"></button>
-          <button class="shot" data-full="assets/img/cad-drawing.webp"><img src="assets/img/cad-drawing.webp" alt="SolidWorks 2D drawing with dimensions" loading="lazy"></button>
+          <button class="shot wide" type="button" data-full="assets/img/cad-3d.webp"><img src="assets/img/cad-3d.webp" alt="SolidWorks model of the mouse case with mouse and battery compartments labelled" loading="lazy"></button>
+          <button class="shot" type="button" data-full="assets/img/cad-printed.webp"><img src="assets/img/cad-printed.webp" alt="The printed case open with the mouse inside" loading="lazy"></button>
+          <button class="shot" type="button" data-full="assets/img/cad-drawing.webp"><img src="assets/img/cad-drawing.webp" alt="SolidWorks 2D drawing with dimensions" loading="lazy"></button>
         </div>
         <ul class="tags"><li>SolidWorks</li><li>3D printing</li><li>Team leadership</li></ul>
-      </article>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ========== LAB: the imitation learning arm ========== -->
+<section class="section lab" id="lab">
+  <div class="head-split">
+    <p class="label">Lab · try it</p>
+    <h2>Teach the arm, then watch it <span class="hl">imitate you.</span></h2>
+  </div>
+  <p class="lab-intro">This is how my SO-101 arms learn, in miniature. Drive the arm and move the blocks, press record, and it "trains" on your demonstration, then replays exactly what you did.</p>
+  <div class="stage">
+    <canvas id="armCanvas" class="arm-canvas" aria-hidden="true"></canvas>
+    <p class="arm-hint" aria-hidden="true">move your cursor to steer the arm · click to pick up and drop blocks</p>
+    <div class="il" id="il" data-mode="free" aria-label="Imitation learning demo">
+      <p class="il-title"><span>imitation learning</span> demo</p>
+      <p class="il-status" id="ilStatus" aria-live="polite">free mode · drive the arm, then record a demo for it to learn</p>
+      <div class="il-bar" aria-hidden="true"><span id="ilBar"></span></div>
+      <div class="il-btns">
+        <button type="button" class="btn solid" id="ilBtn">● Record a demo</button>
+        <button type="button" class="btn ghost" id="ilFree" hidden>Free mode</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EXPERIENCE ========== -->
+<section class="section experience" id="experience">
+  <div class="beam" aria-hidden="true"></div>
+  <div class="head-split">
+    <p class="label">Leadership &amp; awards</p>
+    <h2>Building teams as well as <span class="hl">robots.</span></h2>
+  </div>
+
+  <ol class="xp-list">
+    <li class="xp reveal">
+      <span class="xp-year">2026</span>
+      <div class="xp-main"><h3>Co-founder</h3><p class="org">ÉireBotics</p></div>
     </li>
-
+    <li class="xp reveal">
+      <span class="xp-year">2026</span>
+      <div class="xp-main"><h3>TORC team leader</h3><p class="org">IEEE Global Robot Championships, Malta</p><p>Represented Maynooth University and IEEE UK &amp; Ireland in the AI Arm Challenge and placed 3rd.</p></div>
+    </li>
+    <li class="xp reveal">
+      <span class="xp-year">2024 –</span>
+      <div class="xp-main"><h3>Vice Chair → member</h3><p class="org">IEEE Student Branch, Maynooth University</p><p>Secured €2,000 from Qualcomm for robotics competitions. Arranged free materials from igus, plus €400 of 3D-printing filament for my team. Grew the branch by a third to 30+ active members and opened the Robotics &amp; Automation Society chapter.</p></div>
+    </li>
+    <li class="xp reveal">
+      <span class="xp-year">2025 –</span>
+      <div class="xp-main"><h3>Events Officer → Committee Advisor</h3><p class="org">Engineering &amp; Robotics Society, Maynooth University</p><p>Contact for international relations. I led the only Irish team at the Europe Embodied 2026 48 Hr Hardware Hackathon, demoed our robot arms at the Davos Tech Summit and made the society the first Irish community partner of the European Student Robotics Association.</p></div>
+    </li>
   </ol>
+
+  <div class="awards">
+    <div class="award reveal"><span class="award-year">2024</span><h3>W.A. Barrett Scholarship in Engineering</h3><p>Earthridge International &amp; the Barrett family · sole recipient in Robotics</p></div>
+    <div class="award reveal"><span class="award-year">2025</span><h3>Endress+Hauser Scholarship in Engineering</h3><p>Endress+Hauser Foundation · sole recipient in Robotics</p></div>
+    <div class="award reveal"><span class="award-year">2026</span><h3>MUSE Platinum Award</h3><p>Maynooth University's highest student experience award, for innovation, leadership and contribution</p></div>
+  </div>
+
+  <div class="edu reveal">
+    <div class="edu-head"><span class="xp-year">2024 –</span><div><h3>B.Sc. Robotics &amp; Intelligent Devices</h3><p class="org">Maynooth University · First Class Honours expected</p></div></div>
+    <details class="modules">
+      <summary>Year 3 · 2026–27 (in progress)</summary>
+      <p>Robotics &amp; Automation (ROS 2) · Real-time &amp; Embedded Systems (C++ on PIC, MPLAB X) · Software Engineering (C++, RoboCup framework) · Probability &amp; Statistics · Robotics for Society project (autonomous USV) · Industrial work placement</p>
+    </details>
+    <details class="modules">
+      <summary>Year 2 · 2025–26</summary>
+      <p>System Dynamics &amp; Control (+ autofocus PBL) · Intelligent Systems (gesture control on Raspberry Pi 5) · Computing for Engineers (C on Arduino) · Object-Oriented Programming (C++) · Algorithms &amp; Data Structures 1–2 · Digital &amp; Analogue Electronics · Operating Systems, Communications &amp; Concurrency · Differential Equations &amp; Transform Methods</p>
+    </details>
+    <details class="modules">
+      <summary>Year 1 · 2024–25</summary>
+      <p>Introduction to Systems &amp; Control (MATLAB) · Robotics &amp; Control PBL (leader–follower robots) · Project-Based Learning (CAD, PCB design) · Electronic Engineering Fundamentals · Programming 1–2 (Python, Java) · Statics &amp; Dynamics · Physics for Engineers · Calculus · Linear Algebra</p>
+    </details>
   </div>
 </section>
 
-<section class="section invert" id="experience">
-  <header class="section-head">
-    <p class="eyebrow"><span class="num">03</span>Experience</p>
-    <h2>Leadership <em>&amp; awards.</em></h2>
-  </header>
-
-  <div class="grid-2">
-    <div class="panel reveal">
-      <h3 class="panel-title">Leadership</h3>
-      <ul class="xp">
-        <li>
-          <div class="xp-head"><b>Co-founder</b><span class="mono">2026</span></div>
-          <p class="org">ÉireBotics</p>
-        </li>
-        <li>
-          <div class="xp-head"><b>TORC team leader</b><span class="mono">2026</span></div>
-          <p class="org">IEEE Global Robot Championships, Malta</p>
-          <p>Represented Maynooth University and IEEE UK &amp; Ireland in the AI Arm Challenge and placed 3rd.</p>
-        </li>
-        <li>
-          <div class="xp-head"><b>Vice Chair → member</b><span class="mono">2024 –</span></div>
-          <p class="org">IEEE Student Branch, Maynooth University</p>
-          <p>Secured €2,000 from Qualcomm for robotics competitions. Arranged free materials from igus, plus €400 of 3D-printing filament for my team. Grew the branch by a third to 30+ active members and opened the Robotics &amp; Automation Society chapter.</p>
-        </li>
-        <li>
-          <div class="xp-head"><b>Events Officer → Committee Advisor</b><span class="mono">2025 –</span></div>
-          <p class="org">Engineering &amp; Robotics Society, Maynooth University</p>
-          <p>Contact for international relations. I led the only Irish team at the Europe Embodied 2026 48 Hr Hardware Hackathon, demoed our robot arms at the Davos Tech Summit and made the society the first Irish community partner of the European Student Robotics Association.</p>
-        </li>
-      </ul>
-    </div>
-
-    <div class="panel reveal">
-      <h3 class="panel-title">Awards</h3>
-      <ul class="xp">
-        <li>
-          <div class="xp-head"><b>W.A. Barrett Scholarship in Engineering</b><span class="mono">2024</span></div>
-          <p class="org">Earthridge International &amp; the Barrett family · sole recipient in Robotics</p>
-        </li>
-        <li>
-          <div class="xp-head"><b>Endress+Hauser Scholarship in Engineering</b><span class="mono">2025</span></div>
-          <p class="org">Endress+Hauser Foundation · sole recipient in Robotics</p>
-        </li>
-        <li>
-          <div class="xp-head"><b>MUSE Platinum Award</b><span class="mono">2026</span></div>
-          <p class="org">Maynooth University's highest student experience award, for innovation, leadership and contribution</p>
-        </li>
-      </ul>
-
-      <h3 class="panel-title">Education</h3>
-      <ul class="xp">
-        <li>
-          <div class="xp-head"><b>B.Sc. Robotics &amp; Intelligent Devices</b><span class="mono">2024 –</span></div>
-          <p class="org">Maynooth University · First Class Honours expected</p>
-        </li>
-      </ul>
-
-      <h3 class="panel-title">Coursework</h3>
-      <details class="modules">
-        <summary class="mono">Year 3 · 2026–27 (in progress)</summary>
-        <p>Robotics &amp; Automation (ROS 2) · Real-time &amp; Embedded Systems (C++ on PIC, MPLAB X) · Software Engineering (C++, RoboCup framework) · Probability &amp; Statistics · Robotics for Society project (autonomous USV) · Industrial work placement</p>
-      </details>
-      <details class="modules">
-        <summary class="mono">Year 2 · 2025–26</summary>
-        <p>System Dynamics &amp; Control (+ autofocus PBL) · Intelligent Systems (gesture control on Raspberry Pi 5) · Computing for Engineers (C on Arduino) · Object-Oriented Programming (C++) · Algorithms &amp; Data Structures 1–2 · Digital &amp; Analogue Electronics · Operating Systems, Communications &amp; Concurrency · Differential Equations &amp; Transform Methods</p>
-      </details>
-      <details class="modules">
-        <summary class="mono">Year 1 · 2024–25</summary>
-        <p>Introduction to Systems &amp; Control (MATLAB) · Robotics &amp; Control PBL (leader–follower robots) · Project-Based Learning (CAD, PCB design) · Electronic Engineering Fundamentals · Programming 1–2 (Python, Java) · Statics &amp; Dynamics · Physics for Engineers · Calculus · Linear Algebra</p>
-      </details>
-    </div>
+<!-- ========== SKILLS ========== -->
+<section class="section skills" id="skills">
+  <div class="head-split">
+    <p class="label">Toolkit</p>
+    <h2>What I build <span class="hl">with.</span></h2>
+  </div>
+  <div class="skill-rows">
+    <div class="skill reveal"><h3>Robotics &amp; AI</h3><p>LeRobot · imitation learning (ACT) · VLA models · PyTorch · YOLOv8 · OpenCV · MediaPipe · Roboflow · Intel OpenVINO</p></div>
+    <div class="skill reveal"><h3>Hardware</h3><p>SO-101 arms · Franka Emika Panda · Raspberry Pi · microcontrollers · PCB design (EasyEDA, Eagle) · SPICE</p></div>
+    <div class="skill reveal"><h3>Control</h3><p>PID · state-space · pole placement · MATLAB · Simulink</p></div>
+    <div class="skill reveal"><h3>Programming</h3><p>Python · C / C++ · Java · learning ROS 2 and Verilog</p></div>
+    <div class="skill reveal"><h3>CAD</h3><p>SolidWorks · Onshape · FreeCAD · 3D printing</p></div>
+    <div class="skill reveal"><h3>Tools</h3><p>Git · Linux · WSL · Docker</p></div>
   </div>
 </section>
 
-<section class="section" id="skills">
-  <header class="section-head">
-    <p class="eyebrow"><span class="num">04</span>Skills</p>
-    <h2>The <em>toolkit.</em></h2>
-  </header>
-  <div class="skills">
-    <div class="reveal"><span class="cell-num mono">01</span><h3>Robotics &amp; AI</h3><p>LeRobot · imitation learning (ACT) · VLA models · PyTorch · YOLOv8 · OpenCV · MediaPipe · Roboflow · Intel OpenVINO</p></div>
-    <div class="reveal"><span class="cell-num mono">02</span><h3>Hardware</h3><p>SO-101 arms · Franka Emika Panda · Raspberry Pi · microcontrollers · PCB design (EasyEDA, Eagle) · SPICE</p></div>
-    <div class="reveal"><span class="cell-num mono">03</span><h3>Control &amp; modelling</h3><p>PID · state-space · pole placement · MATLAB · Simulink</p></div>
-    <div class="reveal"><span class="cell-num mono">04</span><h3>Programming</h3><p>Python · C / C++ · Java · learning ROS 2 and Verilog</p></div>
-    <div class="reveal"><span class="cell-num mono">05</span><h3>CAD</h3><p>SolidWorks · Onshape · FreeCAD · 3D printing</p></div>
-    <div class="reveal"><span class="cell-num mono">06</span><h3>Tools</h3><p>Git · Linux · WSL · Docker</p></div>
-  </div>
-</section>
-
-<div class="hatch" aria-hidden="true"></div>
-
+<!-- ========== CONTACT ========== -->
 <section class="section contact" id="contact">
-  <header class="section-head">
-    <p class="eyebrow"><span class="num">05</span>Contact</p>
-    <h2>Get in <em>touch.</em></h2>
-    <p>Open to internships, research placements and robotics competitions.</p>
-  </header>
-  <div class="cta">
-    <a class="btn primary" href="#contact" data-mail-user="rares-stefan.mihai.2025" data-mail-domain="mumail.ie">rares-stefan.mihai.2025 [at] mumail.ie</a>
-    <a class="btn" href="https://www.linkedin.com/in/rares-stefan-mihai-1107551b0/" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn" href="https://github.com/Stef188" target="_blank" rel="noopener">GitHub</a>
+  <div class="beam" aria-hidden="true"></div>
+  <p class="label center">Contact</p>
+  <h2 class="contact-title">Let's build<br>something.</h2>
+  <p class="contact-sub">Open to internships, research placements and robotics competitions.</p>
+  <div class="contact-cta">
+    <a class="btn solid" href="#contact" data-mail-user="rares-stefan.mihai.2025" data-mail-domain="mumail.ie">rares-stefan.mihai.2025 [at] mumail.ie</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/rares-stefan-mihai-1107551b0/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn ghost" href="https://github.com/Stef188" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </section>
 
@@ -422,16 +432,19 @@
 
 <footer class="foot">
   <div class="foot-grid">
-    <div class="foot-brand">
-      <a class="brand" href="#top"><span class="brand-mark">RS</span><span class="brand-name">raresstefan<span class="dim">.com</span></span></a>
-      <p>Building robots that do useful physical work.</p>
-    </div>
-    <div><p class="foot-h">Explore</p><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a></div>
+    <div class="foot-brand"><span class="brand-mark">RS</span><p>Building robots that do useful physical work.</p></div>
+    <div><p class="foot-h">Explore</p><a href="#about">About</a><a href="#work">Work</a><a href="#lab">Lab</a><a href="#experience">Experience</a></div>
     <div><p class="foot-h">Elsewhere</p><a href="https://www.linkedin.com/in/rares-stefan-mihai-1107551b0/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/Stef188" target="_blank" rel="noopener">GitHub ↗</a></div>
     <div><p class="foot-h">Based in</p><span>Maynooth, Ireland</span></div>
   </div>
-  <p class="foot-legal mono">© <span id="year">2026</span> Rares-Stefan Mihai</p>
+  <p class="foot-name" aria-hidden="true">RARES-STEFAN</p>
+  <p class="foot-legal">© <span id="year">2026</span> Rares-Stefan Mihai</p>
 </footer>
+
+<dialog class="proj" id="proj" aria-label="Project details">
+  <button class="proj-close" type="button" aria-label="Close">×</button>
+  <div class="proj-inner" id="projInner"></div>
+</dialog>
 
 <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
   <button class="lb-close" type="button" aria-label="Close">×</button>
@@ -439,8 +452,9 @@
   <p class="lb-cap"></p>
 </dialog>
 
-<script src="assets/js/main.js?v=20261208a" defer></script>
-<script src="assets/js/motion.js?v=20261208a" defer></script>
-<script src="assets/js/editorial.js?v=20261208a" defer></script>
+<script src="assets/js/main.js?v=20261208b" defer></script>
+<script src="assets/js/motion.js?v=20261208b" defer></script>
+<script src="assets/js/editorial.js?v=20261208b" defer></script>
+<script src="assets/js/v6.js?v=20261208b" defer></script>
 </body>
 </html>
