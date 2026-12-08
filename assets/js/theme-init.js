@@ -11,11 +11,11 @@
   // Apply the saved theme before first paint so the page never flashes the wrong colours.
   var root = document.documentElement;
   root.classList.add("js");
-  var themes = ["light", "dark", "auto"], accents = ["orange", "cyan", "green", "amber", "magenta", "red"];
+  var themes = ["light", "dark", "auto"], accents = ["violet", "orange", "cyan", "green", "amber", "magenta", "red"];
   try {
     var t = localStorage.getItem("theme"), a = localStorage.getItem("accent");
-    if (themes.indexOf(t) < 0) t = "light";
-    if (accents.indexOf(a) < 0) a = "orange";
+    if (themes.indexOf(t) < 0) t = "dark";
+    if (accents.indexOf(a) < 0) a = "violet";
     if (t === "auto") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
     root.dataset.theme = t;
     root.dataset.accent = a;
