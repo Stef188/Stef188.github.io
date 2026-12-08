@@ -1,0 +1,4 @@
+SO-101 follower and leader arm meshes in this folder were converted (simplified and merged per link)
+from the URDF and STL files of the SO-ARM100 project by TheRobotStudio and Hugging Face:
+https://github.com/TheRobotStudio/SO-ARM100
+Licensed under the Apache License, Version 2.0 (see LICENSE.txt). Modified: mesh decimation and format conversion.
