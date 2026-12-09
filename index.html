@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-accent="violet">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
@@ -14,145 +14,117 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://raresstefan.com/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23000'/><rect x='5' y='9' width='22' height='14' rx='2' fill='none' stroke='%2346f5c8' stroke-width='2'/><rect x='9' y='13' width='6' height='2' fill='%2346f5c8'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2326313d'/><path d='M8 22V10h6a4 4 0 0 1 0 8h-6m6 0 4 4' fill='none' stroke='%23f4ede1' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/><circle cx='23.5' cy='11' r='2.6' fill='%23ef6a3a'/></svg>">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#26313d">
 <link rel="canonical" href="https://raresstefan.com/">
-<script src="assets/js/theme-init.js?v=20261208d"></script>
-<link rel="preload" href="assets/fonts/jetbrains-mono-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="assets/vendor/three/three.module.js">
-<link rel="modulepreload" href="assets/vendor/three/three.core.js">
-<link rel="stylesheet" href="assets/css/fonts.css?v=20261208d">
-<link rel="stylesheet" href="assets/css/v7.css?v=20261208d">
+<script src="assets/js/theme-init.js?v=20261209a"></script>
+<link rel="preload" href="assets/fonts/space-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261209a">
+<link rel="stylesheet" href="assets/css/v8.css?v=20261209a">
 </head>
 <body>
+<a class="skip" href="#builds">Skip to the builds</a>
 
-<!-- ======================= 3D DESK ======================= -->
-<div class="desk" id="desk" aria-hidden="true">
-  <canvas id="gl"></canvas>
-</div>
-
-<!-- Boot / loading screen -->
-<div class="boot" id="boot" aria-hidden="true">
-  <div class="boot-inner">
-    <p class="boot-logo">RS-101</p>
-    <p class="boot-line" id="bootLine">booting · loading SO-101 meshes</p>
-    <div class="boot-bar"><span id="bootBar"></span></div>
-  </div>
-</div>
-
-<!-- Desk HUD -->
-<header class="hud" id="hud">
-  <p class="hud-name"><b>Rares-Stefan Mihai</b><span>Robotics &amp; Physical AI · Maynooth University</span></p>
-  <div class="hud-tools">
-    <button class="hud-btn" id="soundBtn" type="button" aria-pressed="true" title="Sound on / off"><span class="snd-on">♪ sound on</span><span class="snd-off">♪ sound off</span></button>
-    <button class="hud-btn" id="fsBtn" type="button" title="Full screen">⛶ full screen</button>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#top" aria-label="Rares-Stefan Mihai, home">
+      <span class="mark" aria-hidden="true">R<i></i></span>
+      <span class="brand-t"><b>Rares-Stefan Mihai</b><small>Robotics &amp; Physical AI</small></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#builds">Builds</a>
+      <a href="#journey">Journey</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="top-tools">
+      <button class="snd" id="soundBtn" type="button" aria-pressed="false" title="Sound on / off"><span class="snd-on">Sound on</span><span class="snd-off">Sound off</span></button>
+      <a class="btn btn-sm" href="#contact">Get in touch</a>
+    </div>
   </div>
 </header>
-<div class="hint" id="hint">
-  <button class="hint-btn" id="openBtn" type="button"><span class="pulse"></span><span id="openLabel">Click the console to explore</span></button>
-  <p class="hint-sub"><span class="k">or press <kbd>Enter</kbd> · </span>drag to look around</p>
-</div>
 
-<!-- ======================= OLED CONSOLE UI ======================= -->
-<!-- Real HTML content: readable without JavaScript, and by search engines and screen readers. -->
-<main class="oled" id="oled" aria-label="Portfolio">
-  <div class="oled-fx" aria-hidden="true"></div>
+<main id="top">
 
-  <div class="oled-bar">
-    <span class="ob-left">RS-101 <i>·</i> <span id="crumb">HOME</span></span>
-    <span class="ob-right"><span id="clock">--:--</span> <i>·</i> <span class="batt">▮▮▮▯</span> <button type="button" class="ob-btn" id="oledSound" aria-label="Sound on or off">♪</button> <button type="button" class="ob-btn" id="oledExit" aria-label="Back to the desk">✕ desk</button></span>
-  </div>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="kicker"><span class="sq"></span>Robotics &amp; Physical AI · Maynooth, Ireland</p>
+      <h1>I build robots that <span class="hl">see</span>, learn and act.</h1>
+      <p class="lead">Robotics &amp; Intelligent Devices student at Maynooth University. Robot arms trained with imitation learning, and an autonomous unmanned surface vessel (USV) that collects floating waste.</p>
+      <div class="ctas">
+        <a class="btn" href="#builds">See the builds</a>
+        <a class="link" href="#contact">Get in touch →</a>
+      </div>
+    </div>
+    <figure class="card tone-sand hero-card">
+      <div class="stage" data-model="so101" aria-label="3D model: two SO-101 robot arms, a leader and a follower, sorting coloured cubes" role="img">
+        <img class="stage-fallback" src="assets/img/so101-table.webp" alt="">
+      </div>
+      <figcaption class="chip"><span class="dot"></span>Live · SO-101 leader → follower</figcaption>
+      <span class="drag" aria-hidden="true">drag to turn ⟲</span>
+    </figure>
+  </section>
 
-  <div class="oled-screen" id="screen">
+  <ul class="facts">
+    <li><span class="lbl">Latest</span><b>3rd place</b><span>IEEE Global Robot Championships, Malta 2026, AI Arm Challenge</span></li>
+    <li><span class="lbl">Hackathon</span><b>3rd place</b><span>Intel Challenge, Europe Embodied 2026 48 Hr Hardware Hackathon</span></li>
+    <li><span class="lbl">Building now</span><b>USV</b><span>Autonomous waste-collection unmanned surface vessel</span></li>
+    <li><span class="lbl">Studying</span><b>B.Sc.</b><span>Robotics &amp; Intelligent Devices, Maynooth University</span></li>
+  </ul>
 
-    <!-- HOME -->
-    <section class="page" data-page="home" data-title="HOME">
-      <div class="home">
-        <div class="home-id">
-          <p class="eyebrow">// player one</p>
-          <h1 class="title">RARES-STEFAN<br>MIHAI</h1>
-          <p class="sub">Robotics &amp; Intelligent Devices student at Maynooth University. I build robots that see, learn and act: robot arms trained with imitation learning, and an autonomous unmanned surface vessel (USV) that collects floating waste.</p>
-          <ul class="stats">
-            <li><b>3rd</b><span>IEEE Global Robot Championships, Malta 2026, AI Arm Challenge</span></li>
-            <li><b>3rd</b><span>Intel Challenge, Europe Embodied 2026 48 Hr Hardware Hackathon</span></li>
-            <li><b>8</b><span>robotics projects, from a 3D-printed case to physical AI</span></li>
-          </ul>
+  <!-- BUILDS -->
+  <section class="sec" id="builds">
+    <div class="sec-head">
+      <p class="kicker"><span class="sq"></span>The builds · 8 projects</p>
+      <h2>Things I've built, trained and tested.</h2>
+    </div>
+
+    <article class="build" id="p-usv">
+      <figure class="card tone-sky build-visual">
+        <div class="stage" data-model="usv" role="img" aria-label="3D model of the waste-collection USV: twin hulls, a collection frame between them and a stereo depth camera on a mast, floating on water">
+          <img class="stage-fallback" src="assets/img/usv-cad.webp" alt="">
         </div>
-        <nav class="menu" aria-label="Main menu">
-          <a class="item" href="#projects" data-go="projects"><span class="n">01</span>Projects<em>8 builds</em></a>
-          <a class="item" href="#experience" data-go="experience"><span class="n">02</span>Experience<em>leadership &amp; awards</em></a>
-          <a class="item" href="#about" data-go="about"><span class="n">03</span>About<em>who I am</em></a>
-          <a class="item" href="#skills" data-go="skills"><span class="n">04</span>Skills<em>toolkit</em></a>
-          <a class="item" href="#contact" data-go="contact"><span class="n">05</span>Contact<em>say hello</em></a>
-          <a class="item" href="#desk" data-go="desk"><span class="n">06</span>Back to the desk<em>watch the arms</em></a>
-        </nav>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="page" data-page="projects" id="projects" data-title="PROJECTS">
-      <div class="split">
-        <nav class="list" aria-label="Projects">
-          <p class="eyebrow">// select a build · 8 total</p>
-          <a class="item" href="#p-usv" data-go="p-usv" data-img="assets/img/usv-cad.webp" data-meta="Oct 2026 – · in progress"><span class="n">01</span>Autonomous waste-collection USV</a>
-          <a class="item" href="#p-so101" data-go="p-so101" data-img="assets/img/so101-sort-poster.webp" data-meta="Nov 2026 · 3rd place, IEEE Global Robot Championships"><span class="n">02</span>Physical AI with SO-101 robot arms</a>
-          <a class="item" href="#p-franka" data-go="p-franka" data-img="assets/img/franka-pick-poster.webp" data-meta="Jun 2026 · 3rd of 10 teams, Intel Challenge"><span class="n">03</span>48 Hr Hardware Hackathon: Franka Emika Panda</a>
-          <a class="item" href="#p-gesture" data-go="p-gesture" data-img="assets/img/gesture-move.webp" data-meta="Dec 2025 · Year 2"><span class="n">04</span>Hand-gesture control for a computer</a>
-          <a class="item" href="#p-af" data-go="p-af" data-img="assets/img/af-simulink.webp" data-meta="May 2026 · Year 2"><span class="n">05</span>Lens autofocus control system</a>
-          <a class="item" href="#p-pid" data-go="p-pid" data-img="assets/img/tracker-robot.webp" data-meta="May 2025 · Year 1"><span class="n">06</span>PID leader–follower robots</a>
-          <a class="item" href="#p-pcb" data-go="p-pcb" data-img="assets/img/pcb-schematic.webp" data-meta="Nov 2024 · Year 1"><span class="n">07</span>0–5 V digital voltmeter PCB</a>
-          <a class="item" href="#p-cad" data-go="p-cad" data-img="assets/img/cad-printed.webp" data-meta="Oct 2024 · Year 1"><span class="n">08</span>3D-printed case for a wireless mouse</a>
-        </nav>
-        <figure class="preview" aria-hidden="true">
-          <div class="pv-frame"><img id="pvImg" src="assets/img/usv-cad.webp" alt=""></div>
-          <figcaption id="pvMeta">Oct 2026 – · in progress</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- PROJECT DETAILS -->
-    <article class="page detail" data-page="p-usv" id="p-usv" data-title="PROJECTS / USV">
-      <div class="d-head">
-        <p class="eyebrow">// 01 · Oct 2026 – · in progress</p>
-        <h2>Autonomous waste-collection USV</h2>
+        <figcaption class="chip"><span class="dot"></span>In progress · modelled from our CAD</figcaption>
+        <span class="drag" aria-hidden="true">drag to turn ⟲</span>
+      </figure>
+      <div class="build-text">
+        <p class="meta">01 · Oct 2026 – · in progress</p>
+        <h3>Autonomous waste-collection USV</h3>
         <p class="role">Lead for embedded systems and autonomy</p>
-      </div>
-      <div class="d-body">
-        <div class="d-text">
-          <p>A custom unmanned surface vessel (USV) that finds and collects floating rubbish by itself. It has twin hulls carrying the batteries and electronics, a collection frame between them and a stereo depth camera on a mast. I'm building the real-time detection and the autonomous navigation and obstacle avoidance.</p>
-          <ul class="facts">
-            <li>YOLOv8n detector for bottles and cans, with depth from an Intel RealSense camera</li>
-            <li>Next: path planning to targets and obstacle avoidance on the water</li>
-          </ul>
-          <p class="tags">Embedded systems · YOLOv8 · Depth cameras · Path planning</p>
-        </div>
-        <div class="media">
+        <p>A custom unmanned surface vessel (USV) that finds and collects floating rubbish by itself. It has twin hulls carrying the batteries and electronics, a collection frame between them and a stereo depth camera on a mast. I'm building the real-time detection and the autonomous navigation and obstacle avoidance.</p>
+        <ul class="ticks">
+          <li>YOLOv8n detector for bottles and cans, with depth from an Intel RealSense camera</li>
+          <li>Next: path planning to targets and obstacle avoidance on the water</li>
+        </ul>
+        <p class="tags"><span>Embedded systems</span><span>YOLOv8</span><span>Depth cameras</span><span>Path planning</span></p>
+        <div class="thumbs">
           <button class="shot" type="button" data-full="assets/img/usv-cad.webp"><img src="assets/img/usv-cad.webp" alt="CAD model of the waste collection USV" loading="lazy"></button>
         </div>
       </div>
     </article>
 
-    <article class="page detail" data-page="p-so101" id="p-so101" data-title="PROJECTS / SO-101">
-      <div class="d-head">
-        <p class="eyebrow">// 02 · Nov 2026 · Year 3</p>
+    <article class="build flip" id="p-so101">
+      <figure class="card tone-blush build-visual">
+        <div class="clip-wrap"><video class="clip" src="assets/video/so101-sort.mp4" poster="assets/img/so101-sort-poster.webp" muted loop playsinline preload="none" disablepictureinpicture aria-label="Training session in the lab with our two SO-101 arms and coloured blocks"></video></div>
+        <figcaption class="chip"><span class="dot"></span>Training session in the lab</figcaption>
+      </figure>
+      <div class="build-text">
+        <p class="meta">02 · Nov 2026 · Year 3</p>
         <p class="badge">3rd place · IEEE Global Robot Championships, Malta</p>
-        <h2>Physical AI with SO-101 robot arms</h2>
+        <h3>Physical AI with SO-101 robot arms</h3>
         <p class="role">TORC team leader · representing Maynooth University and IEEE UK &amp; Ireland</p>
-      </div>
-      <div class="d-body">
-        <div class="d-text">
-          <p>Two low-cost SO-101 arms that work on their own, trained mostly from human demonstrations. I recorded the datasets, trained the policies and ran them live in the AI Arm Challenge, where we placed 3rd. Where learning wasn't reliable enough, I used classical methods: a coordinate-based sorter with inverse kinematics did better than the learned policy on some tasks.</p>
-          <ul class="facts">
-            <li>Tasks: colour sorting, shape sorting, sorting moving objects, pouring, folding clothes, building and knocking down block towers</li>
-            <li>Methods: ACT imitation learning, vision-language-action models, classical inverse kinematics</li>
-            <li>The arms on the desk behind this console are the same SO-101s, built from the real CAD</li>
-          </ul>
-          <p class="tags">LeRobot · ACT · VLA · PyTorch · Inverse kinematics</p>
-        </div>
-        <div class="media">
-          <figure class="clip"><video src="assets/video/so101-sort.mp4" poster="assets/img/so101-sort-poster.webp" muted loop playsinline preload="none" disablepictureinpicture aria-label="Training session in the lab with our two SO-101 arms and coloured blocks"></video><figcaption>▶ training session in the lab</figcaption></figure>
+        <p>Two low-cost SO-101 arms that work on their own, trained mostly from human demonstrations. I recorded the datasets, trained the policies and ran them live in the AI Arm Challenge, where we placed 3rd. Where learning wasn't reliable enough, I used classical methods: a coordinate-based sorter with inverse kinematics did better than the learned policy on some tasks.</p>
+        <ul class="ticks">
+          <li>Tasks: colour sorting, shape sorting, sorting moving objects, pouring, folding clothes, building and knocking down block towers</li>
+          <li>Methods: ACT imitation learning, vision-language-action models, classical inverse kinematics</li>
+          <li>The arms at the top of this page are the same SO-101s, built from the real CAD</li>
+        </ul>
+        <p class="tags"><span>LeRobot</span><span>ACT</span><span>VLA</span><span>PyTorch</span><span>Inverse kinematics</span></p>
+        <div class="thumbs">
           <button class="shot" type="button" data-full="assets/img/so101-table.webp"><img src="assets/img/so101-table.webp" alt="Our two SO-101 arms on the competition table in Malta with coloured bins and blocks" loading="lazy"></button>
           <button class="shot" type="button" data-full="assets/img/so101-award.webp"><img src="assets/img/so101-award.webp" alt="Receiving the 3rd-place certificates on stage in Malta" loading="lazy"></button>
           <button class="shot" type="button" data-full="assets/img/so101-stage.webp"><img src="assets/img/so101-stage.webp" alt="Being interviewed on stage at the IEEE Global Robot Championships" loading="lazy"></button>
@@ -161,233 +133,249 @@
       </div>
     </article>
 
-    <article class="page detail" data-page="p-franka" id="p-franka" data-title="PROJECTS / FRANKA">
-      <div class="d-head">
-        <p class="eyebrow">// 03 · Jun 2026 · Year 2</p>
-        <p class="badge">3rd of 10 teams · Intel Challenge</p>
-        <h2>48 Hr Hardware Hackathon: pick-and-place with a Franka Emika Panda</h2>
-        <p class="role">Vision stack lead · Europe Embodied 2026 48 Hr Hardware Hackathon · the only Irish team</p>
-      </div>
-      <div class="d-body">
-        <div class="d-text">
-          <p>Forty-eight hours to get an industrial 7-axis arm picking and placing pegs on its own. I led my team's vision: a YOLOv8n model I trained found the peg heads, and contour detection picked the grasp and place points. A ROS-based controller then planned the trajectory through waypoints.</p>
-          <ul class="facts">
-            <li>90% peg-head recognition accuracy with YOLOv8n</li>
-            <li>More than 50% task success within 48 hours</li>
-          </ul>
-          <p class="tags">YOLOv8 · OpenCV · ROS · Trajectory planning · Franka Emika</p>
+    <article class="build" id="p-franka">
+      <figure class="card tone-stone build-visual">
+        <div class="stage" data-model="franka" role="img" aria-label="3D model of a Franka Emika Panda arm picking red pegs and placing them on a marker">
+          <img class="stage-fallback" src="assets/img/franka-setup.webp" alt="">
         </div>
-        <div class="media">
-          <figure class="clip"><video src="assets/video/franka-pick.mp4" poster="assets/img/franka-pick-poster.webp" muted loop playsinline preload="none" disablepictureinpicture aria-label="Our Franka arm picking up a peg"></video><figcaption>▶ our arm picking a peg</figcaption></figure>
+        <figcaption class="chip"><span class="dot"></span>Franka Emika Panda · peg pick-and-place</figcaption>
+        <span class="drag" aria-hidden="true">drag to turn ⟲</span>
+      </figure>
+      <div class="build-text">
+        <p class="meta">03 · Jun 2026 · Year 2</p>
+        <p class="badge">3rd of 10 teams · Intel Challenge</p>
+        <h3>48 Hr Hardware Hackathon: pick-and-place with a Franka Emika Panda</h3>
+        <p class="role">Vision stack lead · Europe Embodied 2026 48 Hr Hardware Hackathon · the only Irish team</p>
+        <p>Forty-eight hours to get an industrial 7-axis arm picking and placing pegs on its own. I led my team's vision: a YOLOv8n model I trained found the peg heads, and contour detection picked the grasp and place points. A ROS-based controller then planned the trajectory through waypoints.</p>
+        <ul class="ticks">
+          <li>90% peg-head recognition accuracy with YOLOv8n</li>
+          <li>More than 50% task success within 48 hours</li>
+        </ul>
+        <p class="tags"><span>YOLOv8</span><span>OpenCV</span><span>ROS</span><span>Trajectory planning</span><span>Franka Emika</span></p>
+        <div class="thumbs">
+          <figure class="clip-thumb"><video class="clip" src="assets/video/franka-pick.mp4" poster="assets/img/franka-pick-poster.webp" muted loop playsinline preload="none" disablepictureinpicture aria-label="Our Franka arm picking up a peg"></video></figure>
           <button class="shot" type="button" data-full="assets/img/franka-setup.webp"><img src="assets/img/franka-setup.webp" alt="Our Franka Emika Panda workstation with the target marker and pegs" loading="lazy"></button>
           <button class="shot" type="button" data-full="assets/img/franka-row.webp"><img src="assets/img/franka-row.webp" alt="A row of Franka arms at the hackathon, with red peg parts in the foreground" loading="lazy"></button>
-          <button class="shot" type="button" data-full="assets/img/rares-portrait.webp"><img src="assets/img/rares-portrait.webp" alt="Rares-Stefan Mihai at the Europe Embodied 48 Hr Hardware Hackathon" loading="lazy"></button>
         </div>
       </div>
     </article>
 
-    <article class="page detail" data-page="p-gesture" id="p-gesture" data-title="PROJECTS / GESTURE">
-      <div class="d-head">
-        <p class="eyebrow">// 04 · Dec 2025 · Year 2</p>
-        <h2>Hand-gesture control for a computer</h2>
-        <p class="role">Team of three · I wrote the gesture recognition</p>
-      </div>
-      <div class="d-body">
-        <div class="d-text">
-          <p>Controlling a desktop without touching it. A camera on a Raspberry Pi 5 tracks 21 hand landmarks with MediaPipe. A small neural network (42 inputs, 128-neuron hidden layer) maps the hand position to the cursor, and gestures between fingertips trigger clicks.</p>
-          <ul class="facts">
-            <li>Thumb + index = left click · thumb + middle = right click · fist = scroll</li>
-            <li>About 180 training images per gesture, with cursor smoothing to stop jitter</li>
-            <li>Runs live at about 30 FPS on the Pi: the model only runs when it is needed</li>
-          </ul>
-          <p class="tags">Python · MediaPipe · OpenCV · Neural networks · Raspberry Pi 5</p>
+    <article class="build flip" id="p-pcb">
+      <figure class="card tone-sage build-visual">
+        <div class="stage" data-model="pcb" role="img" aria-label="3D model of the voltmeter PCB: AT89S51 microcontroller, ADC0804 converter and two seven-segment displays showing a live reading">
+          <img class="stage-fallback" src="assets/img/pcb-schematic.webp" alt="">
         </div>
-        <div class="media">
-          <figure class="clip"><video src="assets/video/gesture-early.mp4" poster="assets/img/gesture-early-poster.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-label="Early version of the gesture control moving the cursor on a laptop"></video><figcaption>▶ early prototype</figcaption></figure>
-          <figure class="clip contain"><video src="assets/video/gesture-presentation.mp4" poster="assets/img/gesture-presentation-poster.jpg" muted playsinline preload="none" controls controlslist="nodownload noplaybackrate" disablepictureinpicture data-manual aria-label="Video presentation of the gesture control system (silent)"></video><figcaption>▶ video presentation · 2:52</figcaption></figure>
-          <button class="shot" type="button" data-full="assets/img/gesture-move.webp"><img src="assets/img/gesture-move.webp" alt="Hand detected with landmarks and a bounding box, in move mode" loading="lazy"></button>
-        </div>
-      </div>
-    </article>
-
-    <article class="page detail" data-page="p-af" id="p-af" data-title="PROJECTS / AUTOFOCUS">
-      <div class="d-head">
-        <p class="eyebrow">// 05 · May 2026 · Year 2</p>
-        <h2>Lens autofocus control system</h2>
-        <p class="role">Team of five · modelling and controller design</p>
-      </div>
-      <div class="d-body">
-        <div class="d-text">
-          <p>Moving a camera lens to exactly the right spot so the image lands sharp on the sensor. We chose a rack-and-pinion drive, derived its second-order model and turned it into state-space form. Then we compared a tuned PD controller with state feedback, placing the poles with Ackermann's formula.</p>
-          <ul class="facts">
-            <li>The high-gain PD controller oscillated; the tuned one (K<sub>p</sub> = 5, K<sub>d</sub> = 10) settled cleanly</li>
-            <li>State feedback reached the set point smoothly with little control effort</li>
-          </ul>
-          <p class="tags">State-space · Pole placement · PD control · MATLAB / Simulink</p>
-        </div>
-        <div class="media">
-          <button class="shot" type="button" data-full="assets/img/af-simulink.webp"><img src="assets/img/af-simulink.webp" alt="Simulink model of the closed-loop lens position controller" loading="lazy"></button>
-          <button class="shot" type="button" data-full="assets/img/af-pd.webp"><img src="assets/img/af-pd.webp" alt="Tuned PD controller response: position, velocity, torque and error" loading="lazy"></button>
-          <button class="shot" type="button" data-full="assets/img/af-statefb.webp"><img src="assets/img/af-statefb.webp" alt="State-feedback response: position, velocity and control effort" loading="lazy"></button>
-        </div>
-      </div>
-    </article>
-
-    <article class="page detail" data-page="p-pid" id="p-pid" data-title="PROJECTS / PID">
-      <div class="d-head">
-        <p class="eyebrow">// 06 · May 2025 · Year 1</p>
-        <h2>PID leader–follower robots</h2>
-        <p class="role">Team of eight · control model and implementation</p>
-      </div>
-      <div class="d-body">
-        <div class="d-text">
-          <p>Two Makeblock robots: a leader, and a follower that tracks it, matches its speed, avoids obstacles and holds a 30 cm gap (±2 cm). An ultrasonic sensor measures the distance and a PID controller speeds the motors up or down. We modelled the DC motors and the closed loop in MATLAB/Simulink, tuned the gains, then put the controller on a Makeblock MegaPi.</p>
-          <ul class="facts">
-            <li>In simulation the robot settles at the set distance within 4–5 s</li>
-            <li>The ultrasonic sensor measured within 20 mm in bench tests</li>
-          </ul>
-          <p class="tags">PID control · MATLAB / Simulink · Ultrasonic sensing · Makeblock</p>
-        </div>
-        <div class="media">
-          <figure class="clip"><video src="assets/video/tracker-follow.mp4" poster="assets/img/tracker-follow-poster.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-label="Testing the set following distance: the follower robot tracks the leader down the corridor"></video><figcaption>▶ testing the set following distance</figcaption></figure>
-          <button class="shot" type="button" data-full="assets/img/tracker-robot.webp"><img src="assets/img/tracker-robot.webp" alt="The tracked follower robot with its MegaPi board and battery pack" loading="lazy"></button>
-          <button class="shot" type="button" data-full="assets/img/tracker-robot-2.webp"><img src="assets/img/tracker-robot-2.webp" alt="The robot with its ultrasonic sensor at the front" loading="lazy"></button>
-          <button class="shot" type="button" data-full="assets/img/tracker-simulink.webp"><img src="assets/img/tracker-simulink.webp" alt="Simulink model of the PID distance controller" loading="lazy"></button>
-          <button class="shot" type="button" data-full="assets/img/tracker-response.webp"><img src="assets/img/tracker-response.webp" alt="Simulated step response settling at the target distance" loading="lazy"></button>
-        </div>
-      </div>
-    </article>
-
-    <article class="page detail" data-page="p-pcb" id="p-pcb" data-title="PROJECTS / PCB">
-      <div class="d-head">
-        <p class="eyebrow">// 07 · Nov 2024 · Year 1</p>
-        <h2>0–5 V digital voltmeter PCB</h2>
+        <figcaption class="chip"><span class="dot"></span>Reading 0–5 V live</figcaption>
+        <span class="drag" aria-hidden="true">drag to turn ⟲</span>
+      </figure>
+      <div class="build-text">
+        <p class="meta">07 · Nov 2024 · Year 1</p>
+        <h3>0–5 V digital voltmeter PCB</h3>
         <p class="role">Secondary designer · schematic and technical write-up</p>
-      </div>
-      <div class="d-body">
-        <div class="d-text">
-          <p>A voltmeter built around an 8051 microcontroller. An ADC0804 converts the input voltage to 8 bits, and the AT89S51 drives two multiplexed seven-segment displays through switching transistors. I drew the schematic in EasyEDA with Maksym, ran the transient simulation and laid the board out for manufacturing.</p>
-          <ul class="facts">
-            <li>AT89S51 + ADC0804, two multiplexed 7-segment displays</li>
-            <li>Simulated in EasyEDA, with a bill of materials, sent for manufacture</li>
-          </ul>
-          <p class="tags">EasyEDA · 8051 · ADC · SPICE</p>
-        </div>
-        <div class="media">
+        <p>A voltmeter built around an 8051 microcontroller. An ADC0804 converts the input voltage to 8 bits, and the AT89S51 drives two multiplexed seven-segment displays through switching transistors. I drew the schematic in EasyEDA with Maksym, ran the transient simulation and laid the board out for manufacturing.</p>
+        <ul class="ticks">
+          <li>AT89S51 + ADC0804, two multiplexed 7-segment displays</li>
+          <li>Simulated in EasyEDA, with a bill of materials, sent for manufacture</li>
+        </ul>
+        <p class="tags"><span>EasyEDA</span><span>8051</span><span>ADC</span><span>SPICE</span></p>
+        <div class="thumbs">
           <button class="shot" type="button" data-full="assets/img/pcb-schematic.webp"><img src="assets/img/pcb-schematic.webp" alt="EasyEDA schematic of the 8051 voltmeter with a transient simulation" loading="lazy"></button>
         </div>
       </div>
     </article>
 
-    <article class="page detail" data-page="p-cad" id="p-cad" data-title="PROJECTS / CAD">
-      <div class="d-head">
-        <p class="eyebrow">// 08 · Oct 2024 · Year 1</p>
-        <h2>3D-printed case for a wireless mouse</h2>
+    <h3 class="sub-head"><span class="sq"></span>More builds</h3>
+    <div class="grid">
+      <article class="mini" id="p-gesture">
+        <div class="mini-media"><video class="clip" src="assets/video/gesture-early.mp4" poster="assets/img/gesture-early-poster.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-label="Early version of the gesture control moving the cursor on a laptop"></video></div>
+        <p class="meta">04 · Dec 2025 · Year 2</p>
+        <h4>Hand-gesture control for a computer</h4>
+        <p class="role">Team of three · I wrote the gesture recognition</p>
+        <p>Controlling a desktop without touching it. A camera on a Raspberry Pi 5 tracks 21 hand landmarks with MediaPipe. A small neural network (42 inputs, 128-neuron hidden layer) maps the hand position to the cursor, and gestures between fingertips trigger clicks.</p>
+        <details>
+          <summary>More detail</summary>
+          <ul class="ticks">
+            <li>Thumb + index = left click · thumb + middle = right click · fist = scroll</li>
+            <li>About 180 training images per gesture, with cursor smoothing to stop jitter</li>
+            <li>Runs live at about 30 FPS on the Pi: the model only runs when it is needed</li>
+          </ul>
+          <div class="thumbs">
+            <figure class="clip-thumb wide"><video src="assets/video/gesture-presentation.mp4" poster="assets/img/gesture-presentation-poster.jpg" muted playsinline preload="none" controls controlslist="nodownload noplaybackrate" disablepictureinpicture data-manual aria-label="Video presentation of the gesture control system (silent)"></video></figure>
+            <button class="shot" type="button" data-full="assets/img/gesture-move.webp"><img src="assets/img/gesture-move.webp" alt="Hand detected with landmarks and a bounding box, in move mode" loading="lazy"></button>
+          </div>
+        </details>
+        <p class="tags"><span>Python</span><span>MediaPipe</span><span>OpenCV</span><span>Neural networks</span><span>Raspberry Pi 5</span></p>
+      </article>
+
+      <article class="mini" id="p-af">
+        <div class="mini-media"><button class="shot" type="button" data-full="assets/img/af-pd.webp"><img src="assets/img/af-pd.webp" alt="Tuned PD controller response: position, velocity, torque and error" loading="lazy"></button></div>
+        <p class="meta">05 · May 2026 · Year 2</p>
+        <h4>Lens autofocus control system</h4>
+        <p class="role">Team of five · modelling and controller design</p>
+        <p>Moving a camera lens to exactly the right spot so the image lands sharp on the sensor. We chose a rack-and-pinion drive, derived its second-order model and turned it into state-space form. Then we compared a tuned PD controller with state feedback, placing the poles with Ackermann's formula.</p>
+        <details>
+          <summary>More detail</summary>
+          <ul class="ticks">
+            <li>The high-gain PD controller oscillated; the tuned one (K<sub>p</sub> = 5, K<sub>d</sub> = 10) settled cleanly</li>
+            <li>State feedback reached the set point smoothly with little control effort</li>
+          </ul>
+          <div class="thumbs">
+            <button class="shot" type="button" data-full="assets/img/af-simulink.webp"><img src="assets/img/af-simulink.webp" alt="Simulink model of the closed-loop lens position controller" loading="lazy"></button>
+            <button class="shot" type="button" data-full="assets/img/af-statefb.webp"><img src="assets/img/af-statefb.webp" alt="State-feedback response: position, velocity and control effort" loading="lazy"></button>
+          </div>
+        </details>
+        <p class="tags"><span>State-space</span><span>Pole placement</span><span>PD control</span><span>MATLAB / Simulink</span></p>
+      </article>
+
+      <article class="mini" id="p-pid">
+        <div class="mini-media"><video class="clip" src="assets/video/tracker-follow.mp4" poster="assets/img/tracker-follow-poster.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-label="Testing the set following distance: the follower robot tracks the leader down the corridor"></video></div>
+        <p class="meta">06 · May 2025 · Year 1</p>
+        <h4>PID leader–follower robots</h4>
+        <p class="role">Team of eight · control model and implementation</p>
+        <p>Two Makeblock robots: a leader, and a follower that tracks it, matches its speed, avoids obstacles and holds a 30 cm gap (±2 cm). An ultrasonic sensor measures the distance and a PID controller speeds the motors up or down. We modelled the DC motors and the closed loop in MATLAB/Simulink, tuned the gains, then put the controller on a Makeblock MegaPi.</p>
+        <details>
+          <summary>More detail</summary>
+          <ul class="ticks">
+            <li>In simulation the robot settles at the set distance within 4–5 s</li>
+            <li>The ultrasonic sensor measured within 20 mm in bench tests</li>
+          </ul>
+          <div class="thumbs">
+            <button class="shot" type="button" data-full="assets/img/tracker-robot.webp"><img src="assets/img/tracker-robot.webp" alt="The tracked follower robot with its MegaPi board and battery pack" loading="lazy"></button>
+            <button class="shot" type="button" data-full="assets/img/tracker-robot-2.webp"><img src="assets/img/tracker-robot-2.webp" alt="The robot with its ultrasonic sensor at the front" loading="lazy"></button>
+            <button class="shot" type="button" data-full="assets/img/tracker-simulink.webp"><img src="assets/img/tracker-simulink.webp" alt="Simulink model of the PID distance controller" loading="lazy"></button>
+            <button class="shot" type="button" data-full="assets/img/tracker-response.webp"><img src="assets/img/tracker-response.webp" alt="Simulated step response settling at the target distance" loading="lazy"></button>
+          </div>
+        </details>
+        <p class="tags"><span>PID control</span><span>MATLAB / Simulink</span><span>Ultrasonic sensing</span><span>Makeblock</span></p>
+      </article>
+
+      <article class="mini" id="p-cad">
+        <div class="mini-media"><button class="shot" type="button" data-full="assets/img/cad-printed.webp"><img src="assets/img/cad-printed.webp" alt="The printed case open with the mouse inside" loading="lazy"></button></div>
+        <p class="meta">08 · Oct 2024 · Year 1</p>
+        <h4>3D-printed case for a wireless mouse</h4>
         <p class="role">Team leader · my design was chosen as the final one</p>
-      </div>
-      <div class="d-body">
-        <div class="d-text">
-          <p>Our first engineering project: design and 3D-print a case for a wireless PC mouse in six weeks. Each of us proposed a design, and the team voted for mine. I modelled the main body. The final 136 × 77 mm case has a pocket shaped to the mouse, a compartment for spare AAA batteries and a hinged lid with a latch.</p>
-          <ul class="facts">
+        <p>Our first engineering project: design and 3D-print a case for a wireless PC mouse in six weeks. Each of us proposed a design, and the team voted for mine. I modelled the main body. The final 136 × 77 mm case has a pocket shaped to the mouse, a compartment for spare AAA batteries and a hinged lid with a latch.</p>
+        <details>
+          <summary>More detail</summary>
+          <ul class="ticks">
             <li>Printed and tested: both hinges and the latch worked first time</li>
             <li>Led the weekly meetings and taught the first SolidWorks session</li>
           </ul>
-          <p class="tags">SolidWorks · 3D printing · Team leadership</p>
-        </div>
-        <div class="media">
-          <button class="shot" type="button" data-full="assets/img/cad-3d.webp"><img src="assets/img/cad-3d.webp" alt="SolidWorks model of the mouse case with mouse and battery compartments labelled" loading="lazy"></button>
-          <button class="shot" type="button" data-full="assets/img/cad-printed.webp"><img src="assets/img/cad-printed.webp" alt="The printed case open with the mouse inside" loading="lazy"></button>
-          <button class="shot" type="button" data-full="assets/img/cad-drawing.webp"><img src="assets/img/cad-drawing.webp" alt="SolidWorks 2D drawing with dimensions" loading="lazy"></button>
-        </div>
-      </div>
-    </article>
-
-    <!-- EXPERIENCE -->
-    <section class="page" data-page="experience" id="experience" data-title="EXPERIENCE">
-      <div class="split">
-        <nav class="list" aria-label="Experience">
-          <p class="eyebrow">// leadership</p>
-          <a class="item" href="#x1" data-show="x1"><span class="n">26</span>Co-founder · ÉireBotics</a>
-          <a class="item" href="#x2" data-show="x2"><span class="n">26</span>TORC team leader · IEEE GRC Malta</a>
-          <a class="item" href="#x3" data-show="x3"><span class="n">24</span>Vice Chair → member · IEEE Student Branch</a>
-          <a class="item" href="#x4" data-show="x4"><span class="n">25</span>Events Officer → Committee Advisor · E&amp;R Society</a>
-          <p class="eyebrow">// awards &amp; education</p>
-          <a class="item" href="#x5" data-show="x5"><span class="n">24</span>W.A. Barrett Scholarship in Engineering</a>
-          <a class="item" href="#x6" data-show="x6"><span class="n">25</span>Endress+Hauser Scholarship in Engineering</a>
-          <a class="item" href="#x7" data-show="x7"><span class="n">26</span>MUSE Platinum Award</a>
-          <a class="item" href="#x8" data-show="x8"><span class="n">24</span>B.Sc. Robotics &amp; Intelligent Devices</a>
-        </nav>
-        <div class="panel">
-          <div class="xp" id="x1"><p class="eyebrow">// 2026</p><h3>Co-founder</h3><p class="org">ÉireBotics</p></div>
-          <div class="xp" id="x2"><p class="eyebrow">// 2026</p><h3>TORC team leader</h3><p class="org">IEEE Global Robot Championships, Malta</p><p>Represented Maynooth University and IEEE UK &amp; Ireland in the AI Arm Challenge and placed 3rd.</p></div>
-          <div class="xp" id="x3"><p class="eyebrow">// 2024 –</p><h3>Vice Chair → member</h3><p class="org">IEEE Student Branch, Maynooth University</p><p>Secured €2,000 from Qualcomm for robotics competitions. Arranged free materials from igus, plus €400 of 3D-printing filament for my team. Grew the branch by a third to 30+ active members and opened the Robotics &amp; Automation Society chapter.</p></div>
-          <div class="xp" id="x4"><p class="eyebrow">// 2025 –</p><h3>Events Officer → Committee Advisor</h3><p class="org">Engineering &amp; Robotics Society, Maynooth University</p><p>Contact for international relations. I led the only Irish team at the Europe Embodied 2026 48 Hr Hardware Hackathon, demoed our robot arms at the Davos Tech Summit and made the society the first Irish community partner of the European Student Robotics Association.</p></div>
-          <div class="xp" id="x5"><p class="eyebrow">// 2024</p><h3>W.A. Barrett Scholarship in Engineering</h3><p class="org">Earthridge International &amp; the Barrett family · sole recipient in Robotics</p></div>
-          <div class="xp" id="x6"><p class="eyebrow">// 2025</p><h3>Endress+Hauser Scholarship in Engineering</h3><p class="org">Endress+Hauser Foundation · sole recipient in Robotics</p></div>
-          <div class="xp" id="x7"><p class="eyebrow">// 2026</p><h3>MUSE Platinum Award</h3><p class="org">Maynooth University's highest student experience award, for innovation, leadership and contribution</p></div>
-          <div class="xp" id="x8"><p class="eyebrow">// 2024 –</p><h3>B.Sc. Robotics &amp; Intelligent Devices</h3><p class="org">Maynooth University · First Class Honours expected</p>
-            <p><b>Year 3 · 2026–27 (in progress):</b> Robotics &amp; Automation (ROS 2) · Real-time &amp; Embedded Systems (C++ on PIC, MPLAB X) · Software Engineering (C++, RoboCup framework) · Probability &amp; Statistics · Robotics for Society project (autonomous USV) · Industrial work placement</p>
-            <p><b>Year 2 · 2025–26:</b> System Dynamics &amp; Control (+ autofocus PBL) · Intelligent Systems (gesture control on Raspberry Pi 5) · Computing for Engineers (C on Arduino) · Object-Oriented Programming (C++) · Algorithms &amp; Data Structures 1–2 · Digital &amp; Analogue Electronics · Operating Systems, Communications &amp; Concurrency · Differential Equations &amp; Transform Methods</p>
-            <p><b>Year 1 · 2024–25:</b> Introduction to Systems &amp; Control (MATLAB) · Robotics &amp; Control PBL (leader–follower robots) · Project-Based Learning (CAD, PCB design) · Electronic Engineering Fundamentals · Programming 1–2 (Python, Java) · Statics &amp; Dynamics · Physics for Engineers · Calculus · Linear Algebra</p>
+          <div class="thumbs">
+            <button class="shot" type="button" data-full="assets/img/cad-3d.webp"><img src="assets/img/cad-3d.webp" alt="SolidWorks model of the mouse case with mouse and battery compartments labelled" loading="lazy"></button>
+            <button class="shot" type="button" data-full="assets/img/cad-drawing.webp"><img src="assets/img/cad-drawing.webp" alt="SolidWorks 2D drawing with dimensions" loading="lazy"></button>
           </div>
+        </details>
+        <p class="tags"><span>SolidWorks</span><span>3D printing</span><span>Team leadership</span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="sec road" id="journey">
+    <div class="sec-head">
+      <p class="kicker"><span class="sq"></span>The road so far</p>
+      <h2>From a first-year mouse case to a podium in Malta.</h2>
+    </div>
+    <div class="strip" tabindex="0" aria-label="Photos from projects and competitions">
+      <ul class="strip-track">
+        <li><img src="assets/img/so101-award.webp" alt="Receiving the 3rd-place certificates on stage in Malta" loading="lazy"><span>Malta · Nov 2026 · 3rd place</span></li>
+        <li><img src="assets/img/so101-table.webp" alt="Our two SO-101 arms on the competition table in Malta" loading="lazy"><span>The competition table</span></li>
+        <li><img src="assets/img/so101-stage.webp" alt="Being interviewed on stage at the IEEE Global Robot Championships" loading="lazy"><span>On stage at IEEE GRC</span></li>
+        <li><img src="assets/img/rares-portrait.webp" alt="Rares-Stefan Mihai at the Europe Embodied 48 Hr Hardware Hackathon" loading="lazy"><span>Europe Embodied · Jun 2026</span></li>
+        <li><img src="assets/img/franka-row.webp" alt="A row of Franka arms at the hackathon" loading="lazy"><span>The Franka row at the hackathon</span></li>
+        <li><img src="assets/img/franka-setup.webp" alt="Our Franka Emika Panda workstation" loading="lazy"><span>Our Franka workstation</span></li>
+        <li><img src="assets/img/gesture-move.webp" alt="Hand landmarks detected for gesture control" loading="lazy"><span>Gesture control · Dec 2025</span></li>
+        <li><img src="assets/img/tracker-robot.webp" alt="The tracked follower robot" loading="lazy"><span>Leader–follower robots · 2025</span></li>
+        <li><img src="assets/img/cad-printed.webp" alt="The printed mouse case" loading="lazy"><span>Where it started · Oct 2024</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="sec" id="experience">
+    <div class="sec-head">
+      <p class="kicker"><span class="sq"></span>Experience</p>
+      <h2>Leadership, awards and the degree.</h2>
+    </div>
+    <div class="xp-cols">
+      <div>
+        <h3 class="col-head">Leadership</h3>
+        <ol class="xp">
+          <li><span class="yr">2026</span><div><h4>Co-founder</h4><p class="org">ÉireBotics</p></div></li>
+          <li><span class="yr">2026</span><div><h4>TORC team leader</h4><p class="org">IEEE Global Robot Championships, Malta</p><p>Represented Maynooth University and IEEE UK &amp; Ireland in the AI Arm Challenge and placed 3rd.</p></div></li>
+          <li><span class="yr">2024 –</span><div><h4>Vice Chair → member</h4><p class="org">IEEE Student Branch, Maynooth University</p><p>Secured €2,000 from Qualcomm for robotics competitions. Arranged free materials from igus, plus €400 of 3D-printing filament for my team. Grew the branch by a third to 30+ active members and opened the Robotics &amp; Automation Society chapter.</p></div></li>
+          <li><span class="yr">2025 –</span><div><h4>Events Officer → Committee Advisor</h4><p class="org">Engineering &amp; Robotics Society, Maynooth University</p><p>Contact for international relations. I led the only Irish team at the Europe Embodied 2026 48 Hr Hardware Hackathon, demoed our robot arms at the Davos Tech Summit and made the society the first Irish community partner of the European Student Robotics Association.</p></div></li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="col-head">Awards &amp; education</h3>
+        <ol class="xp">
+          <li><span class="yr">2026</span><div><h4>MUSE Platinum Award</h4><p class="org">Maynooth University's highest student experience award, for innovation, leadership and contribution</p></div></li>
+          <li><span class="yr">2025</span><div><h4>Endress+Hauser Scholarship in Engineering</h4><p class="org">Endress+Hauser Foundation · sole recipient in Robotics</p></div></li>
+          <li><span class="yr">2024</span><div><h4>W.A. Barrett Scholarship in Engineering</h4><p class="org">Earthridge International &amp; the Barrett family · sole recipient in Robotics</p></div></li>
+          <li><span class="yr">2024 –</span><div><h4>B.Sc. Robotics &amp; Intelligent Devices</h4><p class="org">Maynooth University · First Class Honours expected</p>
+            <details>
+              <summary>Modules by year</summary>
+              <p><b>Year 3 · 2026–27 (in progress):</b> Robotics &amp; Automation (ROS 2) · Real-time &amp; Embedded Systems (C++ on PIC, MPLAB X) · Software Engineering (C++, RoboCup framework) · Probability &amp; Statistics · Robotics for Society project (autonomous USV) · Industrial work placement</p>
+              <p><b>Year 2 · 2025–26:</b> System Dynamics &amp; Control (+ autofocus PBL) · Intelligent Systems (gesture control on Raspberry Pi 5) · Computing for Engineers (C on Arduino) · Object-Oriented Programming (C++) · Algorithms &amp; Data Structures 1–2 · Digital &amp; Analogue Electronics · Operating Systems, Communications &amp; Concurrency · Differential Equations &amp; Transform Methods</p>
+              <p><b>Year 1 · 2024–25:</b> Introduction to Systems &amp; Control (MATLAB) · Robotics &amp; Control PBL (leader–follower robots) · Project-Based Learning (CAD, PCB design) · Electronic Engineering Fundamentals · Programming 1–2 (Python, Java) · Statics &amp; Dynamics · Physics for Engineers · Calculus · Linear Algebra</p>
+            </details>
+          </div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT + SKILLS -->
+  <section class="sec" id="about">
+    <div class="about">
+      <figure class="card portrait"><img src="assets/img/rares-portrait.webp" alt="Rares-Stefan Mihai at the Europe Embodied 48 Hr Hardware Hackathon" loading="lazy"><figcaption class="chip"><span class="dot"></span>Europe Embodied 2026 · 48 Hr Hardware Hackathon</figcaption></figure>
+      <div class="about-text">
+        <p class="kicker"><span class="sq"></span>About</p>
+        <h2>Robots that leave the lab.</h2>
+        <p>I'm a Robotics &amp; Intelligent Devices student at Maynooth University who learns by building. In two years I've gone from a 3D-printed mouse case to robot arms that sort, pour and fold on their own, and I now lead the autonomy work on a USV that cleans waterways. I care about robots that leave the lab and do useful physical work.</p>
+        <p>Open to internships, research placements and robotics competitions.</p>
+        <div class="skills">
+          <div><h4>Robotics &amp; AI</h4><p class="tags"><span>LeRobot</span><span>imitation learning (ACT)</span><span>VLA models</span><span>PyTorch</span><span>YOLOv8</span><span>OpenCV</span><span>MediaPipe</span><span>Roboflow</span><span>Intel OpenVINO</span></p></div>
+          <div><h4>Hardware</h4><p class="tags"><span>SO-101 arms</span><span>Franka Emika Panda</span><span>Raspberry Pi</span><span>microcontrollers</span><span>PCB design (EasyEDA, Eagle)</span><span>SPICE</span></p></div>
+          <div><h4>Control &amp; modelling</h4><p class="tags"><span>PID</span><span>state-space</span><span>pole placement</span><span>MATLAB</span><span>Simulink</span></p></div>
+          <div><h4>Programming</h4><p class="tags"><span>Python</span><span>C / C++</span><span>Java</span><span>learning ROS 2 and Verilog</span></p></div>
+          <div><h4>CAD</h4><p class="tags"><span>SolidWorks</span><span>Onshape</span><span>FreeCAD</span><span>3D printing</span></p></div>
+          <div><h4>Tools</h4><p class="tags"><span>Git</span><span>Linux</span><span>WSL</span><span>Docker</span></p></div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ABOUT -->
-    <section class="page" data-page="about" id="about" data-title="ABOUT">
-      <div class="about">
-        <figure class="portrait"><img src="assets/img/rares-portrait.webp" alt="Rares-Stefan Mihai at the Europe Embodied 48 Hr Hardware Hackathon" loading="lazy"><figcaption>Europe Embodied 2026 · 48 Hr Hardware Hackathon</figcaption></figure>
-        <div class="about-text">
-          <p class="eyebrow">// about</p>
-          <h2>Robots that leave the lab.</h2>
-          <p>I'm a Robotics &amp; Intelligent Devices student at Maynooth University who learns by building. In two years I've gone from a 3D-printed mouse case to robot arms that sort, pour and fold on their own, and I now lead the autonomy work on a USV that cleans waterways. I care about robots that leave the lab and do useful physical work.</p>
-          <p>Open to internships, research placements and robotics competitions.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="page" data-page="skills" id="skills" data-title="SKILLS">
-      <p class="eyebrow">// toolkit</p>
-      <div class="skills">
-        <div><h3>Robotics &amp; AI</h3><p>LeRobot · imitation learning (ACT) · VLA models · PyTorch · YOLOv8 · OpenCV · MediaPipe · Roboflow · Intel OpenVINO</p></div>
-        <div><h3>Hardware</h3><p>SO-101 arms · Franka Emika Panda · Raspberry Pi · microcontrollers · PCB design (EasyEDA, Eagle) · SPICE</p></div>
-        <div><h3>Control &amp; modelling</h3><p>PID · state-space · pole placement · MATLAB · Simulink</p></div>
-        <div><h3>Programming</h3><p>Python · C / C++ · Java · learning ROS 2 and Verilog</p></div>
-        <div><h3>CAD</h3><p>SolidWorks · Onshape · FreeCAD · 3D printing</p></div>
-        <div><h3>Tools</h3><p>Git · Linux · WSL · Docker</p></div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="page" data-page="contact" id="contact" data-title="CONTACT">
-      <div class="contact">
-        <p class="eyebrow">// contact</p>
+  <!-- CONTACT -->
+  <section class="sec" id="contact">
+    <div class="cta-panel">
+      <div>
+        <p class="kicker light"><span class="sq"></span>Contact</p>
         <h2>Let's build something.</h2>
         <p>Open to internships, research placements and robotics competitions.</p>
-        <nav class="menu" aria-label="Contact links">
-          <a class="item" href="#contact" data-mail-user="rares-stefan.mihai.2025" data-mail-domain="mumail.ie"><span class="n">@</span><span class="mail">rares-stefan.mihai.2025 [at] mumail.ie</span></a>
-          <a class="item" href="https://www.linkedin.com/in/rares-stefan-mihai-1107551b0/" target="_blank" rel="noopener"><span class="n">in</span>LinkedIn ↗</a>
-          <a class="item" href="https://github.com/Stef188" target="_blank" rel="noopener"><span class="n">gh</span>GitHub ↗</a>
-        </nav>
-        <p class="small">Based in Maynooth, Ireland · © <span id="year">2026</span> Rares-Stefan Mihai</p>
       </div>
-    </section>
-
-  </div>
-
-  <div class="oled-foot" aria-hidden="true">
-    <span><kbd>↑↓←→</kbd> move</span><span><kbd>A</kbd>/<kbd>Enter</kbd> select</span><span><kbd>B</kbd>/<kbd>Esc</kbd> back</span>
-  </div>
-
-  <div class="viewer" id="viewer" hidden>
-    <button type="button" class="ob-btn viewer-x" id="viewerX" aria-label="Close image">✕ close</button>
-    <img id="viewerImg" alt="">
-    <p id="viewerCap"></p>
-  </div>
+      <div class="cta-links">
+        <a class="btn btn-accent" href="#contact" data-mail-user="rares-stefan.mihai.2025" data-mail-domain="mumail.ie"><span class="mail">rares-stefan.mihai.2025 [at] mumail.ie</span></a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/rares-stefan-mihai-1107551b0/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/Stef188" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<script type="module" src="assets/js/v7/main.js?v=20261208d"></script>
+<footer class="foot">
+  <p>Based in Maynooth, Ireland · © <span id="year">2026</span> Rares-Stefan Mihai</p>
+  <p class="credits">3D: SO-101 (TheRobotStudio / Hugging Face) and Franka Emika Panda (MuJoCo Menagerie) models, Apache-2.0 · USV and PCB modelled by hand</p>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-label="Image viewer">
+  <button type="button" class="viewer-x" id="viewerX" aria-label="Close image">Close ✕</button>
+  <img id="viewerImg" alt="">
+  <p id="viewerCap"></p>
+</dialog>
+
+<script type="module" src="assets/js/v8/main.js?v=20261209a"></script>
 </body>
 </html>

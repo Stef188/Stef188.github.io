@@ -1,0 +1,5 @@
+Franka Emika Panda model
+Source: MuJoCo Menagerie (google-deepmind/mujoco_menagerie), franka_emika_panda
+License: Apache License 2.0 (see LICENSE.txt)
+Modifications: visual meshes decimated and converted to a compact JSON/binary format
+for the web; finger joints fixed open; materials simplified. No collision geometry kept.
