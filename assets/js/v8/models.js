@@ -74,10 +74,11 @@ class Timeline {
 }
 
 /* ================= SO-101: leader + follower, teleoperated colour sort ================= */
-export async function so101(stage, { sfx } = {}) {
-  const white = phys(0xeeebe4, { roughness: 0.5, clearcoat: 0.2 });
-  const graphite = phys(0x2c3038, { roughness: 0.5, clearcoat: 0.25 });
-  const motor = phys(0x16171a, { roughness: 0.3, clearcoat: 0.6 });
+export async function so101(stage) {
+  // printed PLA is satin, not glossy; the STS3215 servo cases are a harder, slightly shiny plastic
+  const white = phys(0xe9e7e2, { roughness: 0.62, sheen: 0.4, sheenRoughness: 0.6, sheenColor: 0xffffff });
+  const graphite = phys(0x2a2d33, { roughness: 0.6, sheen: 0.3, sheenRoughness: 0.6, sheenColor: 0x8892a0 });
+  const motor = phys(0x111214, { roughness: 0.32, clearcoat: 0.35, clearcoatRoughness: 0.4 });
   const [follower, leader] = await Promise.all([
     loadArm("assets/so101", "follower", { printed: white, motor }),
     loadArm("assets/so101", "leader", { printed: graphite, motor }),
@@ -141,7 +142,7 @@ export async function so101(stage, { sfx } = {}) {
     let sp = 0; for (let i = 0; i < 4; i++) { sp = Math.max(sp, Math.abs(ql[i] - prev[i]) / Math.max(dt, 1e-3)); prev[i] = ql[i]; }
     const tf = Math.max(0, t - 0.14);
     if (tf > prevF) tl.events(prevF, tf, ev => {
-      if (ev.grab !== undefined) { tip.attach(cubes[ev.grab]); sfx?.click(); }
+      if (ev.grab !== undefined) tip.attach(cubes[ev.grab]);
       if (ev.drop !== undefined) { const c = cubes[ev.drop]; g.attach(c); falling.push({ c, y0: c.position.y, t: 0, x: ev.to.x, z: ev.to.z }); }
     });
     prevF = tf;
@@ -152,14 +153,13 @@ export async function so101(stage, { sfx } = {}) {
       f.c.position.y = f.y0 + (H - f.y0) * k * k;
       f.c.position.x += (f.x - f.c.position.x) * 0.3; f.c.position.z += (f.z - f.c.position.z) * 0.3;
       f.c.rotation.x *= 0.7; f.c.rotation.z *= 0.7;
-      if (k >= 1) { falling.splice(i, 1); sfx?.drop(); }
+      if (k >= 1) falling.splice(i, 1);
     }
-    if (st.hover) sfx?.servo(sp / 2.2); else sfx?.servo(0);
   });
 }
 
 /* ================= Franka Emika Panda: peg pick-and-place ================= */
-export async function franka(stage, { sfx } = {}) {
+export async function franka(stage) {
   const mats = {
     white: phys(0xf3f3f1, { roughness: 0.35, clearcoat: 0.5, clearcoatRoughness: 0.3 }),
     dark: phys(0x2b2d31, { roughness: 0.4 }),
@@ -171,34 +171,72 @@ export async function franka(stage, { sfx } = {}) {
   g.position.set(-0.2, 0, 0);
   stage.pivot.add(g);
   g.add(arm.root);
+  // the grid floor sits just under the table slab (bottom at -0.04), never level with the table top, so the two never fight for depth
+  stage.ground.position.y = -0.042;
 
-  // table top the arm is bolted to
-  const table = new THREE.Mesh(new RoundedBoxGeometry(1.25, 0.03, 0.8, 3, 0.01), phys(0xd9cdb8, { roughness: 0.75 }));
-  table.position.set(0.35, -0.015, 0);
+  // the hackathon cell: an aluminium slot table with a dark felt mat on it
+  const alu = phys(0xb8bdc3, { metalness: 0.75, roughness: 0.38 });
+  const table = new THREE.Mesh(new RoundedBoxGeometry(1.25, 0.04, 0.8, 3, 0.006), alu);
+  table.position.set(0.35, -0.02, 0);
   g.add(table);
-  // trays + a target marker like the hackathon cell
-  const tray = (x, z, c) => { const m = new THREE.Mesh(new RoundedBoxGeometry(0.16, 0.012, 0.16, 2, 0.004), phys(c, { roughness: 0.6 })); m.position.set(x, 0.006, z); g.add(m); return m; };
-  tray(0.5, 0.24, 0x3a3f47);
-  const mk = tray(0.5, -0.24, 0xfafafa);
-  mk.material = new THREE.MeshStandardMaterial({ map: markerTex(), roughness: 0.7 });
+  const slotMat = phys(0x6d737a, { metalness: 0.6, roughness: 0.5 });
+  for (let i = -6; i <= 6; i++) {
+    const slot = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.002, 0.008), slotMat);
+    slot.position.set(0.35, 0.0006, i * 0.06);
+    g.add(slot);
+  }
+  const MAT = 0.004;
+  const felt = new THREE.Mesh(new RoundedBoxGeometry(0.5, MAT, 0.72, 2, 0.0015), phys(0x26272b, { roughness: 1, sheen: 0.6, sheenRoughness: 0.9, sheenColor: 0x50535a }));
+  felt.position.set(0.52, MAT / 2 + 0.0005, 0);
+  g.add(felt);
+  const tape = phys(0xc9cdd1, { roughness: 0.55, metalness: 0.3 });
+  for (const [x, z, r] of [[0.31, 0.3, 0.3], [0.72, -0.33, -0.2], [0.3, -0.31, 0.1]]) {
+    const t = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.001, 0.03), tape);
+    t.position.set(x, MAT + 0.0012, z); t.rotation.y = r; g.add(t);
+  }
 
-  const tip = new THREE.Object3D(); tip.position.set(0, 0, 0.105);
-  arm.links.hand.add(tip);
-  const H = 0.052;
-  const pegs = [0, 1, 2].map(i => {
+  // the pegs: white printed square pegs with a wider square head, as in our dataset
+  const pegMat = phys(0xf1efea, { roughness: 0.55, sheen: 0.3, sheenColor: 0xffffff });
+  const BODY = 0.02, BODY_H = 0.045, HEAD = 0.03, HEAD_H = 0.015;
+  const pegGeoB = new RoundedBoxGeometry(BODY, BODY_H, BODY, 2, 0.002); pegGeoB.translate(0, BODY_H / 2, 0);
+  const pegGeoH = new RoundedBoxGeometry(HEAD, HEAD_H, HEAD, 2, 0.003); pegGeoH.translate(0, BODY_H + HEAD_H / 2, 0);
+  const pegs = [0, 1, 2].map(() => {
     const p = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.075, 24), phys(0xd8322a, { roughness: 0.4, clearcoat: 0.3 }));
-    const head = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.018, 24), phys(0xd8322a, { roughness: 0.4, clearcoat: 0.3 }));
-    head.position.y = 0.045;
-    p.add(body, head);
+    p.add(new THREE.Mesh(pegGeoB, pegMat), new THREE.Mesh(pegGeoH, pegMat));
     g.add(p);
     return p;
   });
+
+  // the targets: three separate printed containers, each with one square peg-shaped hole
+  const HOLD_H = BODY_H, HOLE = 0.025, PITCH = 0.08, BOX = 0.056;
+  const shape = new THREE.Shape();
+  shape.moveTo(-BOX / 2, -BOX / 2); shape.lineTo(BOX / 2, -BOX / 2); shape.lineTo(BOX / 2, BOX / 2); shape.lineTo(-BOX / 2, BOX / 2); shape.closePath();
+  const hole = new THREE.Path();
+  hole.moveTo(-HOLE / 2, -HOLE / 2); hole.lineTo(-HOLE / 2, HOLE / 2); hole.lineTo(HOLE / 2, HOLE / 2); hole.lineTo(HOLE / 2, -HOLE / 2); hole.closePath();
+  shape.holes.push(hole);
+  const holderGeo = new THREE.ExtrudeGeometry(shape, { depth: HOLD_H - 0.003, bevelEnabled: true, bevelThickness: 0.0015, bevelSize: 0.0015, bevelSegments: 2, curveSegments: 4 });
+  holderGeo.rotateX(-Math.PI / 2);
+  holderGeo.translate(0, 0.0015, 0);
+  const holderMat = phys(0x3d76d1, { roughness: 0.5, sheen: 0.3, sheenColor: 0xbcd4ff });
+  const floorGeo = new THREE.BoxGeometry(HOLE + 0.002, 0.001, HOLE + 0.002), floorMat = phys(0x1d2b45, { roughness: 0.9 });
+  const HX = 0.52, HZ = -0.22;
+  for (const hx of [-PITCH, 0, PITCH]) {
+    const holder = new THREE.Mesh(holderGeo, holderMat);
+    holder.position.set(HX + hx, MAT, HZ);
+    g.add(holder);
+    const holeFloor = new THREE.Mesh(floorGeo, floorMat);
+    holeFloor.position.set(HX + hx, MAT + 0.001, HZ);
+    g.add(holeFloor);
+  }
+
+  const tip = new THREE.Object3D(); tip.position.set(0, 0, 0.105);
+  arm.links.hand.add(tip);
   shadowed(g);
 
-  const A = [new V3(0.46, H, 0.2), new V3(0.54, H, 0.24), new V3(0.48, H, 0.29)];
-  const B = [new V3(0.46, H, -0.2), new V3(0.54, H, -0.24), new V3(0.48, H, -0.29)];
-  pegs.forEach((p, i) => p.position.copy(A[i]).setY(0.012 + 0.0375));
+  const A = [new V3(0.44, 0, 0.18), new V3(0.56, 0, 0.24), new V3(0.47, 0, 0.3)];
+  const B = [-PITCH, 0, PITCH].map(hx => new V3(HX + hx, 0, HZ));
+  pegs.forEach((p, i) => { p.position.copy(A[i]).setY(MAT); p.rotation.y = 0; });
+  const GRIP = BODY_H + HEAD_H * 0.5;
 
   g.updateMatrixWorld(true);
   const names = ["joint1", "joint2", "joint4", "joint6"];
@@ -207,46 +245,70 @@ export async function franka(stage, { sfx } = {}) {
   const seeds = [-0.6, 0, 0.6].flatMap(p => [[p, 0.3, -2.0, 2.3], [p, 0.6, -1.6, 2.2]]);
   const W = v => g.localToWorld(v.clone());
   const ik = v => solve(W(v), seeds);
-  const above = v => v.clone().setY(0.24), at = v => v.clone().setY(0.112);
+  // standing on the mat the grip point is MAT + GRIP; seated in the holder the head rests on its top
+  const above = v => v.clone().setY(0.22);
+  const atMat = v => v.clone().setY(MAT + GRIP + 0.012);
+  const atHole = v => v.clone().setY(MAT + GRIP + 0.012);
+  const overHole = v => v.clone().setY(MAT + BODY_H + GRIP + 0.02);
   const READY = [0, -0.785, -2.356, 1.571];
   const tl = new Timeline(READY, 0);
-  function move(i, a, b) {
+  function insert(i) {
+    const a = A[i], b = B[i];
     tl.travel(ik(above(a)), 0);
-    tl.to(ik(at(a)), 0, 0.7);
-    tl.to(ik(at(a)), 1, 0.3, { grab: i });
+    tl.to(ik(atMat(a)), 0, 0.7);
+    tl.to(ik(atMat(a)), 1, 0.3, { grab: i });
     tl.to(ik(above(a)), 1, 0.6);
     tl.travel(ik(above(b)), 1);
-    tl.to(ik(at(b)), 1, 0.7);
-    tl.to(ik(at(b)), 0, 0.3, { drop: i, to: b });
+    tl.to(ik(overHole(b)), 1, 0.6);
+    tl.to(ik(atHole(b)), 1, 0.7, { seat: i, to: b });
+    tl.to(ik(atHole(b)), 0, 0.3, { drop: i, to: b, y: MAT });
     tl.to(ik(above(b)), 0, 0.5);
   }
-  [0, 1, 2].forEach(i => move(i, A[i], B[i]));
-  tl.travel(READY, 0); tl.to(READY, 0, 1.2);
-  [2, 1, 0].forEach(i => move(i, B[i], A[i]));
-  tl.travel(READY, 0); tl.to(READY, 0, 1.2);
+  function remove(i) {
+    const a = A[i], b = B[i];
+    tl.travel(ik(above(b)), 0);
+    tl.to(ik(atHole(b)), 0, 0.7);
+    tl.to(ik(atHole(b)), 1, 0.3, { grab: i });
+    tl.to(ik(overHole(b)), 1, 0.7);
+    tl.to(ik(above(b)), 1, 0.4);
+    tl.travel(ik(above(a)), 1);
+    tl.to(ik(atMat(a)), 1, 0.7);
+    tl.to(ik(atMat(a)), 0, 0.3, { drop: i, to: a, y: MAT });
+    tl.to(ik(above(a)), 0, 0.5);
+  }
+  [0, 1, 2].forEach(insert);
+  tl.travel(READY, 0); tl.to(READY, 0, 1.4);
+  [2, 1, 0].forEach(remove);
+  tl.travel(READY, 0); tl.to(READY, 0, 1.4);
 
+  // the model's finger joints are fixed, so slide the finger links ourselves (0.03 = their rest offset)
+  const OPEN = 0.036, SHUT = 0.0155;
+  const fingers = [arm.links.left_finger, arm.links.right_finger].filter(Boolean);
+  // a held peg follows the gripper but stays upright and square to the holder, so it lines up with the holes
+  let held = null;
+  const off = new V3(), tw = new V3();
   const q = [];
   let prevT = 0;
   stage.onUpdate((dt, t) => {
     const tt = t * 0.85;
-    tl.events(prevT, tt, ev => {
-      if (ev.grab !== undefined) { tip.attach(pegs[ev.grab]); sfx?.click(); }
-      if (ev.drop !== undefined) { const p = pegs[ev.drop]; g.attach(p); p.position.set(ev.to.x, 0.012 + 0.0375, ev.to.z); p.rotation.set(0, 0, 0); sfx?.drop(); }
-    });
-    prevT = tt;
     tl.sample(tt, q);
     names.forEach((n, i) => arm.set(n, q[i]));
+    arm.root.updateMatrixWorld(true);
+    tl.events(prevT, tt, ev => {
+      if (ev.grab !== undefined) {
+        held = pegs[ev.grab];
+        off.copy(held.position).sub(g.worldToLocal(tip.getWorldPosition(tw)));
+      }
+      if (ev.drop !== undefined) { const p = pegs[ev.drop]; held = null; p.position.set(ev.to.x, ev.y, ev.to.z); p.rotation.set(0, 0, 0); }
+    });
+    prevT = tt;
+    if (held) {
+      held.position.copy(g.worldToLocal(tip.getWorldPosition(tw))).add(off);
+      held.rotation.set(0, 0, 0);
+    }
+    const w = OPEN + (SHUT - OPEN) * q.g;
+    for (const f of fingers) f.position.y = w - 0.03;
   });
-}
-
-function markerTex() {
-  const c = document.createElement("canvas"); c.width = c.height = 256;
-  const x = c.getContext("2d");
-  x.fillStyle = "#fff"; x.fillRect(0, 0, 256, 256);
-  x.fillStyle = "#111"; x.fillRect(40, 40, 176, 176);
-  const bits = [1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0];
-  bits.forEach((b, i) => { if (!b) return; x.fillStyle = "#fff"; x.fillRect(62 + (i % 4) * 33, 62 + Math.floor(i / 4) * 33, 33, 33); });
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
 /* ================= USV: twin hulls, collection frame, camera mast ================= */
@@ -262,6 +324,8 @@ export async function usv(stage) {
   const frame = phys(0x2f8f83, { roughness: 0.45, metalness: 0.2 });
   const dark = phys(0x1b1e22, { roughness: 0.35 });
   const glass = phys(0x0b0d10, { roughness: 0.05, clearcoat: 1 });
+  const steel = phys(0xc9ced3, { metalness: 0.7, roughness: 0.3 });
+  const pumps = [];
 
   // twin hulls
   for (const sx of [-1, 1]) {
@@ -279,7 +343,7 @@ export async function usv(stage) {
       post.position.set(sx * 0.33, 0.17, z);
       boat.add(post);
     }
-    // ducted thrusters, front and back
+    // water-jet pumps under each hull, front and back: open ducts that water flows straight through, bow to stern
     for (const z of [-0.3, 0.3]) {
       const duct = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.08, 28, 1, true), dark);
       duct.material.side = THREE.DoubleSide;
@@ -289,12 +353,8 @@ export async function usv(stage) {
       ring.position.y = 0.04; duct.add(ring); ring.rotation.x = Math.PI / 2;
       const strut = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.09, 0.03), navy);
       strut.position.set(sx * 0.36, -0.08, z);
-      const prop = new THREE.Group();
-      for (let b = 0; b < 3; b++) { const bl = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.004, 0.02), phys(0xd9dde1, { metalness: 0.6, roughness: 0.3 })); bl.rotation.y = b * Math.PI * 2 / 3; bl.rotation.x = 0.4; prop.add(bl); }
-      prop.rotation.x = Math.PI / 2;
-      prop.position.set(sx * 0.36, -0.13, z);
-      prop.userData.spin = true;
-      boat.add(duct, strut, prop);
+      boat.add(duct, strut);
+      pumps.push(new V3(sx * 0.36, -0.13, z));
     }
   }
   // deck
@@ -319,6 +379,15 @@ export async function usv(stage) {
   const led = new THREE.Mesh(new THREE.SphereGeometry(0.006, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff5a36 }));
   led.position.set(0, 0.02, 0.037); head.add(led);
   boat.add(head);
+  // GNSS antenna for waypoint navigation, and navigation lights
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.08, 12), steel);
+  pole.position.set(0.25, 0.325, -0.2);
+  const puck = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.02, 28), phys(0xeeeeea, { roughness: 0.4, clearcoat: 0.5 }));
+  puck.position.set(0.25, 0.375, -0.2);
+  boat.add(pole, puck);
+  const navL = (c, x) => { const l = new THREE.Mesh(new THREE.SphereGeometry(0.011, 12, 8), new THREE.MeshBasicMaterial({ color: c })); l.position.set(x, 0.3, 0.26); boat.add(l); return l; };
+  const lights = [navL(0xff3b30, 0.38), navL(0x34d058, -0.38)];
+
   // collection frame between the hulls
   const cage = new THREE.Group();
   const beam = (w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), frame); m.position.set(x, y, z); cage.add(m); };
@@ -330,6 +399,46 @@ export async function usv(stage) {
   const diag2 = diag.clone(); diag2.position.x = 0.2; cage.add(diag2);
   boat.add(cage);
   shadowed(boat);
+
+  // water flow through the pumps: streamlines converge into the front of each duct and leave the back as a widening jet, with bubbles
+  const streaks = streakTex();
+  const fadeIn = fadeTexU(true), fadeOut = fadeTexU(false);
+  const lineIn = new THREE.MeshBasicMaterial({ color: 0xe6f6ff, map: fadeIn, alphaMap: streaks, transparent: true, opacity: 0.8, depthWrite: false });
+  const lineOut = new THREE.MeshBasicMaterial({ color: 0xe6f6ff, map: fadeOut, alphaMap: streaks, transparent: true, opacity: 0.9, depthWrite: false });
+  const plume = new THREE.MeshBasicMaterial({ color: 0xbfe6f5, map: fadeOut, alphaMap: streaks, transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide });
+  const flows = [];
+  const N = 7;
+  for (const c of pumps) {
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * Math.PI * 2 + c.z, ca = Math.cos(a), sa = Math.sin(a);
+      const pin = new THREE.CatmullRomCurve3([
+        new V3(c.x + ca * 0.11, c.y + sa * 0.08, c.z + 0.34),
+        new V3(c.x + ca * 0.06, c.y + sa * 0.05, c.z + 0.16),
+        new V3(c.x + ca * 0.03, c.y + sa * 0.03, c.z + 0.04)]);
+      const pout = new THREE.CatmullRomCurve3([
+        new V3(c.x + ca * 0.03, c.y + sa * 0.03, c.z - 0.04),
+        new V3(c.x + Math.cos(a + 0.4) * 0.045, c.y + Math.sin(a + 0.4) * 0.045, c.z - 0.18),
+        new V3(c.x + Math.cos(a + 0.8) * 0.075, c.y + Math.sin(a + 0.8) * 0.07, c.z - 0.36)]);
+      const tIn = new THREE.Mesh(new THREE.TubeGeometry(pin, 20, 0.0024, 5), lineIn);
+      const tOut = new THREE.Mesh(new THREE.TubeGeometry(pout, 20, 0.003, 5), lineOut);
+      tIn.renderOrder = tOut.renderOrder = 2;
+      boat.add(tIn, tOut);
+      flows.push(pin, pout);
+    }
+    const jg = new THREE.CylinderGeometry(0.045, 0.075, 0.32, 24, 1, true);
+    { const uv = jg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, 1 - uv.getY(i), uv.getX(i)); }
+    const jet = new THREE.Mesh(jg, plume);
+    jet.rotation.x = Math.PI / 2;
+    jet.position.set(c.x, c.y, c.z - 0.2);
+    jet.renderOrder = 2;
+    boat.add(jet);
+  }
+  const NB = 60;
+  const bubbles = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0042, 6, 4), new THREE.MeshBasicMaterial({ color: 0xf2fbff, transparent: true, opacity: 0.85, depthWrite: false }), NB);
+  const bubSeed = Array.from({ length: NB }, (_, i) => [flows[(i * 7) % flows.length], Math.random()]);
+  bubbles.renderOrder = 3;
+  boat.add(bubbles);
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new V3(), tmp = new V3();
 
   // floating litter drifting toward the frame
   const bottle = new THREE.Group();
@@ -343,11 +452,32 @@ export async function usv(stage) {
   const canBand = new THREE.Mesh(new THREE.CylinderGeometry(0.0245, 0.0245, 0.04, 20), phys(0xd8322a, { metalness: 0.4, roughness: 0.3 }));
   can.add(canBand);
   g.add(bottle, can);
+  const packet = new THREE.Mesh(new THREE.PlaneGeometry(0.09, 0.06, 6, 4).rotateX(-Math.PI / 2), phys(0xf2c230, { roughness: 0.25, metalness: 0.5, side: THREE.DoubleSide }));
+  { const pp = packet.geometry.attributes.position; for (let i = 0; i < pp.count; i++) pp.setY(i, (Math.random() - 0.5) * 0.008); packet.geometry.computeVertexNormals(); }
+  const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.022, 0.07, 20, 1, true), phys(0xf6f6f2, { roughness: 0.6, side: THREE.DoubleSide }));
+  cup.rotation.z = Math.PI / 2;
+  g.add(packet, cup);
+  // already collected: a bag and a bottle floating inside the frame
+  const bag = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8), phys(0xe9eef2, { roughness: 0.3, transmission: 0.5, thickness: 0.01, transparent: true, opacity: 0.7 }));
+  bag.scale.set(1.2, 0.25, 0.9); bag.position.set(0.08, 0, -0.12);
+  const kept = bottle.clone(); kept.position.set(-0.1, 0, -0.04); kept.rotation.y = 1.9;
+  boat.add(bag, kept);
+  // a waypoint buoy
+  const buoy = new THREE.Group();
+  const bBody = new THREE.Mesh(new THREE.SphereGeometry(0.07, 24, 16), phys(0xef6a3a, { roughness: 0.4, clearcoat: 0.6 }));
+  bBody.scale.y = 0.85;
+  const bMast = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.16, 10), steel); bMast.position.y = 0.12;
+  const bTop = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.04, 16), phys(0xf4f1ea)); bTop.position.y = 0.21;
+  const bLed = new THREE.Mesh(new THREE.SphereGeometry(0.008, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffd24a })); bLed.position.y = 0.24;
+  buoy.add(bBody, bMast, bTop, bLed);
+  shadowed(buoy);
+  buoy.position.set(-0.85, 0, -0.55);
+  g.add(buoy);
 
   // water: a soft-edged disc with moving waves
   const wgeo = new THREE.PlaneGeometry(2.6, 2.6, 70, 70);
   wgeo.rotateX(-Math.PI / 2);
-  const wmat = new THREE.MeshStandardMaterial({ color: 0x3f8197, roughness: 0.18, metalness: 0.0, transparent: true, opacity: 0.9, alphaMap: radialTex(), depthWrite: false });
+  const wmat = new THREE.MeshPhysicalMaterial({ color: 0x1c4a5c, roughness: 0.06, metalness: 0.0, clearcoat: 1, clearcoatRoughness: 0.08, transparent: true, opacity: 0.74, alphaMap: radialTex(), depthWrite: false });
   const water = new THREE.Mesh(wgeo, wmat);
   water.receiveShadow = true;
   water.position.y = -0.02;
@@ -366,7 +496,18 @@ export async function usv(stage) {
     boat.rotation.x = Math.sin(t * 1.0 + 1) * 0.02;
     head.rotation.y = Math.sin(t * 0.6) * 0.5;
     led.visible = Math.floor(t * 2) % 2 === 0;
-    boat.traverse(o => { if (o.userData.spin) o.rotation.y += dt * 14; });
+    streaks.offset.x = -t * 1.6;
+    lights.forEach((l, i) => { l.visible = Math.floor(t * 1.5 + i * 0.5) % 2 === 0; });
+    bLed.visible = Math.floor(t * 1.2) % 3 === 0;
+    buoy.position.y = waveY(-0.85, -0.55, t) - 0.01; buoy.rotation.z = Math.sin(t * 1.4) * 0.12; buoy.rotation.x = Math.sin(t * 1.1) * 0.08;
+    const wl = -0.02 - boat.position.y;
+    bag.position.y = wl + 0.004 + Math.sin(t * 1.7) * 0.003; kept.position.y = wl + Math.sin(t * 1.3 + 1) * 0.003;
+    for (let i = 0; i < NB; i++) {
+      const [curve, ph] = bubSeed[i], f = (t * 0.55 + ph) % 1;
+      curve.getPoint(f, tmp);
+      S.setScalar(0.6 + f * 0.8); M.compose(tmp, Q, S); bubbles.setMatrixAt(i, M);
+    }
+    bubbles.instanceMatrix.needsUpdate = true;
     // litter loops from in front of the bow into the frame
     const k = (t * 0.07) % 1;
     bottle.position.set(-0.05, waveY(-0.05, 0.9 - k * 0.9, t) + 0.0, 0.9 - k * 0.9);
@@ -374,7 +515,32 @@ export async function usv(stage) {
     const k2 = (t * 0.07 + 0.5) % 1;
     can.position.set(0.08, waveY(0.08, 0.9 - k2 * 0.9, t) + 0.005, 0.9 - k2 * 0.9);
     can.rotation.z = t * 0.3;
+    const k3 = (t * 0.07 + 0.25) % 1;
+    packet.position.set(-0.3, waveY(-0.3, 0.95 - k3 * 0.9, t) + 0.002, 0.95 - k3 * 0.9);
+    packet.rotation.y = t * 0.2; packet.rotation.z = Math.sin(t * 1.5) * 0.1;
+    const k4 = (t * 0.07 + 0.75) % 1;
+    cup.position.set(0.28, waveY(0.28, 0.95 - k4 * 0.9, t) + 0.01, 0.95 - k4 * 0.9);
+    cup.rotation.y = 0.8 + t * 0.15;
   });
+}
+
+function streakTex() {
+  const c = document.createElement("canvas"); c.width = 256; c.height = 32;
+  const x = c.getContext("2d");
+  x.fillStyle = "#555"; x.fillRect(0, 0, 256, 32);
+  for (let i = 0; i < 70; i++) { x.fillStyle = Math.random() < 0.5 ? "#fff" : "#999"; x.fillRect(Math.random() * 256, Math.random() * 32, 12 + Math.random() * 40, 2 + Math.random() * 3); }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 1);
+  return t;
+}
+
+function fadeTexU(rising) {
+  const c = document.createElement("canvas"); c.width = 64; c.height = 1;
+  const x = c.getContext("2d");
+  const gr = x.createLinearGradient(0, 0, 64, 0);
+  gr.addColorStop(0, rising ? "rgba(255,255,255,0)" : "#fff"); gr.addColorStop(rising ? 0.7 : 0.3, "#fff"); gr.addColorStop(1, rising ? "#fff" : "rgba(255,255,255,0)");
+  x.fillStyle = gr; x.fillRect(0, 0, 64, 1);
+  return new THREE.CanvasTexture(c);
 }
 
 function radialTex() {

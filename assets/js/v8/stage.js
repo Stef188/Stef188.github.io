@@ -9,7 +9,7 @@ export function createStage(host, opts = {}) {
   const {
     cam = [1.2, 0.8, 1.6], target = [0, 0.2, 0], fov = 30, spin = 0.12, shadow = 0.16,
     keyPos = [2.5, 4, 2.5], shadowBox = 1.2, exposure = 1.0, env = 0.55, near = 0.01, far = 30,
-    yawLimit = Infinity,
+    yawLimit = Infinity, floor = null,
   } = opts;
 
   const canvas = document.createElement("canvas");
@@ -18,7 +18,7 @@ export function createStage(host, opts = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMapping = THREE.AgXToneMapping;
   renderer.toneMappingExposure = exposure;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -30,24 +30,40 @@ export function createStage(host, opts = {}) {
   scene.environmentIntensity = env;
   pmrem.dispose();
 
-  scene.add(new THREE.HemisphereLight(0xfff4e6, 0x3a4450, 0.9));
-  const key = new THREE.DirectionalLight(0xfff0dc, 2.4);
+  // simulator-style lighting: neutral sky/ground bounce, one hard-ish key that casts shadows,
+  // a cool rim from behind to separate the robot from the dark backdrop, and a soft fill
+  scene.add(new THREE.HemisphereLight(0xe4ebf5, 0x1a1d22, 0.55));
+  const key = new THREE.DirectionalLight(0xffffff, 3.0);
   key.position.fromArray(keyPos);
   key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
-  key.shadow.radius = 4;
-  key.shadow.bias = -0.0004;
-  key.shadow.normalBias = 0.02;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.radius = 3;
+  key.shadow.bias = -0.0003;
+  key.shadow.normalBias = 0.015;
   const sc = key.shadow.camera;
   sc.left = sc.bottom = -shadowBox; sc.right = sc.top = shadowBox; sc.near = 0.1; sc.far = 12;
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0xdfe9ff, 0.6);
-  fill.position.set(-3, 2, -1);
+  const rim = new THREE.DirectionalLight(0xa9c2ff, 1.6);
+  rim.position.set(-keyPos[0] * 0.8, keyPos[1] * 0.7, -keyPos[2] * 1.2);
+  scene.add(rim);
+  const fill = new THREE.DirectionalLight(0xfff1e0, 0.45);
+  fill.position.set(-3, 1.5, 2);
   scene.add(fill);
 
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.ShadowMaterial({ opacity: shadow }));
+  // floor: a grid like the Isaac Sim / MuJoCo viewers, fading out into the backdrop
+  let ground;
+  if (floor) {
+    const { size = 3, cell = 0.1 } = floor;
+    const map = gridTex(THREE), fade = fadeTex(THREE);
+    map.repeat.set(size / (cell * 10), size / (cell * 10));
+    const mat = new THREE.MeshStandardMaterial({ map, alphaMap: fade, transparent: true, depthWrite: false, roughness: 0.85, metalness: 0 });
+    ground = new THREE.Mesh(new THREE.PlaneGeometry(size, size), mat);
+  } else {
+    ground = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.ShadowMaterial({ opacity: shadow }));
+  }
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
+  ground.renderOrder = -1;
   scene.add(ground);
 
   const pivot = new THREE.Group();
@@ -134,4 +150,28 @@ export function createStage(host, opts = {}) {
     get speed() { return Math.abs(vel); },
     ready() { host.classList.add("live"); draw(performance.now()); sync(); },
   };
+}
+
+// one tile = 10 x 10 cells: thin minor lines, a brighter major line on the tile edge
+function gridTex(THREE) {
+  const c = document.createElement("canvas"); c.width = c.height = 1024;
+  const x = c.getContext("2d");
+  x.fillStyle = "#30353c"; x.fillRect(0, 0, 1024, 1024);
+  x.fillStyle = "#2b3036";
+  for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) if ((i + j) % 2) x.fillRect(i * 102.4, j * 102.4, 102.4, 102.4);
+  x.strokeStyle = "#454c55"; x.lineWidth = 2;
+  for (let i = 1; i < 10; i++) { const p = i * 102.4; x.beginPath(); x.moveTo(p, 0); x.lineTo(p, 1024); x.moveTo(0, p); x.lineTo(1024, p); x.stroke(); }
+  x.strokeStyle = "#5d6671"; x.lineWidth = 5;
+  x.strokeRect(0, 0, 1024, 1024);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
+  return t;
+}
+function fadeTex(THREE) {
+  const c = document.createElement("canvas"); c.width = c.height = 256;
+  const x = c.getContext("2d");
+  const g = x.createRadialGradient(128, 128, 20, 128, 128, 128);
+  g.addColorStop(0, "#fff"); g.addColorStop(0.45, "#eee"); g.addColorStop(1, "#000");
+  x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+  return new THREE.CanvasTexture(c);
 }
