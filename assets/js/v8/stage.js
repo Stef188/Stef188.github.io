@@ -9,7 +9,7 @@ export function createStage(host, opts = {}) {
   const {
     cam = [1.2, 0.8, 1.6], target = [0, 0.2, 0], fov = 30, spin = 0.12, shadow = 0.16,
     keyPos = [2.5, 4, 2.5], shadowBox = 1.2, exposure = 1.0, env = 0.55, near = 0.01, far = 30,
-    yawLimit = Infinity, floor = null,
+    yawLimit = Infinity, floor = null, paused = false,
   } = opts;
 
   const canvas = document.createElement("canvas");
@@ -112,7 +112,7 @@ export function createStage(host, opts = {}) {
 
   /* loop */
   const updates = [];
-  let visible = false, running = false, raf = 0, last = 0, t = 0;
+  let visible = false, running = false, raf = 0, last = 0, t = 0, active = !paused;
   function draw(now) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0);
     last = now;
@@ -138,7 +138,7 @@ export function createStage(host, opts = {}) {
     if (v) { last = performance.now(); raf = requestAnimationFrame(loop); }
     else if (raf) { cancelAnimationFrame(raf); raf = 0; }
   }
-  const sync = () => setRunning(visible && !document.hidden);
+  const sync = () => setRunning(visible && active && !document.hidden);
   new IntersectionObserver(es => { visible = es[0].isIntersecting; sync(); }, { rootMargin: "80px" }).observe(host);
   document.addEventListener("visibilitychange", sync);
 
@@ -149,6 +149,8 @@ export function createStage(host, opts = {}) {
     get dragging() { return !!drag; },
     get speed() { return Math.abs(vel); },
     ready() { host.classList.add("live"); draw(performance.now()); sync(); },
+    // paused stages (a render video covers them) only draw while someone is grabbing them
+    setActive(v) { if (v && !active) { yaw = 0; vel = 0; } active = v; sync(); },
   };
 }
 

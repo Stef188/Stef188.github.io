@@ -23,7 +23,7 @@
 <link rel="preload" href="assets/fonts/space-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css?v=20261209a">
-<link rel="stylesheet" href="assets/css/v8.css?v=20261209h">
+<link rel="stylesheet" href="assets/css/v8.css?v=20261212c">
 </head>
 <body>
 <a class="skip" href="#builds">Skip to the builds</a>
@@ -61,6 +61,7 @@
     </div>
     <figure class="card sim hero-card">
       <div class="stage" data-model="so101" aria-label="Interactive 3D model of two SO-101 robot arms, a leader and a follower, sorting coloured cubes" role="img">
+          <video class="stage-render" data-render="so101-sort-loop" data-manual poster="assets/img/so101-sort-loop-poster.webp" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
         <img class="stage-fallback" src="assets/img/so101-table.webp" alt="">
       </div>
       <figcaption class="chip"><span class="dot"></span>Interactive model · SO-101 leader and follower arms</figcaption>
@@ -84,10 +85,12 @@
 
     <article class="build" id="p-usv">
       <figure class="card sim build-visual">
-        <div class="stage" data-model="usv" role="img" aria-label="Interactive 3D model of the waste-collection USV: twin hulls, a collection frame between them and a depth camera on a mast, floating on water">
+        <div class="stage spin" data-spin="assets/img/usv-xray/" data-frames="72" role="img" aria-label="Render of the waste-collection USV on a lake; grab it to turn an X-ray view of its structure, electronics and water-jet pumps">
+          <video class="stage-render" data-render="usv-lake-loop" data-one="720" data-manual poster="assets/img/usv-lake-loop-poster.webp" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+          <img class="spin-frame" alt="">
           <img class="stage-fallback" src="assets/img/usv-cad.webp" alt="">
         </div>
-        <figcaption class="chip"><span class="dot"></span>Work in progress · modelled from the team's CAD</figcaption>
+        <figcaption class="chip"><span class="dot"></span>Render of the team's CAD · grab for the X-ray</figcaption>
         <span class="drag" aria-hidden="true">Drag to rotate</span>
       </figure>
       <div class="build-text">
@@ -100,11 +103,21 @@
           <li>Embedded deployment (next): the model is to be exported to OpenVINO and run on a Raspberry Pi 5 without an accelerator.</li>
           <li>Navigation (in research): a state machine that covers the area using GNSS waypoints, then steers towards each target with a PID controller on its position in the image.</li>
           <li>Control: the Raspberry Pi sends thrust commands over serial to an ATmega328P in each hull, driving four water-jet pumps, with a watchdog that stops them if commands are lost.</li>
+          <li>Land demonstrator: with no water-ready hull yet, we built a wheeled version of the same chassis. Four DC motors drive eight wheels in place of the pumps; it runs under remote control first, then an automatic sequence.</li>
           <li>Planned: a downward-facing RGB camera to detect when the collector is full, so the USV returns to its base by the fastest path.</li>
         </ul>
         <p class="tags"><span>YOLOv8n</span><span>Intel RealSense D405</span><span>OpenVINO</span><span>Raspberry Pi 5</span><span>ATmega328P</span><span>GNSS</span><span>PID control</span></p>
         <div class="thumbs">
           <button class="shot" type="button" data-full="assets/img/usv-cad.webp"><img src="assets/img/usv-cad.webp" alt="CAD model of the waste-collection USV" loading="lazy"></button>
+          <button class="shot" type="button" data-full="assets/img/usv-demonstrator-front.webp"><img src="assets/img/usv-demonstrator-front.webp" alt="The land demonstrator on a desk: the deck plate, the yellow camera mount and wheeled hull modules" loading="lazy"></button>
+          <button class="shot" type="button" data-full="assets/img/usv-demonstrator-lights.webp"><img src="assets/img/usv-demonstrator-lights.webp" alt="The land demonstrator powered on, with the Raspberry Pi and controller board lit up on the deck" loading="lazy"></button>
+          <button class="shot vid" type="button" data-video="assets/video/usv-demonstrator.mp4" data-full="assets/img/usv-demonstrator-poster.jpg" data-cap="The land demonstrator driving around the lab and pushing litter (video)"><img src="assets/img/usv-demonstrator-poster.jpg" alt="Video: the land demonstrator driving in the lab" loading="lazy"></button>
+          <button class="shot vid" type="button" data-video="assets/video/usv-ch1.mp4" data-full="assets/img/usv-ch1-poster.jpg" data-cap="Render, part 1: what the USV does (video)"><img src="assets/img/usv-ch1-poster.jpg" alt="Video: render, part 1, introduction" loading="lazy"></button>
+          <button class="shot vid" type="button" data-video="assets/video/usv-ch2.mp4" data-full="assets/img/usv-ch2-poster.jpg" data-cap="Render, part 2: mechanical design, the catamaran modules (video)"><img src="assets/img/usv-ch2-poster.jpg" alt="Video: render, part 2, mechanical design" loading="lazy"></button>
+          <button class="shot vid" type="button" data-video="assets/video/usv-ch3.mp4" data-full="assets/img/usv-ch3-poster.jpg" data-cap="Render, part 3: electronics and control, an X-ray view of the hulls (video)"><img src="assets/img/usv-ch3-poster.jpg" alt="Video: render, part 3, electronics and control" loading="lazy"></button>
+          <button class="shot vid" type="button" data-video="assets/video/usv-ch4.mp4" data-full="assets/img/usv-ch4-poster.jpg" data-cap="Render, part 4: computer vision, navigation and the land demonstrator (video)"><img src="assets/img/usv-ch4-poster.jpg" alt="Video: render, part 4, computer vision and the demonstrator" loading="lazy"></button>
+          <button class="shot vid" type="button" data-video="assets/video/usv-ch5.mp4" data-full="assets/img/usv-ch5-poster.jpg" data-cap="Render, part 5: conclusion and next steps (video)"><img src="assets/img/usv-ch5-poster.jpg" alt="Video: render, part 5, conclusion" loading="lazy"></button>
+          <button class="shot vid" type="button" data-video="assets/video/usv-dock-loop-720.mp4" data-full="assets/img/usv-dock-poster.jpg" data-cap="Render: the USV returning to its dock (video)"><img src="assets/img/usv-dock-poster.jpg" alt="Video: render of the USV returning to its dock" loading="lazy"></button>
         </div>
       </div>
     </article>
@@ -131,6 +144,7 @@
         </ul>
         <p class="tags"><span>LeRobot</span><span>ACT</span><span>SmolVLA</span><span>PyTorch</span><span>NumPy</span><span>OpenCV</span><span>Inverse kinematics</span><span>Intel RealSense</span></p>
         <div class="thumbs">
+          <button class="shot vid" type="button" data-video="assets/video/so101-hero-1080.mp4" data-full="assets/img/so101-hero-poster.webp" data-cap="Render: the follower arm grasping a cube and dropping it into a tray (video)"><img src="assets/img/so101-hero-poster.webp" alt="Video: studio render of the SO-101 arms picking a cube" loading="lazy"></button>
           <button class="shot" type="button" data-full="assets/img/so101-table.webp"><img src="assets/img/so101-table.webp" alt="The two SO-101 arms on the competition table in Malta, with coloured bins and blocks" loading="lazy"></button>
           <button class="shot fit" type="button" data-full="assets/img/so101-comp-setup.webp"><img src="assets/img/so101-comp-setup.webp" alt="Our competition setup in Malta: both arms, the bins and the laptop under the light rig" loading="lazy"></button>
           <button class="shot" type="button" data-full="assets/img/so101-comp-table.webp"><img src="assets/img/so101-comp-table.webp" alt="The competition table, with blocks, bins and both arms ready" loading="lazy"></button>
@@ -148,6 +162,7 @@
     <article class="build" id="p-franka">
       <figure class="card sim build-visual">
         <div class="stage" data-model="franka" role="img" aria-label="Interactive 3D model of a Franka Emika Panda arm picking square pegs off a mat and inserting them into a holder with matching holes">
+          <video class="stage-render" data-render="franka-peg-loop" data-manual poster="assets/img/franka-peg-loop-poster.webp" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
           <img class="stage-fallback" src="assets/img/franka-setup.webp" alt="">
         </div>
         <figcaption class="chip"><span class="dot"></span>Interactive model · peg-in-hole task</figcaption>
@@ -168,7 +183,8 @@
         </ul>
         <p class="tags"><span>YOLOv8n</span><span>OpenVINO</span><span>Intel RealSense D405</span><span>OpenCV</span><span>Roboflow</span><span>ROS</span></p>
         <div class="thumbs">
-          <button class="shot vid" type="button" data-video="assets/video/franka-pick.mp4" data-full="assets/img/franka-pick-poster.webp" data-cap="The Franka arm picking up a peg (video, silent)"><img src="assets/img/franka-pick-poster.webp" alt="Video: the Franka arm picking up a peg" loading="lazy"></button>
+          <button class="shot vid" type="button" data-video="assets/video/franka-hero-1080.mp4" data-full="assets/img/franka-hero-poster.webp" data-cap="Render: the Panda inserting a peg into its holder (video)"><img src="assets/img/franka-hero-poster.webp" alt="Video: studio render of the Franka Panda inserting a peg" loading="lazy"></button>
+          <button class="shot vid" type="button" data-video="assets/video/franka-pick.mp4" data-full="assets/img/franka-pick-poster.webp" data-cap="The Franka arm picking up a peg (video)"><img src="assets/img/franka-pick-poster.webp" alt="Video: the Franka arm picking up a peg" loading="lazy"></button>
           <button class="shot" type="button" data-full="assets/img/franka-team.webp"><img src="assets/img/franka-team.webp" alt="Team Beep Boop at the Europe Embodied 2026 hackathon in Munich, in front of the Franka arms" loading="lazy"></button>
           <button class="shot" type="button" data-full="assets/img/franka-depth.webp"><img src="assets/img/franka-depth.webp" alt="The vision stack on the depth camera: detected points with their measured distances" loading="lazy"></button>
           <button class="shot" type="button" data-full="assets/img/franka-vision-tuning.webp"><img src="assets/img/franka-vision-tuning.webp" alt="Tuning the detection live during the hackathon" loading="lazy"></button>
@@ -198,9 +214,9 @@
         </ul>
         <p class="tags"><span>Python</span><span>MediaPipe</span><span>OpenCV</span><span>TensorFlow Lite</span><span>Raspberry Pi 5</span></p>
         <div class="thumbs">
-          <button class="shot vid" type="button" data-video="assets/video/gesture-presentation.mp4" data-full="assets/img/gesture-presentation-poster.jpg" data-cap="Video presentation of the gesture control system (silent)"><img src="assets/img/gesture-presentation-poster.jpg" alt="Video: presentation of the gesture control system" loading="lazy"></button>
+          <button class="shot vid" type="button" data-video="assets/video/gesture-presentation.mp4" data-full="assets/img/gesture-presentation-poster.jpg" data-cap="Video presentation of the gesture control system"><img src="assets/img/gesture-presentation-poster.jpg" alt="Video: presentation of the gesture control system" loading="lazy"></button>
           <button class="shot" type="button" data-full="assets/img/gesture-move.webp"><img src="assets/img/gesture-move.webp" alt="Hand detected with landmarks and a bounding box, in move mode" loading="lazy"></button>
-          <button class="shot vid" type="button" data-video="assets/video/gesture-early.mp4" data-full="assets/img/gesture-early-poster.jpg" data-cap="Early version of the gesture control (video, silent)"><img src="assets/img/gesture-early-poster.jpg" alt="Video: early version of the gesture control" loading="lazy"></button>
+          <button class="shot vid" type="button" data-video="assets/video/gesture-early.mp4" data-full="assets/img/gesture-early-poster.jpg" data-cap="Early version of the gesture control (video)"><img src="assets/img/gesture-early-poster.jpg" alt="Video: early version of the gesture control" loading="lazy"></button>
         </div>
       </div>
     </article>
@@ -253,6 +269,7 @@
       <article class="mini" id="p-pcb">
         <div class="mini-media sim">
           <div class="stage" data-model="pcb" role="img" aria-label="Interactive 3D model of the voltmeter PCB: AT89S51 microcontroller, ADC0804 converter and two seven-segment displays showing a reading">
+          <video class="stage-render" data-render="pcb-voltmeter-loop" data-manual poster="assets/img/pcb-voltmeter-loop-poster.webp" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
             <img class="stage-fallback" src="assets/img/pcb-schematic.webp" alt="">
           </div>
           <span class="drag" aria-hidden="true">Drag to rotate</span>
@@ -269,6 +286,7 @@
           </ul>
         </details>
         <div class="thumbs">
+          <button class="shot vid" type="button" data-video="assets/video/pcb-hero-1080.mp4" data-full="assets/img/pcb-hero-poster.webp" data-cap="Render: the signal path from the potentiometer through the ADC and MCU to the displays (video)"><img src="assets/img/pcb-hero-poster.webp" alt="Video: studio render of the voltmeter PCB with the signal path lit up" loading="lazy"></button>
           <button class="shot" type="button" data-full="assets/img/pcb-schematic.webp"><img src="assets/img/pcb-schematic.webp" alt="EasyEDA schematic of the 8051 voltmeter with a transient simulation" loading="lazy"></button>
         </div>
         <p class="tags"><span>EasyEDA</span><span>8051</span><span>ADC</span><span>SPICE</span></p>
@@ -372,7 +390,7 @@
         <h4>Davos Tech Summit</h4>
         <p>Invited as part of the European Student Robotics Association (ESRA) cohort, one of two Maynooth students in a group of ten. I demonstrated my SO-101 robotic arms on the ESRA stand, in partnership with AWS.</p>
         <div class="thumbs">
-          <button class="shot vid" type="button" data-video="assets/video/davos-demo.mp4" data-full="assets/img/davos-demo-poster.jpg" data-cap="The SO-101 arms on the ESRA stand in Davos (video, silent)"><img src="assets/img/davos-demo-poster.jpg" alt="Video: the SO-101 arms on the ESRA stand in Davos" loading="lazy"></button>
+          <button class="shot vid" type="button" data-video="assets/video/davos-demo.mp4" data-full="assets/img/davos-demo-poster.jpg" data-cap="The SO-101 arms on the ESRA stand in Davos (video)"><img src="assets/img/davos-demo-poster.jpg" alt="Video: the SO-101 arms on the ESRA stand in Davos" loading="lazy"></button>
           <button class="shot" type="button" data-full="assets/img/davos-cohort.webp"><img src="assets/img/davos-cohort.webp" alt="The ESRA cohort in Davos" loading="lazy"></button>
           <button class="shot" type="button" data-full="assets/img/davos-congress.webp"><img src="assets/img/davos-congress.webp" alt="Robots lined up outside the Davos Congress Centre" loading="lazy"></button>
         </div>
@@ -494,10 +512,10 @@
 <dialog class="viewer" id="viewer" aria-label="Image viewer">
   <button type="button" class="viewer-x" id="viewerX" aria-label="Close image">Close ✕</button>
   <img id="viewerImg" alt="">
-  <video id="viewerVid" muted loop playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture hidden></video>
+  <video id="viewerVid" loop playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture hidden></video>
   <p id="viewerCap"></p>
 </dialog>
 
-<script type="module" src="assets/js/v8/main.js?v=20261209g"></script>
+<script type="module" src="assets/js/v8/main.js?v=20261212c"></script>
 </body>
 </html>

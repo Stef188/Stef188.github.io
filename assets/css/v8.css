@@ -131,6 +131,11 @@ h3, h4 { font-family: var(--display); font-weight: 700; letter-spacing: -.02em; 
 .js .stage-fallback { opacity: 0; }
 .stage.failed .stage-fallback { opacity: 1; }
 .stage.live .stage-fallback { display: none; }
+/* render video on top; grabbing the card fades it out to the live 3D model underneath */
+.stage-render { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: opacity .45s var(--ease); }
+.stage.grab.live .stage-render { opacity: 0; }
+.spin-frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; user-select: none; }
+.stage.spin.live .spin-frame { opacity: 1; }
 .chip { position: absolute; left: 16px; bottom: 16px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; background: var(--ink); color: var(--paper); font: 500 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; pointer-events: none; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 0 rgba(239,106,58,.6); animation: pulse 2s infinite; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(239,106,58,0); } 100% { box-shadow: 0 0 0 0 rgba(239,106,58,0); } }
@@ -171,6 +176,9 @@ h3, h4 { font-family: var(--display); font-weight: 700; letter-spacing: -.02em; 
 .clip-wrap { position: absolute; inset: 0; }
 .clip-wrap video { width: 100%; height: 100%; object-fit: cover; }
 .clip-wrap.contain video { object-fit: contain; }
+.snd { position: absolute; right: 10px; bottom: 10px; z-index: 2; font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 7px 10px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer; }
+.snd[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: #fff; }
+.snd:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 .shot, .clip-thumb { position: relative; width: 92px; height: 70px; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--ink); background: var(--paper-2); transition: transform .25s var(--ease); }
 .shot:hover { transform: translateY(-3px) rotate(-1deg); }
